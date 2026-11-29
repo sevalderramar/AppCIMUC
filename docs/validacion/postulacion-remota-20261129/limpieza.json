@@ -1,0 +1,18 @@
+﻿[
+    {
+        "id":  "24235cc8-a79f-4718-89e1-594f56b82188",
+        "marcador":  "EP42644E682B",
+        "cancelada":  "CANCELADA",
+        "versionCancelada":  1,
+        "deleteStatus":  204,
+        "getFinal":  404
+    },
+    {
+        "id":  "43b3335e-1e75-4b1a-9b72-f45a7c8ad1a8",
+        "marcador":  "EP42644E682BB",
+        "cancelada":  "CANCELADA",
+        "versionCancelada":  1,
+        "deleteStatus":  204,
+        "getFinal":  404
+    }
+]

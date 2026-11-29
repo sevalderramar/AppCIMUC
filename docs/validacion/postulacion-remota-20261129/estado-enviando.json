@@ -1,0 +1,13 @@
+﻿{
+    "modalPostulacionVisible":  true,
+    "cerrarEnabled":  "false",
+    "enviarEnabled":  "false",
+    "cantidadCampos":  4,
+    "camposEnabled":  [
+                          "false",
+                          "false",
+                          "false",
+                          "false"
+                      ],
+    "confirmacionPrematura":  false
+}

@@ -279,6 +279,8 @@ El informe se genera en:
 
 ## Pruebas
 
+Etapa 4.2: [postulación Android con Retrofit al backend local — recorrido real, GET/SQL, reintento y limpieza](docs/validacion/postulacion-remota-20261129/Informe.md). Solo debug y datos ficticios; contacto/aporte siguen simulados y no hay garantía de idempotencia.
+
 Cierre técnico EP3: [posición corregida, transición existente y pendientes táctiles/SAF](docs/validacion/ep3-cierre/Informe.md). Incluye evidencia nueva y límites; no declara EP3 al 100% ni cobertura del 80%.
 
 Etapa 3: [respaldo local opcional en aportes — API, verificaciones y límites](docs/validacion/respaldo/README.md). Selección mediante SAF, sin subida ni permisos generales de almacenamiento.

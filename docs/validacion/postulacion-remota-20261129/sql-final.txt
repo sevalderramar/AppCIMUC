@@ -1,0 +1,10 @@
+﻿      current_database       | solicitudes_finales 
+-----------------------------+---------------------
+ appcimuc_participacion_test |                   0
+(1 row)
+
+ ids_de_esta_ejecucion_restantes 
+---------------------------------
+                               0
+(1 row)
+

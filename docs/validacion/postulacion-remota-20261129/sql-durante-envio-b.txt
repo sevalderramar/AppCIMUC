@@ -1,0 +1,5 @@
+﻿ filas_visibles | registro_b_visible 
+----------------+--------------------
+              1 |                  0
+(1 row)
+

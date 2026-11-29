@@ -1,0 +1,29 @@
+﻿[
+    {
+        "suite":  "com.example.appcimuc.repository.PostulacionesRemotasRepositoryTest",
+        "tests":  6,
+        "fallos":  0,
+        "errores":  0,
+        "omitidos":  0,
+        "fechaArchivo":  "2026-11-29T15:22:36.3579732-03:00",
+        "reutilizado":  true
+    },
+    {
+        "suite":  "com.example.appcimuc.viewmodel.ParticipacionRemotaViewModelTest",
+        "tests":  7,
+        "fallos":  0,
+        "errores":  0,
+        "omitidos":  0,
+        "fechaArchivo":  "2026-11-29T15:22:36.3564683-03:00",
+        "reutilizado":  true
+    },
+    {
+        "suite":  "com.example.appcimuc.participacion.controller.SolicitudControllerTest",
+        "tests":  21,
+        "fallos":  0,
+        "errores":  0,
+        "omitidos":  0,
+        "fechaArchivo":  "2026-11-29T15:21:59.3040279-03:00",
+        "reutilizado":  true
+    }
+]

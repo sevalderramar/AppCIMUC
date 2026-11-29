@@ -1,0 +1,12 @@
+﻿                  id                  | proyecto_id  |    nombre     |  estado   | version 
+--------------------------------------+--------------+---------------+-----------+---------
+ 24235cc8-a79f-4718-89e1-594f56b82188 | proy-energia | EP42644E682B  | PENDIENTE |       0
+ 43b3335e-1e75-4b1a-9b72-f45a7c8ad1a8 | proy-energia | EP42644E682BB | PENDIENTE |       0
+(2 rows)
+
+    nombre     | count 
+---------------+-------
+ EP42644E682B  |     1
+ EP42644E682BB |     1
+(2 rows)
+

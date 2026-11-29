@@ -1,0 +1,5 @@
+﻿/appcimuc-catalogo-local-postgres-1 63b36bd5920d39724524b92ae75febeedcac34b85531886c5598d6a4a8988e49 2026-11-29T16:46:11.897954097Z healthy
+/appcimuc-catalogo-local-participacion-postgres-1 4826fdba465ecd9c87cd1af333121198c78c025c16857c247eaa3e23e12e9a4b 2026-11-29T18:03:48.898545092Z healthy
+127.0.0.1:8082 PID=33384
+127.0.0.1:8081 PID=28752
+Android=17; fuente=0.85; fecha=2026-11-29T18:38:47.7471227-03:00
