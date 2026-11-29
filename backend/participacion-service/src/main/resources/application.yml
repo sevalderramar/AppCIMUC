@@ -1,0 +1,29 @@
+server:
+  address: 127.0.0.1
+  port: 8082
+spring:
+  application:
+    name: participacion-service
+  datasource:
+    url: ${PARTICIPACION_DB_URL}
+    username: ${PARTICIPACION_DB_USER}
+    password: ${PARTICIPACION_DB_PASSWORD}
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+      fail-on-null-for-primitives: true
+      fail-on-missing-creator-properties: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  sql:
+    init:
+      mode: never
+  flyway:
+    enabled: true
+    clean-disabled: true
+catalogo:
+  base-url: ${CATALOGO_BASE_URL:http://127.0.0.1:8081}
+  connect-timeout-ms: ${CATALOGO_CONNECT_TIMEOUT_MS:1000}
+  read-timeout-ms: ${CATALOGO_READ_TIMEOUT_MS:2000}

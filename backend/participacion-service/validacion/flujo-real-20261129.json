@@ -1,0 +1,62 @@
+﻿[
+    {
+        "Paso":  "Arranque appcimuc_participacion",
+        "Resultado":  30320
+    },
+    {
+        "Paso":  "Arranque appcimuc_participacion_test",
+        "Resultado":  22536
+    },
+    {
+        "Paso":  "Validación y elegibilidad con Catálogo real",
+        "Resultado":  "400, 422, 422"
+    },
+    {
+        "Paso":  "POST",
+        "Resultado":  "201; id=a03d2d44-7fda-4e23-81aa-fb8d8278c85f; version=0"
+    },
+    {
+        "Paso":  "GET detalle y página",
+        "Resultado":  "200, 200"
+    },
+    {
+        "Paso":  "PUT y conflictos (versión vieja, borrar pendiente)",
+        "Resultado":  "200 version=1; 409; 409"
+    },
+    {
+        "Paso":  "Arranque appcimuc_participacion_test",
+        "Resultado":  33664
+    },
+    {
+        "Paso":  "Persistencia tras reinicio JVM",
+        "Resultado":  "22536 -\u003e 33664; todos los campos iguales"
+    },
+    {
+        "Paso":  "Persistencia tras reinicio PostgreSQL",
+        "Resultado":  "4826fdba465ecd9c87cd1af333121198c78c025c16857c247eaa3e23e12e9a4b 2026-11-29T18:00:42.640926827Z -\u003e 4826fdba465ecd9c87cd1af333121198c78c025c16857c247eaa3e23e12e9a4b 2026-11-29T18:03:48.898545092Z; todos los campos iguales"
+    },
+    {
+        "Paso":  "Arranque appcimuc_participacion_test",
+        "Resultado":  5072
+    },
+    {
+        "Paso":  "Catálogo inaccesible (destino local cerrado)",
+        "Resultado":  "503; sin fila adicional; Catálogo real no detenido"
+    },
+    {
+        "Paso":  "Arranque appcimuc_participacion_test",
+        "Resultado":  32104
+    },
+    {
+        "Paso":  "PATCH conserva historial y DELETE físico",
+        "Resultado":  "200 version=2; GET 200; DELETE viejo 409; DELETE 204; GET 404"
+    },
+    {
+        "Paso":  "Conteo final y cupos",
+        "Resultado":  "0 solicitudes como al inicio; cupos de Catálogo sin cambios"
+    },
+    {
+        "Paso":  "Cierre JVM propia de verificación",
+        "Resultado":  "PID 32104 detenido; bases y volumen conservados"
+    }
+]

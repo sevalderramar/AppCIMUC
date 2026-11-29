@@ -1,0 +1,3 @@
+spring:
+  datasource:
+    url: ${PARTICIPACION_TEST_DB_URL}
