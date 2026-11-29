@@ -1,0 +1,2 @@
+﻿Cuerpo de lector recompilado sin cambios, SHA-256: 13F89A29F4B21E00431B7C5D34F8CB9B5D26437B50BB104F372030130CE24FD9
+34 comprobaciones de lector SAF con dobles JVM correctas; no fallos de proveedor provocados en dispositivo.

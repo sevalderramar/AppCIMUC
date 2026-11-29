@@ -1,0 +1,1 @@
+﻿11-29 17:11:07.318 23923 23923 I EP3Pos  : tipo=PROYECTOS index=0 offset=281 viewport=996 x 1662 range=0:1662 windowDp=411x914 density=2.625 font=1.0 ime=0 total=2 visible=0:controles@(0, -281)/996 x 1342, 1:proyecto-proy-mezclas@(0, 1103)/996 x 559

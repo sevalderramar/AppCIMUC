@@ -1,0 +1,2 @@
+﻿PID 24247 -> 26557
+Diferencias nodos textuales/semanticos+bounds: 0

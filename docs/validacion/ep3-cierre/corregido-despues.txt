@@ -1,0 +1,5 @@
+﻿11-29 17:11:07.298 23923 23923 I EP3Pos  : tipo=PROYECTOS index=0 offset=278 viewport=996 x 1662 range=0:1662 windowDp=411x914 density=2.625 font=1.0 ime=0 total=2 visible=0:controles@(0, -278)/996 x 1342, 1:proyecto-proy-mezclas@(0, 1106)/996 x 559
+11-29 17:11:07.318 23923 23923 I EP3Pos  : tipo=PROYECTOS index=0 offset=281 viewport=996 x 1662 range=0:1662 windowDp=411x914 density=2.625 font=1.0 ime=0 total=2 visible=0:controles@(0, -281)/996 x 1342, 1:proyecto-proy-mezclas@(0, 1103)/996 x 559
+11-29 17:11:20.770 24129 24129 I EP3Pos  : START tipo=PROYECTOS index=0 offset=281
+11-29 17:11:20.771 24129 24129 I EP3Pos  : tipo=PROYECTOS index=0 offset=281 viewport=996 x 1662 range=0:1662 windowDp=411x914 density=2.625 font=1.0 ime=0 total=2 visible=0:controles@(0, -281)/996 x 1392, 1:proyecto-proy-mezclas@(0, 1153)/996 x 559
+11-29 17:11:20.855 24129 24129 I EP3Pos  : tipo=PROYECTOS index=0 offset=281 viewport=996 x 1662 range=0:1662 windowDp=411x914 density=2.625 font=1.0 ime=0 total=2 visible=0:controles@(0, -281)/996 x 1342, 1:proyecto-proy-mezclas@(0, 1103)/996 x 559

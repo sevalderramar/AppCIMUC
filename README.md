@@ -279,6 +279,12 @@ El informe se genera en:
 
 ## Pruebas
 
+Cierre técnico EP3: [posición corregida, transición existente y pendientes táctiles/SAF](docs/validacion/ep3-cierre/Informe.md). Incluye evidencia nueva y límites; no declara EP3 al 100% ni cobertura del 80%.
+
+Etapa 3: [respaldo local opcional en aportes — API, verificaciones y límites](docs/validacion/respaldo/README.md). Selección mediante SAF, sin subida ni permisos generales de almacenamiento.
+
+Diagnóstico acotado del buscador (2026-11-29): [resultado y control manual breve](docs/validacion/mvp11-emulador-20261129/DiagnosticoBuscador.md). Causa no aislada; sin cambios de producción y sin dispositivo conectado para reproducir en esta sesión.
+
 Los casos y evidencias disponibles se encuentran en:
 
 [Pruebas del MVP](docs/PRUEBAS_MVP.md)
