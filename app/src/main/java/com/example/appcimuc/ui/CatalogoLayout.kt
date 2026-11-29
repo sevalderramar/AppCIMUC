@@ -50,7 +50,7 @@ internal fun CatalogoLayout(
                     .fillMaxSize().then(scrollModifier).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                Text("Datos de demostración", style = MaterialTheme.typography.bodySmall)
+                Text("Demostración académica · contenido sintético", style = MaterialTheme.typography.bodySmall)
                 content()
             }
         }

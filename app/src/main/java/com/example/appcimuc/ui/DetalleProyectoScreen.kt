@@ -72,9 +72,18 @@ fun DetalleProyectoScreen(
         } else {
             val nombreCategoria = categoria?.nombre ?: "Categoría no disponible"
             val imagen = proyecto.imagenRes
+            // La lectura principal precede a la fotografía; textos sin truncamiento.
+            Text(proyecto.titulo, style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.primary)
+            Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.small) {
+                Text(proyecto.estado, Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                    style = MaterialTheme.typography.labelLarge)
+            }
+            TituloSeccion("Descripción")
+            Text(proyecto.descripcionCompleta, style = MaterialTheme.typography.bodyLarge)
             if (imagen != null) {
                 Box(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large)) {
-                    Image(painterResource(imagen), contentDescription = "Imagen del proyecto ${proyecto.titulo}",
+                    Image(painterResource(imagen), contentDescription = "Fotografía ilustrativa; no documenta el proyecto ${proyecto.titulo}",
                         modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f), contentScale = ContentScale.Crop)
                     Box(Modifier.matchParentSize().background(Brush.verticalGradient(
                         listOf(Color.Transparent, Color.Black.copy(alpha = .65f)))))
@@ -84,19 +93,14 @@ fun DetalleProyectoScreen(
                             color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
                     }
                 }
+                Text("Fotografía ilustrativa · no documenta este proyecto.", style = MaterialTheme.typography.bodySmall)
             } else {
                 // Sin fotografía local disponible: no se inventa una imagen ni se reserva un gran hueco vacío.
                 Surface(color = MaterialTheme.colorScheme.surface, shape = MaterialTheme.shapes.small) {
                     Text(nombreCategoria, Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
                         color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
                 }
-            }
-            // Bloques separados: el título nunca queda debajo de una etiqueta superpuesta.
-            Text(proyecto.titulo, style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.primary)
-            Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.small) {
-                Text(proyecto.estado, Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                    style = MaterialTheme.typography.labelLarge)
+                Text("Imagen ilustrativa no disponible.", style = MaterialTheme.typography.bodySmall)
             }
             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -108,8 +112,6 @@ fun DetalleProyectoScreen(
                 })
                 IndicadorProyecto("Integrantes", integrantes.size.toString())
             }
-            TituloSeccion("Descripción")
-            Text(proyecto.descripcion, style = MaterialTheme.typography.bodyLarge)
             TituloSeccion("Capacidades I+D")
             if (capacidades.isEmpty()) Text("Sin capacidades relacionadas.")
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -134,6 +136,10 @@ fun DetalleProyectoScreen(
                 }
             }
             TituloSeccion("Participa en este proyecto")
+            OutlinedButton(onClick = { onContactar(proyecto.id) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = MaterialTheme.shapes.medium) {
+                Text("Contactar sobre este proyecto")
+            }
             Button(onClick = { onUnirse(proyecto.id) }, enabled = proyecto.puedePostular,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = MaterialTheme.shapes.medium,
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary,
@@ -148,10 +154,6 @@ fun DetalleProyectoScreen(
                 }, style = MaterialTheme.typography.bodySmall)
             }
             AccionPrincipal("Entregar información al proyecto", onClick = { onAportar(proyecto.id) })
-            OutlinedButton(onClick = { onContactar(proyecto.id) },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = MaterialTheme.shapes.medium) {
-                Text("Contactar sobre este proyecto")
-            }
         }
     }
 }
