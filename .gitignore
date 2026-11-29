@@ -19,8 +19,14 @@ app/build
 local.properties
 
 # Archivos de trabajo personal
-/AGENTS.md
-/DevLog.md
+AGENTS.md
+DevLog.md
 /Avance proyecto CIM UC/
 /docs/diseno/
 *.make
+
+# Credenciales locales y salidas generadas, también en servicios independientes
+.env
+.env.*
+!.env.example
+build/

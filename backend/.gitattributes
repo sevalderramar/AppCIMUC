@@ -1,0 +1,2 @@
+# Los scripts de inicialización se ejecutan dentro del contenedor Linux.
+postgres/*.sh text eol=lf

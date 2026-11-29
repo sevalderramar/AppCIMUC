@@ -1,0 +1,21 @@
+server:
+  address: 127.0.0.1
+  port: 8081
+
+spring:
+  application:
+    name: catalogo-service
+  datasource:
+    url: ${CATALOGO_DB_URL}
+    username: ${CATALOGO_DB_USER}
+    password: ${CATALOGO_DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  sql:
+    init:
+      mode: never
+  flyway:
+    enabled: true
+    clean-disabled: true

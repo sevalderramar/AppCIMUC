@@ -1,0 +1,25 @@
+name: appcimuc-catalogo-local
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Definir POSTGRES_DB en .env}
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Definir POSTGRES_PASSWORD en .env}
+      CATALOGO_DB_USER: ${CATALOGO_DB_USER:?Definir CATALOGO_DB_USER en .env}
+      CATALOGO_DB_PASSWORD: ${CATALOGO_DB_PASSWORD:?Definir CATALOGO_DB_PASSWORD en .env}
+    ports:
+      - "127.0.0.1:${CATALOGO_DB_PORT:-55432}:5432"
+    volumes:
+      - catalogo-pgdata:/var/lib/postgresql/data
+      - ./postgres/init-catalogo.sh:/docker-entrypoint-initdb.d/10-catalogo.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  catalogo-pgdata:
