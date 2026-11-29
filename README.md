@@ -333,5 +333,5 @@ Sus licencias se encuentran en:
 - No ejecuta evaluaciones administrativas.
 - No almacena permanentemente contactos, postulaciones o aportes.
 - No utiliza bases de datos ni servicios productivos.
-- Las fotografías de proyectos son opcionales y no están asignadas en la muestra actual.
+- Las fotografías de proyectos son opcionales; la muestra asigna dos JPG ilustrativos a Materiales reciclados y Eficiencia de procesos. Ambos recursos están incluidos en el repositorio y no documentan proyectos reales de CIM UC.
 - La cobertura completa de interacción y adaptación visual requiere finalizar las pruebas pendientes.
