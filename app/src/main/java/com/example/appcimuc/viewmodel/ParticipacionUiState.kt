@@ -1,15 +1,18 @@
 package com.example.appcimuc.viewmodel
 
 import com.example.appcimuc.model.Proyecto
+import com.example.appcimuc.model.RespaldoLocal
 
 enum class TipoParticipacion { POSTULACION, APORTE }
 enum class CampoParticipacion { NOMBRE, CORREO, INSTITUCION, MOTIVACION, ASUNTO, INFORMACION, FUENTE }
 enum class ModalParticipacion { CERRADO, POSTULACION, APORTE, EXITO_POSTULACION, EXITO_APORTE }
 
-data class FormularioParticipacion(
+data class FormularioParticipacion @JvmOverloads constructor(
     val valores: Map<CampoParticipacion, String> = emptyMap(),
     val errores: Map<CampoParticipacion, String> = emptyMap(),
-    val intento: Int = 0
+    val intento: Int = 0,
+    val respaldo: RespaldoLocal? = null,
+    val errorRespaldo: String? = null
 )
 
 data class ParticipacionUiState(

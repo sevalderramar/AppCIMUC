@@ -35,6 +35,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import com.example.appcimuc.R
+import com.example.appcimuc.model.RespaldoLocal
 import com.example.appcimuc.ui.theme.ParticipacionEstilo
 import com.example.appcimuc.viewmodel.*
 
@@ -61,7 +62,10 @@ fun ParticipacionModales(
     estado: ParticipacionUiState,
     onCerrar: () -> Unit,
     onCampo: (TipoParticipacion, CampoParticipacion, String) -> Unit,
-    onEnviar: (TipoParticipacion) -> Unit
+    onEnviar: (TipoParticipacion) -> Unit,
+    onRespaldo: (RespaldoLocal?) -> Unit = {},
+    onQuitarRespaldo: () -> Unit = {},
+    onErrorRespaldo: (String) -> Unit = {}
 ) {
     val proyecto = estado.proyecto ?: return
     when (estado.modal) {
@@ -69,7 +73,7 @@ fun ParticipacionModales(
         ModalParticipacion.POSTULACION -> HojaParticipacion(TipoParticipacion.POSTULACION, proyecto.titulo,
             estado.postulacion, onCerrar, onCampo, onEnviar)
         ModalParticipacion.APORTE -> HojaParticipacion(TipoParticipacion.APORTE, proyecto.titulo,
-            estado.aporte, onCerrar, onCampo, onEnviar)
+            estado.aporte, onCerrar, onCampo, onEnviar, onRespaldo, onQuitarRespaldo, onErrorRespaldo)
         ModalParticipacion.EXITO_POSTULACION -> ExitoParticipacion(TipoParticipacion.POSTULACION, onCerrar)
         ModalParticipacion.EXITO_APORTE -> ExitoParticipacion(TipoParticipacion.APORTE, onCerrar)
     }
@@ -80,7 +84,10 @@ fun ParticipacionModales(
 private fun HojaParticipacion(
     tipo: TipoParticipacion, proyecto: String, formulario: FormularioParticipacion,
     onCerrar: () -> Unit, onCampo: (TipoParticipacion, CampoParticipacion, String) -> Unit,
-    onEnviar: (TipoParticipacion) -> Unit
+    onEnviar: (TipoParticipacion) -> Unit,
+    onRespaldo: (RespaldoLocal?) -> Unit = {},
+    onQuitarRespaldo: () -> Unit = {},
+    onErrorRespaldo: (String) -> Unit = {}
 ) {
     val esPostulacion = tipo == TipoParticipacion.POSTULACION
     val campos = remember(tipo) { camposModal(tipo) }
@@ -199,6 +206,9 @@ private fun HojaParticipacion(
                                 )
                             )
                         }
+                    }
+                    if (!esPostulacion) {
+                        RespaldoAporteSelector(formulario, onRespaldo, onQuitarRespaldo, onErrorRespaldo)
                     }
                     Button(onClick = { onEnviar(tipo) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                         shape = ParticipacionEstilo.formaBoton,

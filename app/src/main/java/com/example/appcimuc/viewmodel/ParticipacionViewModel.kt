@@ -3,6 +3,7 @@ package com.example.appcimuc.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.example.appcimuc.repository.AppRepository
+import com.example.appcimuc.model.RespaldoLocal
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -17,6 +18,11 @@ class ParticipacionViewModel(proyectoId: String, repository: AppRepository = App
     fun cambiar(tipo: TipoParticipacion, campo: CampoParticipacion, valor: String) {
         _uiState.update { cambiarCampoParticipacion(it, tipo, campo, valor) }
     }
+    fun seleccionarRespaldo(respaldo: RespaldoLocal?) {
+        _uiState.update { seleccionarRespaldoAporte(it, respaldo) }
+    }
+    fun quitarRespaldo() { _uiState.update(::quitarRespaldoAporte) }
+    fun errorRespaldo(mensaje: String) { _uiState.update { errorRespaldoAporte(it, mensaje) } }
     fun enviar(tipo: TipoParticipacion): Boolean {
         val actual = _uiState.value
         val siguiente = enviarParticipacion(actual, tipo)

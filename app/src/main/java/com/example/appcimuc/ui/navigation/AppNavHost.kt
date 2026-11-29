@@ -162,6 +162,9 @@ fun AppNavHost() {
                 ParticipacionModales(estado = participacion,
                     onCerrar = { teclado?.hide(); foco.clearFocus(); participacionViewModel.cerrar() },
                     onCampo = participacionViewModel::cambiar,
+                    onRespaldo = participacionViewModel::seleccionarRespaldo,
+                    onQuitarRespaldo = participacionViewModel::quitarRespaldo,
+                    onErrorRespaldo = participacionViewModel::errorRespaldo,
                     onEnviar = { tipo ->
                         if (participacionViewModel.enviar(tipo)) { teclado?.hide(); foco.clearFocus() }
                     })
