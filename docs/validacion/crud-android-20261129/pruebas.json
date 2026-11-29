@@ -1,0 +1,38 @@
+﻿{
+    "apkSha256":  "75C58B83C8152D67BA61DC3DD8520F768A3034465BF00C4F3222B1983B5D3E7E",
+    "resultados":  [
+                       {
+                           "fallos":  0,
+                           "tests":  9,
+                           "archivo":  "TEST-com.example.appcimuc.repository.GestionSolicitudesRepositoryTest.xml",
+                           "clase":  "com.example.appcimuc.repository.GestionSolicitudesRepositoryTest",
+                           "omitidos":  0,
+                           "errores":  0
+                       },
+                       {
+                           "fallos":  0,
+                           "tests":  6,
+                           "archivo":  "TEST-com.example.appcimuc.repository.PostulacionesRemotasRepositoryTest.xml",
+                           "clase":  "com.example.appcimuc.repository.PostulacionesRemotasRepositoryTest",
+                           "omitidos":  0,
+                           "errores":  0
+                       },
+                       {
+                           "fallos":  0,
+                           "tests":  7,
+                           "archivo":  "TEST-com.example.appcimuc.viewmodel.ParticipacionRemotaViewModelTest.xml",
+                           "clase":  "com.example.appcimuc.viewmodel.ParticipacionRemotaViewModelTest",
+                           "omitidos":  0,
+                           "errores":  0
+                       },
+                       {
+                           "fallos":  0,
+                           "tests":  8,
+                           "archivo":  "TEST-com.example.appcimuc.viewmodel.SolicitudesViewModelTest.xml",
+                           "clase":  "com.example.appcimuc.viewmodel.SolicitudesViewModelTest",
+                           "omitidos":  0,
+                           "errores":  0
+                       }
+                   ],
+    "ejecucion":  "Dirigida a gestion nueva y POST por interfaz compartida; sin suites backend"
+}

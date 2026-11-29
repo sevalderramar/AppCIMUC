@@ -35,3 +35,22 @@ sealed interface ResultadoPostulacion {
     data class Fallo(val mensaje: String, val campos: Map<String, String> = emptyMap(),
         val registroIncierto: Boolean = false) : ResultadoPostulacion
 }
+
+data class EditarSolicitudDto(
+    val nombre: String, val correo: String, val institucion: String,
+    val motivacion: String, val version: Long
+)
+
+data class CancelarSolicitudDto(val estado: String = "CANCELADA", val version: Long)
+
+data class PaginaSolicitudesDto(
+    val items: List<SolicitudRespuestaDto>? = null,
+    val page: Int? = null, val size: Int? = null,
+    val totalElements: Long? = null, val totalPages: Int? = null
+)
+
+sealed interface ResultadoGestion<out T> {
+    data class Exito<T>(val dato: T) : ResultadoGestion<T>
+    data class Fallo(val mensaje: String, val codigo: Int? = null,
+        val campos: Map<String, String> = emptyMap(), val requiereConsulta: Boolean = false) : ResultadoGestion<Nothing>
+}

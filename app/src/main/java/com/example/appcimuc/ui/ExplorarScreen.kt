@@ -61,7 +61,8 @@ fun ExplorarScreen(
     onBack: () -> Unit,
     preferencias: PreferenciasFiltrosUiState = PreferenciasFiltrosUiState(),
     onRecordarFiltros: (Boolean) -> Unit = {},
-    onReintentarPreferencias: () -> Unit = {}
+    onReintentarPreferencias: () -> Unit = {},
+    onBibliografia: (() -> Unit)? = null
 ) {
     // rememberLazyGridState utiliza Saver: una posición independiente por tipo, restaurable
     // en la entrada de Navigation al regresar de detalle, cambiar de pestaña o rotar.
@@ -97,17 +98,24 @@ fun ExplorarScreen(
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 item(key = "controles", span = { GridItemSpan(maxLineSpan) }) {
-                    ControlesExplorar(
-                        estado = estado,
-                        onTipo = { ocultarTeclado(); onTipo(it) },
-                        onBuscar = { onBuscar(it); reiniciarPosicion() },
-                        onCategoria = { ocultarTeclado(); onCategoria(it); reiniciarPosicion() },
-                        onAnio = { ocultarTeclado(); onAnio(it); reiniciarPosicion() },
-                        onLimpiar = { ocultarTeclado(); onLimpiar(); reiniciarPosicion() },
-                        preferencias = preferencias,
-                        onRecordarFiltros = onRecordarFiltros,
-                        onReintentarPreferencias = onReintentarPreferencias
-                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        onBibliografia?.let { abrir ->
+                            OutlinedButton(onClick = { ocultarTeclado(); abrir() }, modifier = Modifier.fillMaxWidth()) {
+                                Text("Bibliografía externa · Crossref")
+                            }
+                        }
+                        ControlesExplorar(
+                            estado = estado,
+                            onTipo = { ocultarTeclado(); onTipo(it) },
+                            onBuscar = { onBuscar(it); reiniciarPosicion() },
+                            onCategoria = { ocultarTeclado(); onCategoria(it); reiniciarPosicion() },
+                            onAnio = { ocultarTeclado(); onAnio(it); reiniciarPosicion() },
+                            onLimpiar = { ocultarTeclado(); onLimpiar(); reiniciarPosicion() },
+                            preferencias = preferencias,
+                            onRecordarFiltros = onRecordarFiltros,
+                            onReintentarPreferencias = onReintentarPreferencias
+                        )
+                    }
                 }
                 if (estado.cantidadResultados == 0) {
                     item(key = "vacio", span = { GridItemSpan(maxLineSpan) }) {

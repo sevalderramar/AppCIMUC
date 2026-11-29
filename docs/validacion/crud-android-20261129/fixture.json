@@ -1,0 +1,19 @@
+﻿{
+    "id":  "23cdcb5f-2dc9-4c09-a76c-9fa8e8779417",
+    "location":  "/api/v1/solicitudes/23cdcb5f-2dc9-4c09-a76c-9fa8e8779417",
+    "origen":  "Fixture HTTP para probar operaciones Android nuevas; POST Android ya acreditado en 4.2",
+    "marker":  "EP436D45BAEB98",
+    "solicitud":  {
+                      "id":  "23cdcb5f-2dc9-4c09-a76c-9fa8e8779417",
+                      "proyectoId":  "proy-energia",
+                      "nombre":  "EP436D45BAEB98",
+                      "correo":  "ep43@example.test",
+                      "institucion":  "Demo43",
+                      "motivacion":  "Prueba ficticia EP436D45BAEB98",
+                      "estado":  "PENDIENTE",
+                      "creadaEn":  "2026-11-29T22:07:42.546102Z",
+                      "actualizadaEn":  "2026-11-29T22:07:42.546102Z",
+                      "version":  0
+                  },
+    "status":  201
+}

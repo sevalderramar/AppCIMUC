@@ -28,6 +28,7 @@ internal fun CatalogoLayout(
     titulo: String,
     onBack: () -> Unit,
     scroll: Boolean = true,
+    aviso: String = "Demostración académica · contenido sintético",
     content: @Composable ColumnScope.() -> Unit
 ) {
     Scaffold(topBar = {
@@ -50,7 +51,7 @@ internal fun CatalogoLayout(
                     .fillMaxSize().then(scrollModifier).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                Text("Demostración académica · contenido sintético", style = MaterialTheme.typography.bodySmall)
+                Text(aviso, style = MaterialTheme.typography.bodySmall)
                 content()
             }
         }

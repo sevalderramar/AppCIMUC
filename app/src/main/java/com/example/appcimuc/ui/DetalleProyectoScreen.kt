@@ -60,7 +60,8 @@ fun DetalleProyectoScreen(
     onUnirse: (String) -> Unit,
     onAportar: (String) -> Unit,
     onBack: () -> Unit,
-    recursos: List<Recurso> = emptyList()
+    recursos: List<Recurso> = emptyList(),
+    onSolicitudes: ((String) -> Unit)? = null
 ) {
     var recursoAbiertoId by rememberSaveable(proyecto?.id) { mutableStateOf<String?>(null) }
     recursos.find { it.id == recursoAbiertoId }?.let { recurso ->
@@ -136,6 +137,11 @@ fun DetalleProyectoScreen(
                 }
             }
             TituloSeccion("Participa en este proyecto")
+            onSolicitudes?.let { abrir ->
+                OutlinedButton(onClick = { abrir(proyecto.id) }, modifier = Modifier.fillMaxWidth()) {
+                    Text("Consultar y gestionar solicitudes")
+                }
+            }
             OutlinedButton(onClick = { onContactar(proyecto.id) },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = MaterialTheme.shapes.medium) {
                 Text("Contactar sobre este proyecto")

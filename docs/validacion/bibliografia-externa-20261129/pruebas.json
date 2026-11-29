@@ -1,0 +1,30 @@
+﻿{
+    "tests":  [
+                  {
+                      "fallos":  0,
+                      "tests":  13,
+                      "archivo":  "TEST-com.example.appcimuc.repository.BibliografiaRepositoryTest.xml",
+                      "clase":  "com.example.appcimuc.repository.BibliografiaRepositoryTest",
+                      "omitidos":  0,
+                      "errores":  0
+                  },
+                  {
+                      "fallos":  0,
+                      "tests":  3,
+                      "archivo":  "TEST-com.example.appcimuc.ui.BibliografiaEnlaceTest.xml",
+                      "clase":  "com.example.appcimuc.ui.BibliografiaEnlaceTest",
+                      "omitidos":  0,
+                      "errores":  0
+                  },
+                  {
+                      "fallos":  0,
+                      "tests":  5,
+                      "archivo":  "TEST-com.example.appcimuc.viewmodel.BibliografiaViewModelTest.xml",
+                      "clase":  "com.example.appcimuc.viewmodel.BibliografiaViewModelTest",
+                      "omitidos":  0,
+                      "errores":  0
+                  }
+              ],
+    "apkSha256":  "9673B2688CA568F6CABEC666981EC6B7CE2CA292EBBBE2BEF6BA2DA92D51F7AA",
+    "ejecucion":  "Solo clases nuevas de bibliografia; dobles HTTP, reloj, repositorio y apertura"
+}
