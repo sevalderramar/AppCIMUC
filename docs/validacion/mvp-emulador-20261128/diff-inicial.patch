@@ -1,0 +1,159 @@
+﻿diff --git a/app/src/main/java/com/example/appcimuc/model/Proyecto.kt b/app/src/main/java/com/example/appcimuc/model/Proyecto.kt
+index b3b95eb..c36efc0 100644
+--- a/app/src/main/java/com/example/appcimuc/model/Proyecto.kt
++++ b/app/src/main/java/com/example/appcimuc/model/Proyecto.kt
+@@ -1,7 +1,7 @@
+ package com.example.appcimuc.model
+ 
+ // Relaciones provisionales por ID; pendientes de contraste con el diagrama del equipo.
+-data class Proyecto(
++data class Proyecto @JvmOverloads constructor(
+     val id: String,
+     val titulo: String,
+     val descripcion: String,
+@@ -14,7 +14,9 @@ data class Proyecto(
+     val imagenRes: Int? = null,
+     // null significa informaci├│n desconocida, no cero ni rechazo de postulaciones.
+     val cuposDisponibles: Int? = null,
+-    val aceptaPostulaciones: Boolean? = null
++    val aceptaPostulaciones: Boolean? = null,
++    // La descripci├│n anterior se conserva como resumen. No se persiste ninguna entidad.
++    val descripcionCompleta: String = descripcion
+ ) {
+     val puedePostular: Boolean get() = aceptaPostulaciones == true && (cuposDisponibles ?: 0) > 0
+ }
+diff --git a/app/src/main/java/com/example/appcimuc/repository/CatalogoEjemplo.kt b/app/src/main/java/com/example/appcimuc/repository/CatalogoEjemplo.kt
+index c2df281..fcc9557 100644
+--- a/app/src/main/java/com/example/appcimuc/repository/CatalogoEjemplo.kt
++++ b/app/src/main/java/com/example/appcimuc/repository/CatalogoEjemplo.kt
+@@ -24,13 +24,25 @@ internal object CatalogoEjemplo {
+     val proyectos = listOf(
+         Proyecto("proy-reciclaje", "Materiales reciclados", "Estudio sint├®tico de mezclas recicladas y sus propiedades.",
+             "cat-materiales", 2025, listOf("int-ana", "int-luis"), listOf("cap-ensayos"), estado = "Finalizado",
+-            cuposDisponibles = 0, aceptaPostulaciones = false),
++            imagenRes = R.drawable.ilustracion_reciclaje, cuposDisponibles = 0, aceptaPostulaciones = false,
++            descripcionCompleta = "Ejemplo acad├®mico para explorar la reutilizaci├│n de part├¡culas de madera en mezclas de estudio. " +
++                "Se organiza una comparaci├│n de muestras mediante ensayos de materiales, sin presentar mediciones ni resultados reales.\n\n" +
++                "La ficha se marca como finalizada ├║nicamente para probar estados del cat├ílogo. Su equipo y relaciones son ficticios; " +
++                "no describe un proyecto ejecutado por CIM UC."),
+         Proyecto("proy-energia", "Eficiencia de procesos", "Simulaci├│n sint├®tica de alternativas para reducir el uso de energ├¡a.",
+             "cat-procesos", 2026, listOf("int-luis"), listOf("cap-modelado"), estado = "En desarrollo",
+-            cuposDisponibles = 2, aceptaPostulaciones = true),
++            imagenRes = R.drawable.ilustracion_procesos, cuposDisponibles = 2, aceptaPostulaciones = true,
++            descripcionCompleta = "Ejercicio sint├®tico de modelado de escenarios de un proceso de transformaci├│n de madera. " +
++                "Permite discutir c├│mo comparar alternativas operativas y consumo de energ├¡a antes de realizar mediciones.\n\n" +
++                "Los dos cupos son datos de demostraci├│n para el formulario simulado. No representan una convocatoria, " +
++                "ahorro energ├®tico comprobado ni actividad institucional."),
+         Proyecto("proy-mezclas", "Dise├▒o de mezclas", "Comparaci├│n sint├®tica de formulaciones mediante ensayos y modelado.",
+             "cat-materiales", 2026, listOf("int-ana"), listOf("cap-ensayos", "cap-modelado"), estado = "En desarrollo",
+-            cuposDisponibles = 1, aceptaPostulaciones = true)
++            cuposDisponibles = 1, aceptaPostulaciones = true,
++            descripcionCompleta = "Caso acad├®mico de comparaci├│n de formulaciones de estudio que combina la planificaci├│n de " +
++                "ensayos de materiales con el modelado de procesos.\n\nSe plantea registrar qu├® caracter├¡sticas se comparar├¡an " +
++                "entre muestras, sin definir composiciones, propiedades certificadas o resultados experimentales. " +
++                "El equipo, el cupo y la aceptaci├│n de postulaciones son ficticios.")
+     )
+     val recursos = listOf(
+         Recurso("rec-reciclaje", "proy-reciclaje", "Nota de materiales ┬À demostraci├│n", R.raw.nota_reciclaje),
+diff --git a/app/src/main/java/com/example/appcimuc/ui/CatalogoLayout.kt b/app/src/main/java/com/example/appcimuc/ui/CatalogoLayout.kt
+index c8f360e..33a885c 100644
+--- a/app/src/main/java/com/example/appcimuc/ui/CatalogoLayout.kt
++++ b/app/src/main/java/com/example/appcimuc/ui/CatalogoLayout.kt
+@@ -50,7 +50,7 @@ internal fun CatalogoLayout(
+                     .fillMaxSize().then(scrollModifier).padding(16.dp),
+                 verticalArrangement = Arrangement.spacedBy(16.dp)
+             ) {
+-                Text("Datos de demostraci├│n", style = MaterialTheme.typography.bodySmall)
++                Text("Demostraci├│n acad├®mica ┬À contenido sint├®tico", style = MaterialTheme.typography.bodySmall)
+                 content()
+             }
+         }
+diff --git a/app/src/main/java/com/example/appcimuc/ui/CimComponents.kt b/app/src/main/java/com/example/appcimuc/ui/CimComponents.kt
+index 40145d9..c86a579 100644
+--- a/app/src/main/java/com/example/appcimuc/ui/CimComponents.kt
++++ b/app/src/main/java/com/example/appcimuc/ui/CimComponents.kt
+@@ -53,6 +53,7 @@ internal fun ProyectoCard(proyecto: Proyecto, onProyecto: (String) -> Unit, cate
+             }
+         }
+         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
++            if (imagenRes != null) Text("Fotograf├¡a ilustrativa", style = MaterialTheme.typography.bodySmall)
+             Text(proyecto.titulo, style = MaterialTheme.typography.titleMedium)
+             FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp),
+                 verticalArrangement = Arrangement.spacedBy(8.dp)) {
+diff --git a/app/src/main/java/com/example/appcimuc/ui/DetalleProyectoScreen.kt b/app/src/main/java/com/example/appcimuc/ui/DetalleProyectoScreen.kt
+index ff25dbd..eb2f175 100644
+--- a/app/src/main/java/com/example/appcimuc/ui/DetalleProyectoScreen.kt
++++ b/app/src/main/java/com/example/appcimuc/ui/DetalleProyectoScreen.kt
+@@ -72,9 +72,18 @@ fun DetalleProyectoScreen(
+         } else {
+             val nombreCategoria = categoria?.nombre ?: "Categor├¡a no disponible"
+             val imagen = proyecto.imagenRes
++            // La lectura principal precede a la fotograf├¡a; textos sin truncamiento.
++            Text(proyecto.titulo, style = MaterialTheme.typography.headlineMedium,
++                color = MaterialTheme.colorScheme.primary)
++            Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.small) {
++                Text(proyecto.estado, Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
++                    style = MaterialTheme.typography.labelLarge)
++            }
++            TituloSeccion("Descripci├│n")
++            Text(proyecto.descripcionCompleta, style = MaterialTheme.typography.bodyLarge)
+             if (imagen != null) {
+                 Box(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large)) {
+-                    Image(painterResource(imagen), contentDescription = "Imagen del proyecto ${proyecto.titulo}",
++                    Image(painterResource(imagen), contentDescription = "Fotograf├¡a ilustrativa; no documenta el proyecto ${proyecto.titulo}",
+                         modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f), contentScale = ContentScale.Crop)
+                     Box(Modifier.matchParentSize().background(Brush.verticalGradient(
+                         listOf(Color.Transparent, Color.Black.copy(alpha = .65f)))))
+@@ -84,19 +93,14 @@ fun DetalleProyectoScreen(
+                             color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
+                     }
+                 }
++                Text("Fotograf├¡a ilustrativa ┬À no documenta este proyecto.", style = MaterialTheme.typography.bodySmall)
+             } else {
+                 // Sin fotograf├¡a local disponible: no se inventa una imagen ni se reserva un gran hueco vac├¡o.
+                 Surface(color = MaterialTheme.colorScheme.surface, shape = MaterialTheme.shapes.small) {
+                     Text(nombreCategoria, Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                         color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
+                 }
+-            }
+-            // Bloques separados: el t├¡tulo nunca queda debajo de una etiqueta superpuesta.
+-            Text(proyecto.titulo, style = MaterialTheme.typography.headlineMedium,
+-                color = MaterialTheme.colorScheme.primary)
+-            Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.small) {
+-                Text(proyecto.estado, Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+-                    style = MaterialTheme.typography.labelLarge)
++                Text("Imagen ilustrativa no disponible.", style = MaterialTheme.typography.bodySmall)
+             }
+             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp),
+                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
+@@ -108,8 +112,6 @@ fun DetalleProyectoScreen(
+                 })
+                 IndicadorProyecto("Integrantes", integrantes.size.toString())
+             }
+-            TituloSeccion("Descripci├│n")
+-            Text(proyecto.descripcion, style = MaterialTheme.typography.bodyLarge)
+             TituloSeccion("Capacidades I+D")
+             if (capacidades.isEmpty()) Text("Sin capacidades relacionadas.")
+             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+@@ -134,6 +136,10 @@ fun DetalleProyectoScreen(
+                 }
+             }
+             TituloSeccion("Participa en este proyecto")
++            OutlinedButton(onClick = { onContactar(proyecto.id) },
++                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = MaterialTheme.shapes.medium) {
++                Text("Contactar sobre este proyecto")
++            }
+             Button(onClick = { onUnirse(proyecto.id) }, enabled = proyecto.puedePostular,
+                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = MaterialTheme.shapes.medium,
+                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary,
+@@ -148,10 +154,6 @@ fun DetalleProyectoScreen(
+                 }, style = MaterialTheme.typography.bodySmall)
+             }
+             AccionPrincipal("Entregar informaci├│n al proyecto", onClick = { onAportar(proyecto.id) })
+-            OutlinedButton(onClick = { onContactar(proyecto.id) },
+-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = MaterialTheme.shapes.medium) {
+-                Text("Contactar sobre este proyecto")
+-            }
+         }
+     }
+ }

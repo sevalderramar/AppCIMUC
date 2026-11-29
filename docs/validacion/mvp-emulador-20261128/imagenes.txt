@@ -1,0 +1,5 @@
+﻿Referencias del catalogo local; comprobacion de existencia y empaquetado. No se agregaron archivos a Git.
+R.drawable.ilustracion_reciclaje -> C:\Users\sebyv\Desktop\AppCIMUC\app\src\main\res\drawable-nodpi\ilustracion_reciclaje.jpg; existe=True; SHA256=94981E0197BA044E8344DA2A2621F99E0EAA110C2C6137204A9986537AE39944
+R.drawable.ilustracion_procesos -> C:\Users\sebyv\Desktop\AppCIMUC\app\src\main\res\drawable-nodpi\ilustracion_procesos.jpg; existe=True; SHA256=ED62585D080EE605754B7DA662993197E83F1920D6C8C1810F2C44E3F0EF78B5
+APK entry=res/drawable-nodpi-v4/ilustracion_procesos.jpg bytes=329431
+APK entry=res/drawable-nodpi-v4/ilustracion_reciclaje.jpg bytes=1120188

@@ -1,0 +1,38 @@
+﻿proceso-01-contexto-antes
+text=ENSAYOS desc= bounds=[42,378][1038,605] checked=false
+text= desc= bounds=[254,873][521,999] checked=true
+text= desc= bounds=[254,1109][427,1235] checked=true
+text=1 resultado desc= bounds=[42,1267][289,1326] checked=false
+text=Diseño de mezclas desc= bounds=[95,1689][518,1748] checked=false
+proceso-03-contexto-restaurado
+text= desc= bounds=[42,380][307,506] checked=true
+text=ENSAYOS desc= bounds=[42,538][1038,765] checked=false
+text= desc= bounds=[254,1033][521,1159] checked=true
+text= desc= bounds=[254,1269][427,1395] checked=true
+text=1 resultado desc= bounds=[42,1427][289,1486] checked=false
+text=Diseño de mezclas desc= bounds=[95,1849][518,1908] checked=false
+ime150-post-04-ultimo-ime
+text=Diseño de mezclas desc= bounds=[505,198][1042,247] checked=false
+text= desc=Cerrar formulario bounds=[1933,119][1996,182] checked=false
+text=Motivacion ficticia extra desc= bounds=[505,257][2027,444] checked=false
+ime150-post-06-scroll
+text=Diseño de mezclas desc= bounds=[505,202][1042,247] checked=false
+text= desc=Cerrar formulario bounds=[1933,119][1996,182] checked=false
+text=Motivacion ficticia extra	 desc=Motivación y competencias relevantes bounds=[505,194][2027,202] checked=false
+text=Enviar solicitud desc= bounds=[1058,282][1475,355] checked=false
+ime150-post-10-cerrar-real-ime
+text=Diseño de mezclas desc= bounds=[505,198][1042,247] checked=false
+text= desc=Cerrar formulario bounds=[1933,119][1996,182] checked=false
+text= desc= bounds=[505,257][2027,444] checked=false
+ime150-aporte-03-ultimo-real-ime
+text=Diseño de mezclas desc= bounds=[505,198][1042,226] checked=false
+text= desc=Cerrar formulario bounds=[1933,119][1996,182] checked=false
+text=Referencia ficticia extra desc= bounds=[505,226][2027,444] checked=false
+ime150-aporte-04-boton-real-ime
+text=Diseño de mezclas desc= bounds=[505,202][1042,247] checked=false
+text= desc=Cerrar formulario bounds=[1933,119][1996,182] checked=false
+text=Referencia ficticia extra desc=Fuente o respaldo (opcional) bounds=[505,194][2027,202] checked=false
+text=Enviar información desc= bounds=[1010,282][1522,355] checked=false
+ime150-aporte-06-cerrar-real-ime
+text= desc=Cerrar formulario bounds=[1933,119][1996,182] checked=false
+text=Borrador Demo desc= bounds=[505,194][2027,388] checked=false

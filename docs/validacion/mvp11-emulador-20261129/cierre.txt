@@ -1,0 +1,2 @@
+﻿Foco AppCIMUC; PID=14012; fecha=2026-11-29T00:44:43.6345481-03:00
+Clipboard host restaurado al texto original=True

@@ -1,0 +1,7 @@
+﻿Starting: Intent { flg=0x10008000 cmp=com.example.appcimuc/.MainActivity }
+Status: ok
+LaunchState: WARM
+Activity: com.example.appcimuc/.MainActivity
+TotalTime: 229
+WaitTime: 234
+Complete

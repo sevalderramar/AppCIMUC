@@ -1,0 +1,11 @@
+﻿06c-resultado-mezclas checked=Recordar filtros de proyectos,Recuerda solo categoría y año. No guarda la búsqueda. / Materiales / 2026 inputs=ENSAYOS card=[95,1689][518,1748]
+38-catalogo-contexto checked=Proyectos / Recordar filtros de proyectos,Recuerda solo categoría y año. No guarda la búsqueda. / Materiales / 2026 inputs=ENSAYOS card=[95,1899][518,1958]
+38b-catalogo-regreso-repetido checked=Proyectos / Recordar filtros de proyectos,Recuerda solo categoría y año. No guarda la búsqueda. / Materiales / 2026 inputs=ENSAYOS card=[95,1899][518,1958]
+44-recordar-true-antes checked=Proyectos / Recordar filtros de proyectos,Recuerda solo categoría y año. No guarda la búsqueda. / Materiales / 2026 inputs=ENSAYOS card=[95,1970][518,2029]
+45-recordar-true-despues checked=Proyectos / Recordar filtros de proyectos,Recuerda solo categoría y año. No guarda la búsqueda. / Materiales / 2026 inputs= card=[95,1970][518,2029]
+46-recordar-false-sesion checked=Proyectos / Materiales / 2026 inputs= card=[95,1970][518,2029]
+47-recordar-false-inicio checked=Proyectos / Todos / Todos inputs= card=
+82-j-activo-proceso-antes checked=Proyectos / Recordar filtros de proyectos,Recuerda solo categoría y año. No guarda la búsqueda. / Materiales / 2026 inputs=ENSAYOS card=[95,1970][518,2029]
+83-j-activo-proceso-nuevo checked=Proyectos / Recordar filtros de proyectos,Recuerda solo categoría y año. No guarda la búsqueda. / Materiales / 2026 inputs= card=[95,1970][518,2029]
+84-j-desactivado-proceso-antes checked=Proyectos / Materiales / 2026 inputs= card=[95,1970][518,2029]
+85-j-desactivado-proceso-nuevo checked=Proyectos / Todos / Todos inputs= card=

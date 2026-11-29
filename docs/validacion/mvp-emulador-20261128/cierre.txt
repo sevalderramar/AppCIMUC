@@ -1,0 +1,8 @@
+﻿PID app al cierre=19156
+  mCurrentFocus=Window{ac1f50d u0 com.example.appcimuc/com.example.appcimuc.MainActivity}
+      mCurrentRotation=ROTATION_0
+Cierre final 2026-11-28T23:56:50.9362643-03:00; PID=5865; AppCIMUC al frente
+Comprobacion final font_scale=1.0
+Comprobacion final accelerometer_rotation=1
+Comprobacion final user_rotation=0
+Comprobacion final show_ime_with_hard_keyboard=0

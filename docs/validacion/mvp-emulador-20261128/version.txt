@@ -1,0 +1,26 @@
+﻿90f2929ad796b02ea12592bd7c7734d9954880b0
+2026-10-26 01:03:34 -0300
+docs: README adctualizado + archivos al .gitignore
+main
+
+
+Algorithm : SHA256
+Hash      : 292531813B20A792864EB1AB5F466777ED714483335522A6C270C139D1A69689
+Path      : C:\Users\sebyv\Desktop\AppCIMUC\app\build\outputs\apk\debug\app-debug.apk
+
+
+
+
+
+
+Algorithm : SHA256
+Hash      : ED62585D080EE605754B7DA662993197E83F1920D6C8C1810F2C44E3F0EF78B5
+Path      : C:\Users\sebyv\Desktop\AppCIMUC\app\src\main\res\drawable-nodpi\ilustracion_procesos.jpg
+
+Algorithm : SHA256
+Hash      : 94981E0197BA044E8344DA2A2621F99E0EAA110C2C6137204A9986537AE39944
+Path      : C:\Users\sebyv\Desktop\AppCIMUC\app\src\main\res\drawable-nodpi\ilustracion_reciclaje.jpg
+
+
+
+

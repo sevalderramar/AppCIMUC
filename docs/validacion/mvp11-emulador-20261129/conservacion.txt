@@ -1,0 +1,3 @@
+﻿Baseline archivos=297; cambios hasta antes de documentar=0
+Comprobacion final: baseline=297; diferencias=1
+C:\Users\sebyv\Desktop\AppCIMUC\docs\PRUEBAS_MVP.md

@@ -1,0 +1,55 @@
+﻿
+  * Task{5607684 #17 type=standard A=10235:com.example.appcimuc U=0 visible=true visibleRequested=true mode=fullscreen 
+translucent=false sz=1}
+    topResumedActivity=ActivityRecord{232898408 u0 com.example.appcimuc/.MainActivity t17}
+    * Hist  #0: ActivityRecord{232898408 u0 com.example.appcimuc/.MainActivity t17}
+      rootOfTask=true task=Task{5607684 #17 type=standard A=10235:com.example.appcimuc}
+  * Task{ce1c8eb #1 type=home U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+    * Task{c069b1e #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity U=0 rootTaskId=1 
+visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+        rootOfTask=true task=Task{c069b1e #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
+  * Task{e09cb83 #3 name=Bubbles type=undefined U=0 visible=false visibleRequested=false mode=multi-window 
+translucent=true sz=1}
+    * Task{a16c056 #0 name=Bubbles-visibility-barrier type=undefined U=0 rootTaskId=3 visible=false 
+visibleRequested=false mode=multi-window translucent=true sz=0}
+  * Task{f3fdc15 #4 name=SplitRoot type=undefined U=0 visible=false visibleRequested=false mode=fullscreen 
+translucent=true sz=2}
+    * Task{ebbfd1b #6 name=side type=undefined U=0 rootTaskId=4 visible=false visibleRequested=false mode=multi-window 
+translucent=true sz=0}
+    * Task{7d4b2a #5 name=main type=undefined U=0 rootTaskId=4 visible=false visibleRequested=false mode=multi-window 
+translucent=true sz=0}
+    Resumed: ActivityRecord{232898408 u0 com.example.appcimuc/.MainActivity t17}
+  ResumedActivity: ActivityRecord{232898408 u0 com.example.appcimuc/.MainActivity t17}
+  topDisplayFocusedRootTask=Task{5607684 #17 type=standard A=10235:com.example.appcimuc}
+  deepestLastOrientationSource=ActivityRecord{232898408 u0 com.example.appcimuc/.MainActivity t17}
+  mImeParent=ActivityRecord{232898408 u0 com.example.appcimuc/.MainActivity t17}
+  mFocusedApp=ActivityRecord{232898408 u0 com.example.appcimuc/.MainActivity t17}
+      mPreferredTopFocusableRootTask=Task{5607684 #17 type=standard A=10235:com.example.appcimuc}
+      mLastFocusedRootTask=Task{5607684 #17 type=standard A=10235:com.example.appcimuc}
+      * Task{5607684 #17 type=standard A=10235:com.example.appcimuc U=0 visible=true visibleRequested=true 
+mode=fullscreen translucent=false sz=1}
+        * ActivityRecord{232898408 u0 com.example.appcimuc/.MainActivity t17}
+      * Task{ce1c8eb #1 type=home U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        * Task{c069b1e #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity U=0 rootTaskId=1 
+visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+      * Task{e09cb83 #3 name=Bubbles type=undefined U=0 visible=false visibleRequested=false mode=multi-window 
+translucent=true sz=1}
+        * Task{a16c056 #0 name=Bubbles-visibility-barrier type=undefined U=0 rootTaskId=3 visible=false 
+visibleRequested=false mode=multi-window translucent=true sz=0}
+      * Task{f3fdc15 #4 name=SplitRoot type=undefined U=0 visible=false visibleRequested=false mode=fullscreen 
+translucent=true sz=2}
+        * Task{ebbfd1b #6 name=side type=undefined U=0 rootTaskId=4 visible=false visibleRequested=false 
+mode=multi-window translucent=true sz=0}
+        * Task{7d4b2a #5 name=main type=undefined U=0 rootTaskId=4 visible=false visibleRequested=false 
+mode=multi-window translucent=true sz=0}
+    mSystemBarColorApps={ActivityRecord{232898408 u0 com.example.appcimuc/.MainActivity t17}}
+    name=recents_animation_input_consumer pid=1404 user=UserHandle{0}
+        (fullscreen) Task{ce1c8eb #1 type=home}
+        (multi-window) Task{e09cb83 #3 name=Bubbles type=undefined}
+        (fullscreen) Task{f3fdc15 #4 name=SplitRoot type=undefined}
+        (multi-window) Task{7d4b2a #5 name=main type=undefined}
+        (multi-window) Task{ebbfd1b #6 name=side type=undefined}
+        (multi-window) Task{a16c056 #0 name=Bubbles-visibility-barrier type=undefined}
+        (fullscreen) Task{5607684 #17 type=standard A=10235:com.example.appcimuc}
+
+

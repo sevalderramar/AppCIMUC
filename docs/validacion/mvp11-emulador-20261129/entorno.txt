@@ -1,0 +1,3 @@
+ime=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+37
+Physical size: 1080x2400

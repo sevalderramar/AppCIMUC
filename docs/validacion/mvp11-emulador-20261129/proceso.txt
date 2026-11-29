@@ -1,0 +1,14 @@
+﻿PID antes=5865
+  * Task{761e193 #19 type=standard A=10235:com.example.appcimuc U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    topResumedActivity=ActivityRecord{224564866 u0 com.example.appcimuc/.MainActivity t19}
+    * Hist  #0: ActivityRecord{224564866 u0 com.example.appcimuc/.MainActivity t19}
+      * Task{761e193 #19 type=standard A=10235:com.example.appcimuc U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+PID tras am kill=
+  * Recent #1: Task{761e193 #19 type=standard A=10235:com.example.appcimuc}
+    Activities=[ActivityRecord{224564866 u0 com.example.appcimuc/.MainActivity t19}]
+    baseIntent=Intent { flg=0x10000000 cmp=com.example.appcimuc/.MainActivity }
+PID restaurado=14012
+  * Task{761e193 #19 type=standard A=10235:com.example.appcimuc U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    topResumedActivity=ActivityRecord{224564866 u0 com.example.appcimuc/.MainActivity t19}
+    * Hist  #0: ActivityRecord{224564866 u0 com.example.appcimuc/.MainActivity t19}
+      * Task{761e193 #19 type=standard A=10235:com.example.appcimuc U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}

@@ -1,0 +1,262 @@
+﻿diff --git a/README.md b/README.md
+index 18962c5..14d178b 100644
+--- a/README.md
++++ b/README.md
+@@ -333,5 +333,5 @@ Sus licencias se encuentran en:
+ - No ejecuta evaluaciones administrativas.
+ - No almacena permanentemente contactos, postulaciones o aportes.
+ - No utiliza bases de datos ni servicios productivos.
+-- Las fotograf├¡as de proyectos son opcionales y no est├ín asignadas en la muestra actual.
+-- La cobertura completa de interacci├│n y adaptaci├│n visual requiere finalizar las pruebas pendientes.
+\ No newline at end of file
++- Las fotograf├¡as de proyectos son opcionales; la copia local actual asigna dos JPG ilustrativos a Materiales reciclados y Eficiencia de procesos. Estos archivos est├ín sin seguimiento en Git y no documentan proyectos reales de CIM UC.
++- La cobertura completa de interacci├│n y adaptaci├│n visual requiere finalizar las pruebas pendientes.
+diff --git a/app/src/main/java/com/example/appcimuc/model/Proyecto.kt b/app/src/main/java/com/example/appcimuc/model/Proyecto.kt
+index b3b95eb..c36efc0 100644
+--- a/app/src/main/java/com/example/appcimuc/model/Proyecto.kt
++++ b/app/src/main/java/com/example/appcimuc/model/Proyecto.kt
+@@ -1,7 +1,7 @@
+ package com.example.appcimuc.model
+ 
+ // Relaciones provisionales por ID; pendientes de contraste con el diagrama del equipo.
+-data class Proyecto(
++data class Proyecto @JvmOverloads constructor(
+     val id: String,
+     val titulo: String,
+     val descripcion: String,
+@@ -14,7 +14,9 @@ data class Proyecto(
+     val imagenRes: Int? = null,
+     // null significa informaci├│n desconocida, no cero ni rechazo de postulaciones.
+     val cuposDisponibles: Int? = null,
+-    val aceptaPostulaciones: Boolean? = null
++    val aceptaPostulaciones: Boolean? = null,
++    // La descripci├│n anterior se conserva como resumen. No se persiste ninguna entidad.
++    val descripcionCompleta: String = descripcion
+ ) {
+     val puedePostular: Boolean get() = aceptaPostulaciones == true && (cuposDisponibles ?: 0) > 0
+ }
+diff --git a/app/src/main/java/com/example/appcimuc/repository/CatalogoEjemplo.kt b/app/src/main/java/com/example/appcimuc/repository/CatalogoEjemplo.kt
+index c2df281..fcc9557 100644
+--- a/app/src/main/java/com/example/appcimuc/repository/CatalogoEjemplo.kt
++++ b/app/src/main/java/com/example/appcimuc/repository/CatalogoEjemplo.kt
+@@ -24,13 +24,25 @@ internal object CatalogoEjemplo {
+     val proyectos = listOf(
+         Proyecto("proy-reciclaje", "Materiales reciclados", "Estudio sint├®tico de mezclas recicladas y sus propiedades.",
+             "cat-materiales", 2025, listOf("int-ana", "int-luis"), listOf("cap-ensayos"), estado = "Finalizado",
+-            cuposDisponibles = 0, aceptaPostulaciones = false),
++            imagenRes = R.drawable.ilustracion_reciclaje, cuposDisponibles = 0, aceptaPostulaciones = false,
++            descripcionCompleta = "Ejemplo acad├®mico para explorar la reutilizaci├│n de part├¡culas de madera en mezclas de estudio. " +
++                "Se organiza una comparaci├│n de muestras mediante ensayos de materiales, sin presentar mediciones ni resultados reales.\n\n" +
++                "La ficha se marca como finalizada ├║nicamente para probar estados del cat├ílogo. Su equipo y relaciones son ficticios; " +
++                "no describe un proyecto ejecutado por CIM UC."),
+         Proyecto("proy-energia", "Eficiencia de procesos", "Simulaci├│n sint├®tica de alternativas para reducir el uso de energ├¡a.",
+             "cat-procesos", 2026, listOf("int-luis"), listOf("cap-modelado"), estado = "En desarrollo",
+-            cuposDisponibles = 2, aceptaPostulaciones = true),
++            imagenRes = R.drawable.ilustracion_procesos, cuposDisponibles = 2, aceptaPostulaciones = true,
++            descripcionCompleta = "Ejercicio sint├®tico de modelado de escenarios de un proceso de transformaci├│n de madera. " +
++                "Permite discutir c├│mo comparar alternativas operativas y consumo de energ├¡a antes de realizar mediciones.\n\n" +
++                "Los dos cupos son datos de demostraci├│n para el formulario simulado. No representan una convocatoria, " +
++                "ahorro energ├®tico comprobado ni actividad institucional."),
+         Proyecto("proy-mezclas", "Dise├▒o de mezclas", "Comparaci├│n sint├®tica de formulaciones mediante ensayos y modelado.",
+             "cat-materiales", 2026, listOf("int-ana"), listOf("cap-ensayos", "cap-modelado"), estado = "En desarrollo",
+-            cuposDisponibles = 1, aceptaPostulaciones = true)
++            cuposDisponibles = 1, aceptaPostulaciones = true,
++            descripcionCompleta = "Caso acad├®mico de comparaci├│n de formulaciones de estudio que combina la planificaci├│n de " +
++                "ensayos de materiales con el modelado de procesos.\n\nSe plantea registrar qu├® caracter├¡sticas se comparar├¡an " +
++                "entre muestras, sin definir composiciones, propiedades certificadas o resultados experimentales. " +
++                "El equipo, el cupo y la aceptaci├│n de postulaciones son ficticios.")
+     )
+     val recursos = listOf(
+         Recurso("rec-reciclaje", "proy-reciclaje", "Nota de materiales ┬À demostraci├│n", R.raw.nota_reciclaje),
+diff --git a/app/src/main/java/com/example/appcimuc/ui/CatalogoLayout.kt b/app/src/main/java/com/example/appcimuc/ui/CatalogoLayout.kt
+index c8f360e..33a885c 100644
+--- a/app/src/main/java/com/example/appcimuc/ui/CatalogoLayout.kt
++++ b/app/src/main/java/com/example/appcimuc/ui/CatalogoLayout.kt
+@@ -50,7 +50,7 @@ internal fun CatalogoLayout(
+                     .fillMaxSize().then(scrollModifier).padding(16.dp),
+                 verticalArrangement = Arrangement.spacedBy(16.dp)
+             ) {
+-                Text("Datos de demostraci├│n", style = MaterialTheme.typography.bodySmall)
++                Text("Demostraci├│n acad├®mica ┬À contenido sint├®tico", style = MaterialTheme.typography.bodySmall)
+                 content()
+             }
+         }
+diff --git a/app/src/main/java/com/example/appcimuc/ui/CimComponents.kt b/app/src/main/java/com/example/appcimuc/ui/CimComponents.kt
+index 40145d9..c86a579 100644
+--- a/app/src/main/java/com/example/appcimuc/ui/CimComponents.kt
++++ b/app/src/main/java/com/example/appcimuc/ui/CimComponents.kt
+@@ -53,6 +53,7 @@ internal fun ProyectoCard(proyecto: Proyecto, onProyecto: (String) -> Unit, cate
+             }
+         }
+         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
++            if (imagenRes != null) Text("Fotograf├¡a ilustrativa", style = MaterialTheme.typography.bodySmall)
+             Text(proyecto.titulo, style = MaterialTheme.typography.titleMedium)
+             FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp),
+                 verticalArrangement = Arrangement.spacedBy(8.dp)) {
+diff --git a/app/src/main/java/com/example/appcimuc/ui/DetalleProyectoScreen.kt b/app/src/main/java/com/example/appcimuc/ui/DetalleProyectoScreen.kt
+index ff25dbd..eb2f175 100644
+--- a/app/src/main/java/com/example/appcimuc/ui/DetalleProyectoScreen.kt
++++ b/app/src/main/java/com/example/appcimuc/ui/DetalleProyectoScreen.kt
+@@ -72,9 +72,18 @@ fun DetalleProyectoScreen(
+         } else {
+             val nombreCategoria = categoria?.nombre ?: "Categor├¡a no disponible"
+             val imagen = proyecto.imagenRes
++            // La lectura principal precede a la fotograf├¡a; textos sin truncamiento.
++            Text(proyecto.titulo, style = MaterialTheme.typography.headlineMedium,
++                color = MaterialTheme.colorScheme.primary)
++            Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.small) {
++                Text(proyecto.estado, Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
++                    style = MaterialTheme.typography.labelLarge)
++            }
++            TituloSeccion("Descripci├│n")
++            Text(proyecto.descripcionCompleta, style = MaterialTheme.typography.bodyLarge)
+             if (imagen != null) {
+                 Box(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large)) {
+-                    Image(painterResource(imagen), contentDescription = "Imagen del proyecto ${proyecto.titulo}",
++                    Image(painterResource(imagen), contentDescription = "Fotograf├¡a ilustrativa; no documenta el proyecto ${proyecto.titulo}",
+                         modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f), contentScale = ContentScale.Crop)
+                     Box(Modifier.matchParentSize().background(Brush.verticalGradient(
+                         listOf(Color.Transparent, Color.Black.copy(alpha = .65f)))))
+@@ -84,19 +93,14 @@ fun DetalleProyectoScreen(
+                             color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
+                     }
+                 }
++                Text("Fotograf├¡a ilustrativa ┬À no documenta este proyecto.", style = MaterialTheme.typography.bodySmall)
+             } else {
+                 // Sin fotograf├¡a local disponible: no se inventa una imagen ni se reserva un gran hueco vac├¡o.
+                 Surface(color = MaterialTheme.colorScheme.surface, shape = MaterialTheme.shapes.small) {
+                     Text(nombreCategoria, Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                         color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
+                 }
+-            }
+-            // Bloques separados: el t├¡tulo nunca queda debajo de una etiqueta superpuesta.
+-            Text(proyecto.titulo, style = MaterialTheme.typography.headlineMedium,
+-                color = MaterialTheme.colorScheme.primary)
+-            Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.small) {
+-                Text(proyecto.estado, Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+-                    style = MaterialTheme.typography.labelLarge)
++                Text("Imagen ilustrativa no disponible.", style = MaterialTheme.typography.bodySmall)
+             }
+             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp),
+                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
+@@ -108,8 +112,6 @@ fun DetalleProyectoScreen(
+                 })
+                 IndicadorProyecto("Integrantes", integrantes.size.toString())
+             }
+-            TituloSeccion("Descripci├│n")
+-            Text(proyecto.descripcion, style = MaterialTheme.typography.bodyLarge)
+             TituloSeccion("Capacidades I+D")
+             if (capacidades.isEmpty()) Text("Sin capacidades relacionadas.")
+             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+@@ -134,6 +136,10 @@ fun DetalleProyectoScreen(
+                 }
+             }
+             TituloSeccion("Participa en este proyecto")
++            OutlinedButton(onClick = { onContactar(proyecto.id) },
++                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = MaterialTheme.shapes.medium) {
++                Text("Contactar sobre este proyecto")
++            }
+             Button(onClick = { onUnirse(proyecto.id) }, enabled = proyecto.puedePostular,
+                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = MaterialTheme.shapes.medium,
+                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary,
+@@ -148,10 +154,6 @@ fun DetalleProyectoScreen(
+                 }, style = MaterialTheme.typography.bodySmall)
+             }
+             AccionPrincipal("Entregar informaci├│n al proyecto", onClick = { onAportar(proyecto.id) })
+-            OutlinedButton(onClick = { onContactar(proyecto.id) },
+-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = MaterialTheme.shapes.medium) {
+-                Text("Contactar sobre este proyecto")
+-            }
+         }
+     }
+ }
+diff --git a/docs/PRUEBAS_MVP.md b/docs/PRUEBAS_MVP.md
+index 4c4f235..86d2225 100644
+--- a/docs/PRUEBAS_MVP.md
++++ b/docs/PRUEBAS_MVP.md
+@@ -1,5 +1,9 @@
+ # Pruebas del MVP AppCIMUC
+ 
++## Verificaci├│n m├ís reciente ÔÇö emulador, 2026-11-28
++
++La ejecuci├│n de esta etapa se documenta al final, en [Etapa 1 ÔÇö verificaci├│n real en emulador](#etapa-1--verificaci├│n-real-en-emulador-2026-11-28). No sustituye ni recalifica la evidencia hist├│rica del 21 de octubre. Resultado de la nueva matriz: **24 Aprobados por ejecuci├│n, 1 Fallido reproducible y 3 No ejecutados**; estos conteos no representan cobertura.
++
+ ## Ejecuci├│n registrada ÔÇö 2026-10-21
+ 
+ **Resultado general: validaci├│n parcial, no aprobaci├│n completa del MVP.**
+@@ -131,3 +135,75 @@ UI-16 requiere adem├ís un registro de pasos/pulsaciones r├ípidas y verificaci├│n
+ - No se probaron fuente ampliada, teclado, rotaci├│n, regreso con posici├│n, DataStore en UI ni restauraci├│n real del proceso. No se borraron datos, desinstal├│ la app, cambi├│ ajustes o efectu├│ env├¡o real.
+ - Archivos de esta etapa: este informe, carpeta de evidencias `validacion/mvp-20261021`, README y DevLog. No hay cambios de c├│digo de producci├│n, dependencias, versiones, modelo relacional ni datos de muestra.
+ - Mensaje de commit sugerido, **no ejecutado**: `Documenta pruebas del MVP y registra evidencia real de Inicio`.
++
++## Etapa 1 ÔÇö verificaci├│n real en emulador (2026-11-28)
++
++### Versi├│n, entorno y alcance
++
++- Rama `main`, HEAD `90f2929ad796b02ea12592bd7c7734d9954880b0`. Se prueba el ├írbol de trabajo local, no solamente ese commit. Los cinco cambios de producci├│n previos y los dos JPG sin seguimiento se conservan. [Identificaci├│n](validacion/mvp-emulador-20261128/version.txt), [estado inicial](validacion/mvp-emulador-20261128/git-inicial.txt) y [diff inicial](validacion/mvp-emulador-20261128/diff-inicial.patch).
++- APK `app/build/outputs/apk/debug/app-debug.apk`, SHA-256 `292531813B20A792864EB1AB5F466777ED714483335522A6C270C139D1A69689`. `:app:assembleDebug` termin├│ `BUILD SUCCESSFUL`, 35 tareas al d├¡a; no se ejecut├│ una suite unitaria en esta etapa. [Salida Gradle](validacion/mvp-emulador-20261128/gradle.txt).
++- AVD existentes: `Pixel_8` y `Pixel_10a`. Se inici├│ **Pixel_8**, serial **emulator-5554**, Android **17 / API 37**, x86_64, 1080├ù2400, densidad 420. Ning├║n tel├®fono personal conectado ni utilizado. [Entorno](validacion/mvp-emulador-20261128/entorno.txt).
++- Instalaci├│n con `adb -s emulator-5554 install -r`, sin borrar datos ni desinstalar: `Success`. Apertura `Status: ok`, `COLD`, 5410 ms. [Instalaci├│n](validacion/mvp-emulador-20261128/instalacion.txt), [apertura](validacion/mvp-emulador-20261128/apertura.txt).
++- Datos exclusivamente ficticios: `Persona Demo`, `persona@example.test`, `invalido`, `Institucion Demo`, mensajes/aportes/motivaciones ficticios y `Bibliografia ficticia`. No hubo env├¡os externos; las pantallas finales indican simulaci├│n.
++- Ajustes originales: `font_scale=1.0`, `accelerometer_rotation=1`, `user_rotation=0`, `show_ime_with_hard_keyboard=0`. Se us├│ fuente 1.5, horizontal y teclado visible para las comprobaciones indicadas; **los cuatro valores fueron restaurados y rele├¡dos**. [Antes](validacion/mvp-emulador-20261128/ajustes-originales.txt), [despu├®s](validacion/mvp-emulador-20261128/ajustes-restaurados.txt).
++- Control por ADB/UIAutomator con selector de nodos observados y guarda de ventana AppCIMUC; helper temporal fuera del proyecto, no suite nueva. Solo se sali├│ de la app hacia Recientes/Home del emulador para probar inicios nuevos. Registro cronol├│gico de acciones, texto introducido, capturas y PID: [recorrido.txt](validacion/mvp-emulador-20261128/recorrido.txt).
++- Las evidencias de esta ejecuci├│n est├ín separadas en [mvp-emulador-20261128](validacion/mvp-emulador-20261128/). Cada nombre de captura citado en la tabla tiene PNG y XML hom├│nimos. Una captura aislada no acredita persistencia, rotaci├│n ni prevenci├│n de duplicados.
++
++### Matriz ejecutada
++
++En la columna evidencia, los nombres se refieren a archivos dentro de `docs/validacion/mvp-emulador-20261128/`; se omite la extensi├│n PNG/XML para legibilidad. El alcance aprobado es el procedimiento descrito, no todas las combinaciones posibles.
++
++| ID | Pasos | Esperado | Obtenido | Estado | Evidencia |
++|---|---|---|---|---|---|
++| EM-TEC | Compilar; instalar con `-r`; abrir MainActivity en Pixel_8 | APK actual instalable y app controlable | Build correcto, instalaci├│n Success y apertura Status ok; recorridos realizados | Aprobado por ejecuci├│n. | `gradle.txt`, `instalacion.txt`, `apertura.txt`, `version.txt` |
++| EM-A | Volver a Inicio; pulsar Explorar proyectos; alternar Capacidades, Integrantes y Proyectos | Contenido y selecci├│n acordes al tipo | Inicio y los tres tipos accesibles; dos capacidades y dos integrantes visibles; regreso a proyectos | Aprobado por ejecuci├│n. | `01b-inicio-real`, `02-explorar`, `03-capacidades`, `04-integrantes`, `05-proyectos-controles` |
++| EM-B | Proyectos ÔåÆ Materiales ÔåÆ 2026 ÔåÆ escribir ENSAYOS pausadamente; desplazar al resultado | Un resultado: Dise├▒o de mezclas | Consulta exacta, categor├¡a/a├▒o seleccionados y ├║nica tarjeta pertinente | Aprobado por ejecuci├│n. | `06b-filtros-pausados`, `06c-resultado-mezclas` |
++| EM-C | Buscar zzzinexistente; observar vac├¡o; pulsar Limpiar b├║squeda y filtros | Cero coincidencias; despu├®s consulta vac├¡a, Todos/Todos y tres resultados | Mensaje de vac├¡o y limpieza correctos; repetido con texto exacto pausado | Aprobado por ejecuci├│n. | `07-sin-resultados`, `07b-sin-resultados-pausado`, `08-limpieza`; `recorrido.txt` |
++| EM-D-C | Abrir Dise├▒o de mezclas; desplazar; abrir Ensayos de materiales; Volver | Capacidad correcta y regreso al proyecto | Ficha y proyectos relacionados visibles; regreso al detalle correcto | Aprobado por ejecuci├│n. | `09-detalle-mezclas`, `10-relaciones-mezclas`, `11-capacidad-relacionada`, `13-regreso-detalle` |
++| EM-D-I | Desde el proyecto abrir Ana Ejemplo; regresar con Atr├ís | Integrante correcto y regreso coherente | Ana y su informaci├│n ficticia visibles; retorno al proyecto | Aprobado por ejecuci├│n. | `12-integrante-relacionado`, `13-regreso-detalle` |
++| EM-E-V | Contactar; Revisar vac├¡o; rellenar nombre/mensaje y correo invalido; Revisar | Errores por campo sin avanzar; luego solo error de correo | Tres errores iniciales; correo inv├ílido bloquea resumen y conserva valores | Aprobado por ejecuci├│n. | `14-contacto-vacio`, `15-contacto-correo-invalido` |
++| EM-E-F | Corregir correo; Revisar; Editar; a├▒adir texto al mensaje; Revisar y confirmar | Resumen coherente, edici├│n conservada y confirmaci├│n expl├¡citamente simulada | Resumen con persona@example.test; mensaje editado; resultado sin correo real ni solicitud institucional | Aprobado por ejecuci├│n. | `16-contacto-resumen`, `17-contacto-editado`, `18-contacto-confirmado` |
++| EM-F-D | Consultar disponibilidad de Mezclas; abrir Reciclaje y revisar postulaci├│n | Mezclas permite postular; Reciclaje no acepta y bloquea acci├│n | Un cupo mostrado en Mezclas; Reciclaje muestra no aceptaci├│n y bot├│n padre enabled=false | Aprobado por ejecuci├│n. | `09-detalle-mezclas`, `19-postulacion-inicial`, `39-reciclaje-foto`, `40-reciclaje-sin-cupos`, `disponibilidad.txt` |
++| EM-F-F | Mezclas ÔåÆ Solicitar unirse; enviar vac├¡o; rellenar con correo inv├ílido; enviar; corregir y enviar | Cuatro obligatorios, correo validado, ├®xito simulado | Errores visibles; foco al correo inv├ílido; correcci├│n permite confirmaci├│n azul simulada | Aprobado por ejecuci├│n. | `20-postulacion-vacia-ime`, `21-postulacion-ultimo-ime`, `23-postulacion-correo-invalido`, `24-postulacion-exito` |
++| EM-G-V | Aporte ÔåÆ enviar vac├¡o; rellenar obligatorios con correo inv├ílido; corregir; enviar dejando fuente vac├¡a | Obligatorios/correo validados; fuente no obligatoria | Errores y bloqueo correctos; aporte v├ílido sin fuente llega a confirmaci├│n simulada | Aprobado por ejecuci├│n. | `28-aporte-vacio-ime`, `29-aporte-errores-completos`, `30-aporte-correo-invalido`, `31-aporte-fuente-vacia`, `32-aporte-exito-fuente-vacia` |
++| EM-G-F | Nuevo aporte v├ílido; escribir Bibliografia ficticia en fuente; enviar | Fuente libre, no exige URL | Referencia libre aceptada y confirmaci├│n simulada | Aprobado por ejecuci├│n. | `34-aporte-ultimo-ime`, `35-aporte-boton-ime`, `36-aporte-exito-fuente-libre` |
++| EM-H-P | Tras ├®xito reabrir postulaci├│n; escribir borrador; ocultar IME; cerrar por X y reabrir; cerrar por Atr├ís | Reapertura vac├¡a y cierre sin env├¡o | Campos vac├¡os tras finalizar y tras cancelar; Atr├ís cierra modal sin IME | Aprobado por ejecuci├│n. | `25-postulacion-reapertura-vacia`, `26-postulacion-cancelada-vacia`; `recorrido.txt` |
++| EM-H-A | Tras ├®xito reabrir aporte; escribir borrador; ocultar IME; cerrar por X y reabrir; Atr├ís | Reapertura vac├¡a y cierre sin env├¡o | Valores descartados al cancelar; reapertura vac├¡a y regreso al detalle | Aprobado por ejecuci├│n. | `33-aporte-reapertura-vacia`, `37-aporte-cancelado-vacio`; `recorrido.txt` |
++| EM-H-IP | Fuente 1.0/vertical: enfocar motivaci├│n; escribir; desplazar con teclado abierto hasta Enviar solicitud; pulsarlo | ├Ültimo campo, X y env├¡o accesibles; validaci├│n responde | Texto y bot├│n accesibles sobre IME; pulsaci├│n lleva al error de correo pendiente | Aprobado por ejecuci├│n. | `21-postulacion-ultimo-ime`, `22-postulacion-boton-ime`, `23-postulacion-correo-invalido` |
++| EM-H-IA | Fuente 1.0/vertical: enfocar fuente; escribir; desplazar con teclado abierto y pulsar Enviar informaci├│n | ├Ültimo campo y env├¡o accesibles sin ocultar teclado | Fuente completa visible, X accesible y bot├│n pulsado; aparece ├®xito simulado | Aprobado por ejecuci├│n. | `34-aporte-ultimo-ime`, `35-aporte-boton-ime`, `36-aporte-exito-fuente-libre` |
++| EM-I | Volver del proyecto al cat├ílogo; abrir otra vez la misma tarjeta y regresar | Consulta, filtros y contexto conservados | ENSAYOS, Materiales/2026 y resultado conservados; en la repetici├│n estable la tarjeta mantiene bounds [95,1899][518,1958] | Aprobado por ejecuci├│n. | `38-catalogo-contexto`, `38b-catalogo-regreso-repetido`; `estados-observados.txt` |
++| EM-J-ON | Verificar switch true; Materiales/2026 y ENSAYOS; iniciar con NEW_TASK/CLEAR_TASK; repetir luego con force-stop solo del paquete y nueva apertura COLD | Inicio sin estado de tarea anterior conserva filtros, no b├║squeda | Materiales/2026 y switch true recuperados; consulta vac├¡a. Tambi├®n tras PID 19156ÔåÆ5410, sin ActivityRecords activas antes de abrir; archivo DataStore real identificado | Aprobado por ejecuci├│n. | `44-recordar-true-antes`, `45-recordar-true-despues`, `82-j-activo-proceso-antes`, `83-j-activo-proceso-nuevo`, `j-activo-inicio.txt`, `j-proceso-activo.txt` |
++| EM-J-OFF | Desactivar; comprobar filtros de sesi├│n; nuevo inicio sin tarea; repetir cierre fr├¡o y reapertura | Desactivar conserva sesi├│n, siguiente inicio usa Todos/Todos y b├║squeda vac├¡a | Sesi├│n mantiene filtros; inicio nuevo muestra tres resultados y switch false. Repetici├│n COLD con PID 5410ÔåÆ5865 | Aprobado por ejecuci├│n. | `46-recordar-false-sesion`, `47-recordar-false-inicio`, `84-j-desactivado-proceso-antes`, `85-j-desactivado-proceso-nuevo`, `j-inactivo-inicio.txt`, `j-proceso-inactivo.txt` |
++| EM-K-C | Cat├ílogo con ENSAYOS y filtros; rotar horizontal, desplazar; volver vertical | Valores y resultados conservados sin nuevo proceso | Consulta y filtros conservados; un resultado; PID 19156 antes/horizontal/vuelta | Aprobado por ejecuci├│n. | `48-rotacion-catalogo-antes`, `49-rotacion-catalogo-horizontal`, `50-horizontal-filtros`, `51-rotacion-catalogo-vuelta`, `rotacion.txt` |
++| EM-K-F | Contacto con Persona Rotacion, correo inv├ílido y mensaje vac├¡o; validar; rotar y volver | Borrador y errores conservados | Nombre, correo, error de formato y mensaje obligatorio se conservan | Aprobado por ejecuci├│n. | `52-contacto-rotacion-antes`, `53-contacto-rotacion-horizontal`, `54-contacto-rotacion-vuelta` |
++| EM-K-P | Postulaci├│n con Borrador Rotacion; ocultar IME; rotar y volver | Modal y borrador conservados | Contin├║a postulaci├│n y nombre completo conservado | Aprobado por ejecuci├│n. | `55-modal-rotacion-antes`, `56-modal-rotacion-horizontal`, `57-modal-rotacion-vuelta` |
++| EM-L-UI | Fuente 1.5 y horizontal: recorrer Inicio, cat├ílogo, detalle y contacto usando scroll | Texto legible y acciones alcanzables; restaurar ajustes | CTA de Inicio, filtros/resultado, acci├│n Contactar y Revisar solicitud alcanzables; cuatro ajustes restaurados | Aprobado por ejecuci├│n. | `66-detalle-horizontal150-final`, `70-catalogo-horizontal150`, `71-catalogo-horizontal150-filtros`, `72-inicio-horizontal150`, `73-inicio-horizontal150-scroll`, `74-catalogo-horizontal150-resultado`, `75-contacto-horizontal150`, `76-contacto-horizontal150-final`, `ajustes-restaurados.txt` |
++| EM-L-M | Fuente 1.5: postulaci├│n vertical y horizontal; aporte horizontal; desplazar cuerpo sin IME al ├║ltimo campo/bot├│n | Campos finales, cierre y env├¡o alcanzables | Ambos botones finales y X accesibles mediante scroll sin IME; no se prueba env├¡o v├ílido en esta configuraci├│n | Aprobado por ejecuci├│n. | `58-postulacion-fuente150-vertical`, `59-postulacion-fuente150-boton`, `63-postulacion-horizontal150-final`, `68-aporte-horizontal150-boton` |
++| EM-X-RAPIDA | En buscador seleccionar todo/borrar; `adb shell input text ENSAYOS`; repetir tres veces; control pausado por car├ícter | Campo conserva exactamente ENSAYOS | R├ífagas: ENSAO, ENSYOS y ENAYOS; pausado: ENSAYOS. P├®rdida reproducida solo bajo esta entrada r├ípida ADB/API37; causa no aislada | Fallido reproducible. | `78-entrada-rapida-intento1`, `79-entrada-rapida-intento2`, `80-entrada-rapida-intento3`, `81-entrada-pausada-control`; `recorrido.txt` |
++| EM-N-PROCESO | Mantener tarea en Recientes; matar solo proceso en segundo plano; restaurar esa misma tarea | Proceso nuevo recupera SavedStateHandle y contexto | No se realiz├│ este procedimiento. Force-stop/CLEAR_TASK de J no lo sustituyen | No ejecutado. | Sin evidencia de este procedimiento; `j-proceso-activo.txt` y `rotacion.txt` delimitan lo ejecutado |
++| EM-N-DUPLICADOS | Doble pulsaci├│n r├ípida de confirmar/enviar y rotaci├│n en ├®xito | Una sola transici├│n y sin duplicados | No se ejecut├│ prueba espec├¡fica; las confirmaciones ├║nicas observadas no acreditan resistencia a doble pulsaci├│n | No ejecutado. | Sin evidencia espec├¡fica |
++| EM-N-IME150 | Horizontal + fuente 1.5 + IME: completar acceso al ├║ltimo campo y pulsar env├¡o en ambos modales | ├Ültimo campo/bot├│n utilizables con esa combinaci├│n extrema | Intento parcial: se enfoc├│/escribi├│ en ├║ltimo campo y se prob├│ scroll; no se complet├│ acceso/pulsaci├│n de ambos botones con IME abierto. No se declara aprobado ni defecto confirmado | No ejecutado. | `62-postulacion-horizontal150-ime`, `64-postulacion-horizontal150-ultimo-ime`, `65-postulacion-horizontal150-scroll-ime`, `69-aporte-horizontal150-ime` |
++
++### Defecto reproducido, observaciones y l├¡mites
++
++1. **Impacto medio, EM-X-RAPIDA:** p├®rdida de caracteres bajo r├ífaga ADB en buscador. Pasos y comandos exactos en [Informe](validacion/mvp-emulador-20261128/Informe.md#defecto-reproducido). Cambia la consulta y puede generar falsos resultados vac├¡os. Tres repeticiones fallaron y el control pausado conserv├│ el texto. No se ha aislado si intervienen app/Compose, IME o API37; no se generaliza a escritura humana, otros Android ni todos los campos. **No se corrigi├│ producci├│n.**
++2. Contexto: el primer regreso desde un buscador que conservaba foco cambi├│ la posici├│n visible de la tarjeta respecto de `06c` (210 px). Consulta/filtros permanecieron; la repetici├│n sin foco (`38`ÔåÆ`38b`) mantuvo posici├│n exacta. No se certifica conservaci├│n pixel a pixel en todas las transiciones de foco o rotaci├│n; queda por aislar ese ajuste.
++3. Horizontal/fuente ampliada requiere scroll. No se consider├│ un fallo que contenido desplazable no quepa simult├íneamente. Con IME horizontal al 150% el ├írea restante es muy reducida; el caso combinado queda pendiente, no aprobado por las capturas sin teclado.
++4. No se probaron todos los dispositivos, tabletas, variantes de correo, cierres por gesto/exterior, rotaci├│n de aporte ni todos los pasos de contacto durante rotaci├│n. No se abri├│ el visor de TXT en este alcance. No se declara resuelta toda la matriz hist├│rica.
++5. [androidruntime.txt](validacion/mvp-emulador-20261128/androidruntime.txt) no contiene l├¡neas AndroidRuntime:E del PID consultado; no se observaron cierres durante los recorridos completados. Esto no prueba ausencia universal de errores.
++
++### Bloqueos de control, sin atribuirlos a la app
++
++- API37 requiere `dumpsys window` para la guarda de foco; `dumpsys window windows` devolvi├│ vac├¡o. Tambi├®n se ajust├│ el tratamiento de stderr informativo de `adb pull` en PowerShell. Ambos bloqueos del helper fueron resueltos antes de continuar.
++- El swipe de Recientes no retir├│ la tarea observada: se conserv├│ [el registro del intento](validacion/mvp-emulador-20261128/tarea-retirada-activa.txt), sin presentarlo como persistencia aprobada. J se verific├│ despu├®s con CLEAR_TASK y con cierre fr├¡o, registrando PID y ausencia de actividades activas.
++- El primer conteo posterior a force-stop incluy├│ ocho referencias hist├│ricas a ActivityRecord en RotationHistory. Se document├│ y corrigi├│ el filtro: **cero actividades activas**. No era una actividad superviviente ni un defecto del producto.
++- Algunos nombres tempranos describen la intenci├│n, no el estado real: `01-inicio` contiene detalle Eficiencia, `06-filtros-combinados` contiene ENAOS por entrada r├ípida, `42-preferencia-activada` tiene recordar=false (la preferencia ya estaba activa antes de pulsarla) y `43-inicio-nuevo-recordar-activo` tambi├®n muestra false/Todos. Se conservan, no se renombran ni usan para acreditar lo que no muestran. Las evidencias v├ílidas son `01b`, `06b/06c`, `44/45` y `82/83` respectivamente. Ver [Informe](validacion/mvp-emulador-20261128/Informe.md).
++
++### Conservaci├│n, reproducibilidad y siguiente paso
++
++- Comparaci├│n SHA-256 de **52 archivos de `app/src` y `gradle/`: cero cambios** frente al inicio. [Registro](validacion/mvp-emulador-20261128/conservacion.txt). No se edit├│ c├│digo, dise├▒o, Gradle ni dependencias; no se agregaron pruebas unitarias/instrumentadas, backend, Retrofit o recursos nativos.
++- `R.drawable.ilustracion_reciclaje` y `R.drawable.ilustracion_procesos` corresponden a JPG existentes bajo `app/src/main/res/drawable-nodpi/`, ambos sin seguimiento; est├ín incluidos en la APK local. Un clon de HEAD no reproduce esta versi├│n local. [Verificaci├│n de referencias](validacion/mvp-emulador-20261128/imagenes.txt). No se hizo git add.
++- Documentaci├│n: a├▒adido este apartado sin reemplazar hist├│ricos, nueva carpeta de evidencias y corregida ├║nicamente la frase del README sobre fotograf├¡as. DevLog no modificado porque esta etapa limita expresamente las actualizaciones documentales. Sin commits ni push.
++- Flujo para defensa: Inicio ÔåÆ cat├ílogo/filtros ÔåÆ detalle y relaciones ÔåÆ formulario con errores ÔåÆ correcci├│n/resumen/edici├│n ÔåÆ confirmaci├│n local expl├¡citamente simulada. Preferencias se recuperan en un inicio nuevo; borradores se conservaron durante rotaci├│n. Ninguno de estos procedimientos es restauraci├│n tras muerte del proceso manteniendo su tarea.
++- **Siguiente paso m├¡nimo propuesto:** aislar EM-X-RAPIDA con teclado visible y otra imagen Android existente si est├í disponible, sin cambiar producci├│n; completar despu├®s el caso combinado horizontal/fuente/IME. Si se autoriza corregir un defecto, hacerlo en otra etapa con aceptaci├│n de conservaci├│n exacta del texto y regresi├│n de los recorridos ya documentados.
++- Mensaje de commit sugerido, **no ejecutado**: `docs: registra verificaci├│n real del MVP en emulador y p├®rdida de entrada r├ípida`.

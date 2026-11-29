@@ -1,0 +1,12 @@
+﻿PID antes=5410
+279aa1009a8365c79d65b3891ed699704870c2c9a46f87bb5dcbcda21bfe38a3  files/datastore/filtros_proyectos.preferences_pb
+PID detenido=
+ActivityRecords activas=0
+Starting: Intent { cmp=com.example.appcimuc/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.example.appcimuc/.MainActivity
+TotalTime: 4083
+WaitTime: 4086
+Complete
+PID nuevo=5865

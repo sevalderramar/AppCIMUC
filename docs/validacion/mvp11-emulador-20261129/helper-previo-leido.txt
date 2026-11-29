@@ -1,0 +1,110 @@
+$ErrorActionPreference = 'Stop'
+$Adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
+$Serial = 'emulator-5554'
+$Package = 'com.example.appcimuc'
+$Evidence = 'C:\Users\sebyv\Desktop\AppCIMUC\docs\validacion\mvp-emulador-20261128'
+$Tmp = "$env:LOCALAPPDATA\Temp\opencode"
+function Log-Step([string]$Message) {
+    "$(Get-Date -Format o) $Message" | Add-Content "$Evidence\recorrido.txt" -Encoding UTF8
+}
+function Assert-App {
+    $focus = (& $Adb -s $Serial shell dumpsys window | Select-String 'mCurrentFocus=') -join ''
+    if ($focus -notmatch 'com\.example\.appcimuc') { throw "Fuera de AppCIMUC: $focus" }
+}
+function Get-Ui {
+    Assert-App
+    & $Adb -s $Serial shell uiautomator dump /data/local/tmp/appcimuc-stage1.xml | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw 'uiautomator dump falló' }
+    cmd /c "`"$Adb`" -s $Serial pull /data/local/tmp/appcimuc-stage1.xml `"$Tmp\appcimuc-stage1.xml`" >nul 2>&1"
+    if ($LASTEXITCODE -ne 0) { throw 'pull XML falló' }
+    Assert-App
+    [xml]$doc = Get-Content "$Tmp\appcimuc-stage1.xml" -Raw -Encoding UTF8
+    return ,$doc
+}
+function Show-Ui {
+    $doc = Get-Ui
+    $doc.SelectNodes('//node') | Where-Object { $_.package -eq $Package -and ($_.text -or $_.'content-desc' -or $_.class -eq 'android.widget.EditText') } | ForEach-Object {
+        "text=$($_.text) desc=$($_.'content-desc') class=$($_.class) enabled=$($_.enabled) checked=$($_.checked) selected=$($_.selected) focused=$($_.focused) bounds=$($_.bounds)"
+    }
+}
+function Tap-Node([string]$Text, [int]$Index=0) {
+    $doc=Get-Ui
+    $nodes=@($doc.SelectNodes('//node') | Where-Object { $_.package -eq $Package -and ($_.text -eq $Text -or $_.'content-desc' -eq $Text) })
+    if ($nodes.Count -le $Index) { throw "Nodo no encontrado: $Text [$Index]" }
+    $node=$nodes[$Index]
+    if ($node.enabled -eq 'false') { throw "Nodo deshabilitado: $Text" }
+    $b=[regex]::Match($node.bounds,'\[(\d+),(\d+)\]\[(\d+),(\d+)\]')
+    $x=[int](($b.Groups[1].Value -as [int])+($b.Groups[3].Value -as [int]))/2
+    $y=[int](($b.Groups[2].Value -as [int])+($b.Groups[4].Value -as [int]))/2
+    Assert-App
+    Log-Step "TAP texto='$Text' indice=$Index bounds=$($node.bounds)"
+    & $Adb -s $Serial shell input tap ([int]$x) ([int]$y)
+    Start-Sleep -Milliseconds 450
+}
+function Tap-Match([string]$Pattern,[int]$Index=0) {
+    $doc=Get-Ui
+    $nodes=@($doc.SelectNodes('//node') | Where-Object { $_.package -eq $Package -and ($_.text -match $Pattern -or ($_.'content-desc' -and $_.'content-desc' -match $Pattern)) })
+    if ($nodes.Count -le $Index) { throw "Patron no encontrado: $Pattern [$Index]" }
+    $node=$nodes[$Index]
+    $value=if ($node.text) { $node.text } else { $node.'content-desc' }
+    Tap-Node $value $Index
+}
+function Tap-Field([int]$Index) {
+    $doc=Get-Ui
+    $nodes=@($doc.SelectNodes('//node') | Where-Object { $_.package -eq $Package -and $_.class -eq 'android.widget.EditText' })
+    if ($nodes.Count -le $Index) { throw "Campo no encontrado: $Index" }
+    $node=$nodes[$Index]
+    $b=[regex]::Match($node.bounds,'\[(\d+),(\d+)\]\[(\d+),(\d+)\]')
+    $x=([int]$b.Groups[1].Value+[int]$b.Groups[3].Value)/2
+    $y=([int]$b.Groups[2].Value+[int]$b.Groups[4].Value)/2
+    Log-Step "FOCO campo=$Index texto='$($node.text)' bounds=$($node.bounds)"
+    Assert-App
+    & $Adb -s $Serial shell input tap ([int]$x) ([int]$y)
+    Start-Sleep -Milliseconds 400
+}
+function Type-Text([string]$Text) {
+    Assert-App
+    Log-Step "TEXTO ficticio='$Text'"
+    & $Adb -s $Serial shell input text ($Text.Replace(' ','%s'))
+    Start-Sleep -Milliseconds 350
+}
+function Type-Slow([string]$Text) {
+    Assert-App
+    Log-Step "TEXTO pausado 180ms ficticio='$Text'"
+    foreach ($ch in $Text.ToCharArray()) {
+        $value=if ($ch -eq ' ') { '%s' } else { [string]$ch }
+        & $Adb -s $Serial shell input text $value
+        Start-Sleep -Milliseconds 180
+    }
+}
+function Clear-Field {
+    Assert-App
+    Log-Step 'Seleccionar todo y borrar campo enfocado'
+    & $Adb -s $Serial shell input keycombination 113 29
+    & $Adb -s $Serial shell input keyevent 67
+    Start-Sleep -Milliseconds 250
+}
+function Back {
+    Assert-App
+    Log-Step 'BACK'
+    & $Adb -s $Serial shell input keyevent 4
+    Start-Sleep -Milliseconds 450
+}
+function Swipe([int]$X1=540,[int]$Y1=1800,[int]$X2=540,[int]$Y2=650) {
+    Assert-App
+    Log-Step "SWIPE $X1,$Y1 -> $X2,$Y2"
+    & $Adb -s $Serial shell input swipe $X1 $Y1 $X2 $Y2 400
+    Start-Sleep -Milliseconds 450
+}
+function Save-Evidence([string]$Name) {
+    $doc=Get-Ui
+    if (Test-Path "$Evidence\$Name.xml") { throw "Evidencia existente: $Name" }
+    Copy-Item "$Tmp\appcimuc-stage1.xml" "$Evidence\$Name.xml"
+    Assert-App
+    & $Adb -s $Serial shell screencap -p /data/local/tmp/appcimuc-stage1.png
+    cmd /c "`"$Adb`" -s $Serial pull /data/local/tmp/appcimuc-stage1.png `"$Evidence\$Name.png`" >nul 2>&1"
+    if ($LASTEXITCODE -ne 0) { throw 'pull PNG falló' }
+    Assert-App
+    Log-Step "CAPTURA $Name.png + XML; PID=$(& $Adb -s $Serial shell pidof $Package)"
+    Show-Ui
+}

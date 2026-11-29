@@ -1,0 +1,14 @@
+﻿PID antes=19156
+-rw------- 1 u0_a235 u0_a235 96 2026-11-29 02:51 files/datastore/filtros_proyectos.preferences_pb
+89368a9dbfaf26f5ad9b58ae1ef0aa7eff904217eef3ae705096c5727122e77b  files/datastore/filtros_proyectos.preferences_pb
+PID detenido=
+ActivityRecords app detenida=8
+ActivityRecords activas (excluye RotationHistory)=0
+Starting: Intent { cmp=com.example.appcimuc/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.example.appcimuc/.MainActivity
+TotalTime: 3799
+WaitTime: 3803
+Complete
+PID nuevo=5410

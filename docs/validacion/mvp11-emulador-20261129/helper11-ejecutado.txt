@@ -1,0 +1,76 @@
+. "$env:LOCALAPPDATA\Temp\opencode\MvpStage1Device_20261128.ps1"
+$Evidence = 'C:\Users\sebyv\Desktop\AppCIMUC\docs\validacion\mvp11-emulador-20261129'
+function Save-Evidence([string]$Name) {
+    $doc=Get-Ui
+    if (Test-Path "$Evidence\$Name.xml") { throw "Ya existe: $Name" }
+    Copy-Item "$Tmp\appcimuc-stage1.xml" "$Evidence\$Name.xml"
+    Assert-App
+    & $Adb -s $Serial shell screencap -p /data/local/tmp/appcimuc-stage11.png
+    cmd /c "`"$Adb`" -s $Serial pull /data/local/tmp/appcimuc-stage11.png `"$Evidence\$Name.png`" >nul 2>&1"
+    if ($LASTEXITCODE -ne 0) { throw 'pull PNG fallo' }
+    Assert-App
+    Log-Step "CAPTURA $Name PID=$(& $Adb -s $Serial shell pidof $Package)"
+}
+function Print-Input {
+    $doc=Get-Ui
+    $doc.SelectNodes('//node') | Where-Object { $_.class -eq 'android.widget.EditText' -or ($_.package -eq $Package -and $_.text -match 'resultado|coincidencias') } | ForEach-Object { "text=$($_.text) bounds=$($_.bounds)" }
+}
+function Show-Keyboard {
+    $doc=Get-Ui
+    $doc.SelectNodes('//node') | Where-Object { $_.package -match 'inputmethod' -and ($_.text -or $_.'content-desc') } | ForEach-Object { "text=$($_.text) desc=$($_.'content-desc') bounds=$($_.bounds)" }
+}
+function Record-Input([string]$Method,[string]$Speed,[string]$Sent,[int]$Rep,[string]$Name) {
+    Save-Evidence $Name
+    [xml]$doc=Get-Content "$Evidence\$Name.xml" -Raw -Encoding UTF8
+    $visible=(@($doc.SelectNodes('//node') | Where-Object { $_.class -eq 'android.widget.EditText' -and $_.package -eq $Package }) | Select-Object -First 1).text
+    $result=(@($doc.SelectNodes('//node') | Where-Object { $_.package -eq $Package -and $_.text -match '^\d+ resultados?$' }) | ForEach-Object { $_.text }) -join ','
+    $row=[pscustomobject]@{metodo=$Method;cadencia=$Speed;enviado=$Sent;repeticion=$Rep;visible=$visible;resultado=$result;evidencia=$Name;exacto=($visible -ceq $Sent);hora=(Get-Date -Format o)}
+    $row | Export-Csv "$Evidence\entradas.csv" -NoTypeInformation -Encoding UTF8 -Append
+    Log-Step "ENTRADA metodo=$Method cadencia=$Speed enviado=$Sent visible=$visible resultado=$result rep=$Rep"
+    $row | Format-Table metodo,cadencia,enviado,repeticion,visible,resultado,exacto -AutoSize
+}
+function Tap-Burst([string]$Text,[int]$Count=5,[int]$Delay=35) {
+    $doc=Get-Ui
+    $node=@($doc.SelectNodes('//node') | Where-Object { $_.package -eq $Package -and $_.text -eq $Text })[0]
+    if (!$node) { throw "Boton no encontrado $Text" }
+    $b=[regex]::Match($node.bounds,'\[(\d+),(\d+)\]\[(\d+),(\d+)\]')
+    $x=[int](([int]$b.Groups[1].Value+[int]$b.Groups[3].Value)/2)
+    $y=[int](([int]$b.Groups[2].Value+[int]$b.Groups[4].Value)/2)
+    Assert-App
+    $cmds=@(); for ($i=0;$i -lt $Count;$i++) { $cmds+="input tap $x $y"; if ($i -lt ($Count-1)) { $cmds+="sleep $([string]::Format([System.Globalization.CultureInfo]::InvariantCulture,'{0:0.000}',$Delay/1000))" } }
+    Log-Step "BURST boton=$Text count=$Count pausa-solicitada=${Delay}ms bounds=$($node.bounds) comando=$($cmds -join '; ')"
+    & $Adb -s $Serial shell ($cmds -join '; ')
+    Start-Sleep -Milliseconds 600
+}
+function Tap-Keys([string]$Text,[int]$Pause) {
+    Assert-App
+    $keys=@{e=@(273,1715);n=@(760,2015);s=@(218,1865);a=@(110,1865);y=@(597,1715);o=@(921,1715);p=@(1029,1715);r=@(381,1715);c=@(436,2015)}
+    Log-Step "TECLAS Gboard en pantalla solicitadas=$Text pausa=${Pause}ms; posiciones verificadas en PNG 1080x2400"
+    foreach ($ch in $Text.ToLowerInvariant().ToCharArray()) {
+        $point=$keys[[string]$ch]
+        if (!$point) { throw "Sin tecla observada para $ch" }
+        & $Adb -s $Serial shell input tap $point[0] $point[1]
+        if ($Pause -gt 0) { Start-Sleep -Milliseconds $Pause }
+    }
+}
+function Caps-Keyboard {
+    Assert-App
+    Log-Step 'Activar CapsLock Gboard mediante doble tap rapido Shift; no inyecta texto'
+    & $Adb -s $Serial shell 'input tap 80 2015; sleep 0.05; input tap 80 2015'
+    Start-Sleep -Milliseconds 400
+}
+function Start-Video([string]$Name) {
+    Assert-App
+    if(Test-Path "$Evidence/$Name.mp4") { throw 'Video existente' }
+    $script:VideoName=$Name
+    $script:VideoProcess=Start-Process -FilePath $Adb -ArgumentList "-s $Serial shell screenrecord --time-limit 14 /data/local/tmp/$Name.mp4" -PassThru -WindowStyle Hidden
+    Log-Step "VIDEO inicio $Name.mp4 time-limit=14s"
+    Start-Sleep -Seconds 1
+}
+function Finish-Video {
+    if(!$script:VideoProcess.WaitForExit(20000)) { throw 'screenrecord no termino' }
+    $name=$script:VideoName
+    cmd /c "`"$Adb`" -s $Serial pull /data/local/tmp/$name.mp4 `"$Evidence/$name.mp4`" >nul 2>&1"
+    if($LASTEXITCODE -ne 0) { throw 'pull video fallo' }
+    Log-Step "VIDEO guardado $name.mp4 bytes=$((Get-Item "$Evidence/$name.mp4").Length)"
+}

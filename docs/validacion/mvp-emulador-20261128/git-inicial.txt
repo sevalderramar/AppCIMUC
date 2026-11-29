@@ -1,0 +1,7 @@
+﻿ M app/src/main/java/com/example/appcimuc/model/Proyecto.kt
+ M app/src/main/java/com/example/appcimuc/repository/CatalogoEjemplo.kt
+ M app/src/main/java/com/example/appcimuc/ui/CatalogoLayout.kt
+ M app/src/main/java/com/example/appcimuc/ui/CimComponents.kt
+ M app/src/main/java/com/example/appcimuc/ui/DetalleProyectoScreen.kt
+?? app/src/main/res/drawable-nodpi/
+?? docs/validacion/mvp-emulador-20261128/

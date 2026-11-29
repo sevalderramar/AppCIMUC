@@ -1,0 +1,79 @@
+﻿
+  * Task{ce1c8eb #1 type=home U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    * Task{c069b1e #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity U=0 rootTaskId=1 
+visible=true visibleRequested=true mode=fullscreen translucent=false sz=2}
+        rootOfTask=true task=Task{c069b1e #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
+  * Task{5607684 #17 type=standard A=10235:com.example.appcimuc U=0 visible=true visibleRequested=true mode=fullscreen 
+translucent=false sz=1}
+    topResumedActivity=ActivityRecord{83528295 u0 com.example.appcimuc/.MainActivity t17}
+    * Hist  #0: ActivityRecord{83528295 u0 com.example.appcimuc/.MainActivity t17}
+      packageName=com.example.appcimuc processName=com.example.appcimuc
+      app=ProcessRecord{245887f 19156:com.example.appcimuc/u0a235}
+      Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 xflg=0x4 
+cmp=com.example.appcimuc/.MainActivity }
+      rootOfTask=true task=Task{5607684 #17 type=standard A=10235:com.example.appcimuc}
+      taskAffinity=10235:com.example.appcimuc
+      mActivityComponent=com.example.appcimuc/.MainActivity
+      baseDir=/data/app/~~cWlVlRUyd3nble1TkpFxGA==/com.example.appcimuc-_TVEEZ-WNVVdHzr5Hu9OsQ==/base.apk
+      dataDir=/data/user/0/com.example.appcimuc
+      windows=[Window{231d5f3 u0 com.example.appcimuc/com.example.appcimuc.MainActivity}]
+  * Task{e09cb83 #3 name=Bubbles type=undefined U=0 visible=false visibleRequested=false mode=multi-window 
+translucent=true sz=1}
+    * Task{a16c056 #0 name=Bubbles-visibility-barrier type=undefined U=0 rootTaskId=3 visible=false 
+visibleRequested=false mode=multi-window translucent=true sz=0}
+  * Task{f3fdc15 #4 name=SplitRoot type=undefined U=0 visible=false visibleRequested=false mode=fullscreen 
+translucent=true sz=2}
+    * Task{ebbfd1b #6 name=side type=undefined U=0 rootTaskId=4 visible=false visibleRequested=false mode=multi-window 
+translucent=true sz=0}
+    * Task{7d4b2a #5 name=main type=undefined U=0 rootTaskId=4 visible=false visibleRequested=false mode=multi-window 
+translucent=true sz=0}
+  topDisplayFocusedRootTask=Task{ce1c8eb #1 type=home}
+  mImeLayeringTarget=Window{231d5f3 u0 com.example.appcimuc/com.example.appcimuc.MainActivity}
+  mImeInputTarget=Window{231d5f3 u0 com.example.appcimuc/com.example.appcimuc.MainActivity}
+  mImeControlTarget=Window{231d5f3 u0 com.example.appcimuc/com.example.appcimuc.MainActivity}
+  mImeParent=ActivityRecord{83528295 u0 com.example.appcimuc/.MainActivity t17}
+  mObscuringWindow=Window{231d5f3 u0 com.example.appcimuc/com.example.appcimuc.MainActivity}
+      mPreferredTopFocusableRootTask=Task{ce1c8eb #1 type=home}
+      mLastFocusedRootTask=Task{ce1c8eb #1 type=home}
+      * Task{ce1c8eb #1 type=home U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+        * Task{c069b1e #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity U=0 rootTaskId=1 
+visible=true visibleRequested=true mode=fullscreen translucent=false sz=2}
+      * Task{5607684 #17 type=standard A=10235:com.example.appcimuc U=0 visible=true visibleRequested=true 
+mode=fullscreen translucent=false sz=1}
+        * ActivityRecord{83528295 u0 com.example.appcimuc/.MainActivity t17}
+      * Task{e09cb83 #3 name=Bubbles type=undefined U=0 visible=false visibleRequested=false mode=multi-window 
+translucent=true sz=1}
+        * Task{a16c056 #0 name=Bubbles-visibility-barrier type=undefined U=0 rootTaskId=3 visible=false 
+visibleRequested=false mode=multi-window translucent=true sz=0}
+      * Task{f3fdc15 #4 name=SplitRoot type=undefined U=0 visible=false visibleRequested=false mode=fullscreen 
+translucent=true sz=2}
+        * Task{ebbfd1b #6 name=side type=undefined U=0 rootTaskId=4 visible=false visibleRequested=false 
+mode=multi-window translucent=true sz=0}
+        * Task{7d4b2a #5 name=main type=undefined U=0 rootTaskId=4 visible=false visibleRequested=false 
+mode=multi-window translucent=true sz=0}
+      Window{231d5f3 u0 com.example.appcimuc/com.example.appcimuc.MainActivity}:
+        mControlTarget=Window{231d5f3 u0 com.example.appcimuc/com.example.appcimuc.MainActivity}
+        (fullscreen) Task{ce1c8eb #1 type=home}
+        (multi-window) Task{e09cb83 #3 name=Bubbles type=undefined}
+        (fullscreen) Task{f3fdc15 #4 name=SplitRoot type=undefined}
+        (multi-window) Task{7d4b2a #5 name=main type=undefined}
+        (multi-window) Task{ebbfd1b #6 name=side type=undefined}
+        (multi-window) Task{a16c056 #0 name=Bubbles-visibility-barrier type=undefined}
+        (fullscreen) Task{5607684 #17 type=standard A=10235:com.example.appcimuc}
+  VisibleActivityProcess:[ ProcessRecord{245887f 19156:com.example.appcimuc/u0a235} ProcessRecord{912e663 
+1404:com.google.android.apps.nexuslauncher/u0a196}]
+
+
+mHiddenTasks=[Task{2aa3614 #13 type=standard A=10235:com.example.appcimuc}, Task{92d6677 #11 type=standard A=10235:com.example.appcimuc}]
+  * Recent #0: Task{c069b1e #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
+  * Recent #1: Task{5607684 #17 type=standard A=10235:com.example.appcimuc}
+    affinity=10235:com.example.appcimuc
+    intent={act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 xflg=0x4 cmp=com.example.appcimuc/.MainActivity}
+    mActivityComponent=com.example.appcimuc/.MainActivity
+    Activities=[ActivityRecord{83528295 u0 com.example.appcimuc/.MainActivity t17}]
+    mRootProcess=ProcessRecord{245887f 19156:com.example.appcimuc/u0a235}
+    baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.example.appcimuc/.MainActivity }
+    baseActivity={com.example.appcimuc/com.example.appcimuc.MainActivity}
+    topActivity={com.example.appcimuc/com.example.appcimuc.MainActivity}
+    realActivity={com.example.appcimuc/com.example.appcimuc.MainActivity}
+PID tras retirar=19156

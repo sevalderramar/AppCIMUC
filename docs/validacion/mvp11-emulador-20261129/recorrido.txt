@@ -1,0 +1,413 @@
+﻿2026-11-29T00:15:20.8380035-03:00 Inicio 1.1: Pixel_8 existente; teclado visible habilitado temporalmente; sin reinstalar/compilar
+2026-11-29T00:15:27.0136546-03:00 FOCO campo=0 texto='' bounds=[42,659][1038,886]
+2026-11-29T00:15:27.9365926-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:15:32.5215805-03:00 CAPTURA 01-buscador-teclado-vacio PID=5865
+2026-11-29T00:16:02.2299787-03:00 Teclado Gboard visible por PNG; UIAutomator no expone teclas. Coordenadas a partir del PNG 1080x2400, no texto inyectado.
+2026-11-29T00:16:06.0947629-03:00 CAPTURA 02-teclado-caps PID=5865
+2026-11-29T00:16:10.7967472-03:00 CAPTURA 03-teclas-primer-intento PID=5865
+2026-11-29T00:17:04.5993385-03:00 03 intento preliminar 7 taps sin pausa obtuvo Esys; se repite con caps y cadencia controlados, no se cuenta como repeticion formal
+2026-11-29T00:17:04.7990031-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:17:05.3500258-03:00 Activar CapsLock Gboard mediante doble tap rapido Shift; no inyecta texto
+2026-11-29T00:17:09.5960303-03:00 CAPTURA 04-caps-antes-normal PID=5865
+2026-11-29T00:17:09.7240181-03:00 TECLAS Gboard en pantalla solicitadas=ENSAYOS pausa=350ms; posiciones verificadas en PNG 1080x2400
+2026-11-29T00:17:17.1865800-03:00 CAPTURA 05-teclas-normal-ime PID=5865
+2026-11-29T00:17:17.3246120-03:00 BACK
+2026-11-29T00:17:21.7779195-03:00 CAPTURA 06-gboard-normal-ensayos-1 PID=5865
+2026-11-29T00:17:21.8572902-03:00 ENTRADA metodo=Gboard-taps cadencia=normal350 enviado=ENSAYOS visible=Ensayos resultado=1 resultado rep=1
+2026-11-29T00:17:24.6101151-03:00 FOCO campo=0 texto='Ensayos' bounds=[42,659][1038,886]
+2026-11-29T00:17:25.2914749-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:17:25.8849117-03:00 Activar CapsLock Gboard mediante doble tap rapido Shift; no inyecta texto
+2026-11-29T00:17:26.6775319-03:00 TECLAS Gboard en pantalla solicitadas=ENSAYOS pausa=350ms; posiciones verificadas en PNG 1080x2400
+2026-11-29T00:17:29.9039028-03:00 BACK
+2026-11-29T00:17:33.7126154-03:00 CAPTURA 07-gboard-normal-ensayos-2 PID=5865
+2026-11-29T00:17:33.7224453-03:00 ENTRADA metodo=Gboard-taps cadencia=normal350 enviado=ENSAYOS visible=Ensayos resultado=1 resultado rep=2
+2026-11-29T00:17:36.6253954-03:00 FOCO campo=0 texto='Ensayos' bounds=[42,659][1038,886]
+2026-11-29T00:17:37.3626145-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:17:38.1337318-03:00 Activar CapsLock Gboard mediante doble tap rapido Shift; no inyecta texto
+2026-11-29T00:17:39.0567529-03:00 TECLAS Gboard en pantalla solicitadas=ENSAYOS pausa=350ms; posiciones verificadas en PNG 1080x2400
+2026-11-29T00:17:42.4694575-03:00 BACK
+2026-11-29T00:17:46.6437055-03:00 CAPTURA 08-gboard-normal-ensayos-3 PID=5865
+2026-11-29T00:17:46.6539992-03:00 ENTRADA metodo=Gboard-taps cadencia=normal350 enviado=ENSAYOS visible=Ensayos resultado=1 resultado rep=3
+2026-11-29T00:18:13.3116935-03:00 FOCO campo=0 texto='Ensayos' bounds=[42,659][1038,886]
+2026-11-29T00:18:14.0328882-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:18:14.8418429-03:00 Activar CapsLock Gboard mediante doble tap rapido Shift; no inyecta texto
+2026-11-29T00:18:15.5287488-03:00 TECLAS Gboard en pantalla solicitadas=PROCESOS pausa=350ms; posiciones verificadas en PNG 1080x2400
+2026-11-29T00:18:19.2971485-03:00 BACK
+2026-11-29T00:18:23.9940191-03:00 CAPTURA gboard-normal350-procesos-1 PID=5865
+2026-11-29T00:18:24.0330511-03:00 ENTRADA metodo=Gboard-taps cadencia=normal350 enviado=PROCESOS visible=Procesos resultado=1 resultado rep=1
+2026-11-29T00:18:27.0848741-03:00 FOCO campo=0 texto='Procesos' bounds=[42,659][1038,886]
+2026-11-29T00:18:27.8446918-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:18:28.5070187-03:00 Activar CapsLock Gboard mediante doble tap rapido Shift; no inyecta texto
+2026-11-29T00:18:29.1892236-03:00 TECLAS Gboard en pantalla solicitadas=PROCESOS pausa=350ms; posiciones verificadas en PNG 1080x2400
+2026-11-29T00:18:33.0399336-03:00 BACK
+2026-11-29T00:18:37.3788752-03:00 CAPTURA gboard-normal350-procesos-2 PID=5865
+2026-11-29T00:18:37.3949716-03:00 ENTRADA metodo=Gboard-taps cadencia=normal350 enviado=PROCESOS visible=Procesos resultado=1 resultado rep=2
+2026-11-29T00:18:40.4937941-03:00 FOCO campo=0 texto='Procesos' bounds=[42,659][1038,886]
+2026-11-29T00:18:41.2375569-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:18:42.0838990-03:00 Activar CapsLock Gboard mediante doble tap rapido Shift; no inyecta texto
+2026-11-29T00:18:42.8203641-03:00 TECLAS Gboard en pantalla solicitadas=PROCESOS pausa=350ms; posiciones verificadas en PNG 1080x2400
+2026-11-29T00:18:46.6542755-03:00 BACK
+2026-11-29T00:18:50.8043844-03:00 CAPTURA gboard-normal350-procesos-3 PID=5865
+2026-11-29T00:18:50.8130937-03:00 ENTRADA metodo=Gboard-taps cadencia=normal350 enviado=PROCESOS visible=Procesos resultado=1 resultado rep=3
+2026-11-29T00:18:53.4990236-03:00 FOCO campo=0 texto='Procesos' bounds=[42,659][1038,886]
+2026-11-29T00:18:54.6539394-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:18:55.3638913-03:00 Activar CapsLock Gboard mediante doble tap rapido Shift; no inyecta texto
+2026-11-29T00:18:56.0407822-03:00 TECLAS Gboard en pantalla solicitadas=ENSAYOS pausa=0ms; posiciones verificadas en PNG 1080x2400
+2026-11-29T00:18:57.2983613-03:00 BACK
+2026-11-29T00:19:01.5503447-03:00 CAPTURA gboard-rapida0-ensayos-1 PID=5865
+2026-11-29T00:19:01.5585025-03:00 ENTRADA metodo=Gboard-taps cadencia=rapida0 enviado=ENSAYOS visible=Esys resultado=0 resultados rep=1
+2026-11-29T00:19:04.0675215-03:00 FOCO campo=0 texto='Esys' bounds=[42,659][1038,886]
+2026-11-29T00:19:04.8903583-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:19:05.5174951-03:00 Activar CapsLock Gboard mediante doble tap rapido Shift; no inyecta texto
+2026-11-29T00:19:06.1754558-03:00 TECLAS Gboard en pantalla solicitadas=ENSAYOS pausa=0ms; posiciones verificadas en PNG 1080x2400
+2026-11-29T00:19:07.2793204-03:00 BACK
+2026-11-29T00:19:11.4894724-03:00 CAPTURA gboard-rapida0-ensayos-2 PID=5865
+2026-11-29T00:19:11.4992293-03:00 ENTRADA metodo=Gboard-taps cadencia=rapida0 enviado=ENSAYOS visible=Esao resultado=0 resultados rep=2
+2026-11-29T00:19:14.1221806-03:00 FOCO campo=0 texto='Esao' bounds=[42,659][1038,886]
+2026-11-29T00:19:14.9226980-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:19:15.5891253-03:00 Activar CapsLock Gboard mediante doble tap rapido Shift; no inyecta texto
+2026-11-29T00:19:16.2449873-03:00 TECLAS Gboard en pantalla solicitadas=ENSAYOS pausa=0ms; posiciones verificadas en PNG 1080x2400
+2026-11-29T00:19:17.4663610-03:00 BACK
+2026-11-29T00:19:21.4616043-03:00 CAPTURA gboard-rapida0-ensayos-3 PID=5865
+2026-11-29T00:19:21.4736675-03:00 ENTRADA metodo=Gboard-taps cadencia=rapida0 enviado=ENSAYOS visible=Esys resultado=0 resultados rep=3
+2026-11-29T00:19:24.1764900-03:00 FOCO campo=0 texto='Esys' bounds=[42,659][1038,886]
+2026-11-29T00:19:25.1512327-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:19:25.8658972-03:00 Activar CapsLock Gboard mediante doble tap rapido Shift; no inyecta texto
+2026-11-29T00:19:26.5210464-03:00 TECLAS Gboard en pantalla solicitadas=PROCESOS pausa=0ms; posiciones verificadas en PNG 1080x2400
+2026-11-29T00:19:27.8179432-03:00 BACK
+2026-11-29T00:19:31.9484337-03:00 CAPTURA gboard-rapida0-procesos-1 PID=5865
+2026-11-29T00:19:31.9595018-03:00 ENTRADA metodo=Gboard-taps cadencia=rapida0 enviado=PROCESOS visible=Poeo resultado=0 resultados rep=1
+2026-11-29T00:19:34.8951250-03:00 FOCO campo=0 texto='Poeo' bounds=[42,659][1038,886]
+2026-11-29T00:19:35.7128304-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:19:36.5066093-03:00 Activar CapsLock Gboard mediante doble tap rapido Shift; no inyecta texto
+2026-11-29T00:19:37.2402813-03:00 TECLAS Gboard en pantalla solicitadas=PROCESOS pausa=0ms; posiciones verificadas en PNG 1080x2400
+2026-11-29T00:19:38.7071818-03:00 BACK
+2026-11-29T00:19:43.1210975-03:00 CAPTURA gboard-rapida0-procesos-2 PID=5865
+2026-11-29T00:19:43.1301516-03:00 ENTRADA metodo=Gboard-taps cadencia=rapida0 enviado=PROCESOS visible=Pcssr resultado=0 resultados rep=2
+2026-11-29T00:19:45.7907359-03:00 FOCO campo=0 texto='Pcssr' bounds=[42,659][1038,886]
+2026-11-29T00:19:46.5185183-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:19:47.1265451-03:00 Activar CapsLock Gboard mediante doble tap rapido Shift; no inyecta texto
+2026-11-29T00:19:47.7922645-03:00 TECLAS Gboard en pantalla solicitadas=PROCESOS pausa=0ms; posiciones verificadas en PNG 1080x2400
+2026-11-29T00:19:49.3508966-03:00 BACK
+2026-11-29T00:19:53.6045162-03:00 CAPTURA gboard-rapida0-procesos-3 PID=5865
+2026-11-29T00:19:53.6179008-03:00 ENTRADA metodo=Gboard-taps cadencia=rapida0 enviado=PROCESOS visible=Poeos resultado=0 resultados rep=3
+2026-11-29T00:20:11.0265453-03:00 Preparar portapapeles Android con cadena verificada, copiar seleccion con KEYCODE_COPY; no se usa input text como sustituto de pegar
+2026-11-29T00:20:13.8871017-03:00 FOCO campo=0 texto='Poeos' bounds=[42,659][1038,886]
+2026-11-29T00:20:14.8551286-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:20:15.6680809-03:00 TEXTO pausado 180ms ficticio='ENSAYOS'
+2026-11-29T00:20:22.2932838-03:00 CAPTURA paste-ensayos-origen PID=5865
+2026-11-29T00:20:22.9750335-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:20:28.0142782-03:00 CAPTURA paste-ensayos-con-ime PID=5865
+2026-11-29T00:20:28.1253913-03:00 BACK
+2026-11-29T00:20:32.1221904-03:00 CAPTURA paste-ensayos-1 PID=5865
+2026-11-29T00:20:32.1732543-03:00 ENTRADA metodo=Clipboard-KEYCODE_PASTE cadencia=una-operacion enviado=ENSAYOS visible=ENSAYOS resultado=1 resultado rep=1
+2026-11-29T00:20:57.7879570-03:00 FOCO campo=0 texto='ENSAYOS' bounds=[42,659][1038,886]
+2026-11-29T00:20:58.5400207-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:20:59.6460786-03:00 BACK
+2026-11-29T00:21:03.6280651-03:00 CAPTURA paste-normal-ensayos-2 PID=5865
+2026-11-29T00:21:03.6545899-03:00 ENTRADA metodo=Clipboard-KEYCODE_PASTE cadencia=una-operacion enviado=ENSAYOS visible=ENSAYOS resultado=1 resultado rep=2
+2026-11-29T00:21:06.4585150-03:00 FOCO campo=0 texto='ENSAYOS' bounds=[42,659][1038,886]
+2026-11-29T00:21:07.1756030-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:21:08.3783469-03:00 BACK
+2026-11-29T00:21:12.5631711-03:00 CAPTURA paste-normal-ensayos-3 PID=5865
+2026-11-29T00:21:12.5730508-03:00 ENTRADA metodo=Clipboard-KEYCODE_PASTE cadencia=una-operacion enviado=ENSAYOS visible=ENSAYOS resultado=1 resultado rep=3
+2026-11-29T00:21:15.3047476-03:00 FOCO campo=0 texto='ENSAYOS' bounds=[42,659][1038,886]
+2026-11-29T00:21:16.0630511-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:21:16.6533818-03:00 PEGADO rapido: tres reemplazos completos via Ctrl+A/KEYCODE_PASTE, palabra=ENSAYOS, rep=1
+2026-11-29T00:21:17.5533406-03:00 BACK
+2026-11-29T00:21:21.5484890-03:00 CAPTURA paste-rapido-ensayos-1 PID=5865
+2026-11-29T00:21:21.5572539-03:00 ENTRADA metodo=Clipboard-KEYCODE_PASTE cadencia=tres-reemplazos50 enviado=ENSAYOS visible=ENSAYOS resultado=1 resultado rep=1
+2026-11-29T00:21:24.7074360-03:00 FOCO campo=0 texto='ENSAYOS' bounds=[42,659][1038,886]
+2026-11-29T00:21:25.5948415-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:21:26.1575802-03:00 PEGADO rapido: tres reemplazos completos via Ctrl+A/KEYCODE_PASTE, palabra=ENSAYOS, rep=2
+2026-11-29T00:21:26.9956639-03:00 BACK
+2026-11-29T00:21:30.9427854-03:00 CAPTURA paste-rapido-ensayos-2 PID=5865
+2026-11-29T00:21:30.9504165-03:00 ENTRADA metodo=Clipboard-KEYCODE_PASTE cadencia=tres-reemplazos50 enviado=ENSAYOS visible=ENSAYOS resultado=1 resultado rep=2
+2026-11-29T00:21:33.4706729-03:00 FOCO campo=0 texto='ENSAYOS' bounds=[42,659][1038,886]
+2026-11-29T00:21:34.1812821-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:21:34.8855465-03:00 PEGADO rapido: tres reemplazos completos via Ctrl+A/KEYCODE_PASTE, palabra=ENSAYOS, rep=3
+2026-11-29T00:21:35.7816096-03:00 BACK
+2026-11-29T00:21:40.3293152-03:00 CAPTURA paste-rapido-ensayos-3 PID=5865
+2026-11-29T00:21:40.3389347-03:00 ENTRADA metodo=Clipboard-KEYCODE_PASTE cadencia=tres-reemplazos50 enviado=ENSAYOS visible=ENSAYOS resultado=1 resultado rep=3
+2026-11-29T00:21:43.1218866-03:00 FOCO campo=0 texto='ENSAYOS' bounds=[42,659][1038,886]
+2026-11-29T00:21:43.9445041-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:21:44.6850620-03:00 TEXTO pausado 180ms ficticio='PROCESOS'
+2026-11-29T00:21:51.6906170-03:00 CAPTURA paste-procesos-origen PID=5865
+2026-11-29T00:21:52.1348584-03:00 BACK
+2026-11-29T00:21:56.1084373-03:00 FOCO campo=0 texto='PROCESOS' bounds=[42,659][1038,886]
+2026-11-29T00:21:57.0059625-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:21:58.2508432-03:00 BACK
+2026-11-29T00:22:02.3379282-03:00 CAPTURA paste-normal-procesos-1 PID=5865
+2026-11-29T00:22:02.3479507-03:00 ENTRADA metodo=Clipboard-KEYCODE_PASTE cadencia=una-operacion enviado=PROCESOS visible=PROCESOS resultado=1 resultado rep=1
+2026-11-29T00:22:05.0564703-03:00 FOCO campo=0 texto='PROCESOS' bounds=[42,659][1038,886]
+2026-11-29T00:22:05.8563861-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:22:07.0811750-03:00 BACK
+2026-11-29T00:22:12.1415443-03:00 CAPTURA paste-normal-procesos-2 PID=5865
+2026-11-29T00:22:12.1587556-03:00 ENTRADA metodo=Clipboard-KEYCODE_PASTE cadencia=una-operacion enviado=PROCESOS visible=PROCESOS resultado=1 resultado rep=2
+2026-11-29T00:22:15.0246322-03:00 FOCO campo=0 texto='PROCESOS' bounds=[42,659][1038,886]
+2026-11-29T00:22:15.8386296-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:22:17.0556759-03:00 BACK
+2026-11-29T00:22:21.2090516-03:00 CAPTURA paste-normal-procesos-3 PID=5865
+2026-11-29T00:22:21.2206791-03:00 ENTRADA metodo=Clipboard-KEYCODE_PASTE cadencia=una-operacion enviado=PROCESOS visible=PROCESOS resultado=1 resultado rep=3
+2026-11-29T00:22:23.9844857-03:00 FOCO campo=0 texto='PROCESOS' bounds=[42,659][1038,886]
+2026-11-29T00:22:25.0146343-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:22:25.6404891-03:00 PEGADO rapido: tres reemplazos completos via Ctrl+A/KEYCODE_PASTE, palabra=PROCESOS, rep=1
+2026-11-29T00:22:26.7432821-03:00 BACK
+2026-11-29T00:22:31.1799386-03:00 CAPTURA paste-rapido-procesos-1 PID=5865
+2026-11-29T00:22:31.1907552-03:00 ENTRADA metodo=Clipboard-KEYCODE_PASTE cadencia=tres-reemplazos50 enviado=PROCESOS visible=PROCESOS resultado=1 resultado rep=1
+2026-11-29T00:22:33.7840341-03:00 FOCO campo=0 texto='PROCESOS' bounds=[42,659][1038,886]
+2026-11-29T00:22:34.5245328-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:22:35.0631078-03:00 PEGADO rapido: tres reemplazos completos via Ctrl+A/KEYCODE_PASTE, palabra=PROCESOS, rep=2
+2026-11-29T00:22:35.9295838-03:00 BACK
+2026-11-29T00:22:40.5896346-03:00 CAPTURA paste-rapido-procesos-2 PID=5865
+2026-11-29T00:22:40.5998434-03:00 ENTRADA metodo=Clipboard-KEYCODE_PASTE cadencia=tres-reemplazos50 enviado=PROCESOS visible=PROCESOS resultado=1 resultado rep=2
+2026-11-29T00:22:43.3532288-03:00 FOCO campo=0 texto='PROCESOS' bounds=[42,659][1038,886]
+2026-11-29T00:22:44.0823696-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:22:44.8797194-03:00 PEGADO rapido: tres reemplazos completos via Ctrl+A/KEYCODE_PASTE, palabra=PROCESOS, rep=3
+2026-11-29T00:22:45.7322559-03:00 BACK
+2026-11-29T00:22:50.3398209-03:00 CAPTURA paste-rapido-procesos-3 PID=5865
+2026-11-29T00:22:50.3519197-03:00 ENTRADA metodo=Clipboard-KEYCODE_PASTE cadencia=tres-reemplazos50 enviado=PROCESOS visible=PROCESOS resultado=1 resultado rep=3
+2026-11-29T00:23:06.2379882-03:00 FOCO campo=0 texto='PROCESOS' bounds=[42,659][1038,886]
+2026-11-29T00:23:06.9817862-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:23:07.6666102-03:00 TEXTO pausado 180ms ficticio='ENSAYOS'
+2026-11-29T00:23:10.7285914-03:00 BACK
+2026-11-29T00:23:15.0064676-03:00 CAPTURA adb-normal-ensayos-1 PID=5865
+2026-11-29T00:23:15.0397926-03:00 ENTRADA metodo=ADB-input-text cadencia=por-caracter180 enviado=ENSAYOS visible=ENSAYOS resultado=1 resultado rep=1
+2026-11-29T00:23:17.6945343-03:00 FOCO campo=0 texto='ENSAYOS' bounds=[42,659][1038,886]
+2026-11-29T00:23:18.4005831-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:23:19.1847821-03:00 TEXTO pausado 180ms ficticio='ENSAYOS'
+2026-11-29T00:23:21.9451812-03:00 BACK
+2026-11-29T00:23:26.6350793-03:00 CAPTURA adb-normal-ensayos-2 PID=5865
+2026-11-29T00:23:26.6436286-03:00 ENTRADA metodo=ADB-input-text cadencia=por-caracter180 enviado=ENSAYOS visible=ENSAYOS resultado=1 resultado rep=2
+2026-11-29T00:23:29.3140784-03:00 FOCO campo=0 texto='ENSAYOS' bounds=[42,659][1038,886]
+2026-11-29T00:23:30.0196176-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:23:30.6880021-03:00 TEXTO pausado 180ms ficticio='ENSAYOS'
+2026-11-29T00:23:33.3888328-03:00 BACK
+2026-11-29T00:23:37.9158618-03:00 CAPTURA adb-normal-ensayos-3 PID=5865
+2026-11-29T00:23:37.9298615-03:00 ENTRADA metodo=ADB-input-text cadencia=por-caracter180 enviado=ENSAYOS visible=ENSAYOS resultado=1 resultado rep=3
+2026-11-29T00:23:40.5412019-03:00 FOCO campo=0 texto='ENSAYOS' bounds=[42,659][1038,886]
+2026-11-29T00:23:41.2268940-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:23:41.8067344-03:00 TEXTO ficticio='ENSAYOS'
+2026-11-29T00:23:43.4573800-03:00 BACK
+2026-11-29T00:23:47.5791665-03:00 CAPTURA adb-rapido-ensayos-1 PID=5865
+2026-11-29T00:23:47.5878035-03:00 ENTRADA metodo=ADB-input-text cadencia=cadena-rafaga enviado=ENSAYOS visible=ENSAYOS resultado=1 resultado rep=1
+2026-11-29T00:23:50.2014587-03:00 FOCO campo=0 texto='ENSAYOS' bounds=[42,659][1038,886]
+2026-11-29T00:23:50.8919454-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:23:51.7691130-03:00 TEXTO ficticio='ENSAYOS'
+2026-11-29T00:23:53.4675543-03:00 BACK
+2026-11-29T00:23:57.8779704-03:00 CAPTURA adb-rapido-ensayos-2 PID=5865
+2026-11-29T00:23:57.8905567-03:00 ENTRADA metodo=ADB-input-text cadencia=cadena-rafaga enviado=ENSAYOS visible=ENSAYOS resultado=1 resultado rep=2
+2026-11-29T00:24:00.5745433-03:00 FOCO campo=0 texto='ENSAYOS' bounds=[42,659][1038,886]
+2026-11-29T00:24:01.3772652-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:24:02.0985868-03:00 TEXTO ficticio='ENSAYOS'
+2026-11-29T00:24:03.7721398-03:00 BACK
+2026-11-29T00:24:07.7206728-03:00 CAPTURA adb-rapido-ensayos-3 PID=5865
+2026-11-29T00:24:07.7301141-03:00 ENTRADA metodo=ADB-input-text cadencia=cadena-rafaga enviado=ENSAYOS visible=ENSAYOS resultado=1 resultado rep=3
+2026-11-29T00:24:10.6490936-03:00 FOCO campo=0 texto='ENSAYOS' bounds=[42,659][1038,886]
+2026-11-29T00:24:11.4084444-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:24:12.0914398-03:00 TEXTO pausado 180ms ficticio='PROCESOS'
+2026-11-29T00:24:15.2156048-03:00 BACK
+2026-11-29T00:24:19.4241384-03:00 CAPTURA adb-normal-procesos-1 PID=5865
+2026-11-29T00:24:19.4357279-03:00 ENTRADA metodo=ADB-input-text cadencia=por-caracter180 enviado=PROCESOS visible=PROCESOS resultado=1 resultado rep=1
+2026-11-29T00:24:22.0005609-03:00 FOCO campo=0 texto='PROCESOS' bounds=[42,659][1038,886]
+2026-11-29T00:24:22.7174736-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:24:23.3638409-03:00 TEXTO pausado 180ms ficticio='PROCESOS'
+2026-11-29T00:24:27.9572705-03:00 BACK
+2026-11-29T00:24:32.4198921-03:00 CAPTURA adb-normal-procesos-2 PID=5865
+2026-11-29T00:24:32.4280687-03:00 ENTRADA metodo=ADB-input-text cadencia=por-caracter180 enviado=PROCESOS visible=PROCESOS resultado=1 resultado rep=2
+2026-11-29T00:24:35.0548421-03:00 FOCO campo=0 texto='PROCESOS' bounds=[42,659][1038,886]
+2026-11-29T00:24:35.8056514-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:24:36.5198046-03:00 TEXTO pausado 180ms ficticio='PROCESOS'
+2026-11-29T00:24:39.9856269-03:00 BACK
+2026-11-29T00:24:44.2121870-03:00 CAPTURA adb-normal-procesos-3 PID=5865
+2026-11-29T00:24:44.2227483-03:00 ENTRADA metodo=ADB-input-text cadencia=por-caracter180 enviado=PROCESOS visible=PROCESOS resultado=1 resultado rep=3
+2026-11-29T00:24:46.9864079-03:00 FOCO campo=0 texto='PROCESOS' bounds=[42,659][1038,886]
+2026-11-29T00:24:47.7048638-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:24:48.3056913-03:00 TEXTO ficticio='PROCESOS'
+2026-11-29T00:24:50.1163253-03:00 BACK
+2026-11-29T00:24:55.0986365-03:00 CAPTURA adb-rapido-procesos-1 PID=5865
+2026-11-29T00:24:55.1087370-03:00 ENTRADA metodo=ADB-input-text cadencia=cadena-rafaga enviado=PROCESOS visible=PROCESOS resultado=1 resultado rep=1
+2026-11-29T00:24:57.8634040-03:00 FOCO campo=0 texto='PROCESOS' bounds=[42,659][1038,886]
+2026-11-29T00:24:58.5839709-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:24:59.3265249-03:00 TEXTO ficticio='PROCESOS'
+2026-11-29T00:25:01.1626926-03:00 BACK
+2026-11-29T00:25:05.4251542-03:00 CAPTURA adb-rapido-procesos-2 PID=5865
+2026-11-29T00:25:05.4367319-03:00 ENTRADA metodo=ADB-input-text cadencia=cadena-rafaga enviado=PROCESOS visible=PROEOSS resultado=0 resultados rep=2
+2026-11-29T00:25:08.0928904-03:00 FOCO campo=0 texto='PROEOSS' bounds=[42,659][1038,886]
+2026-11-29T00:25:08.9112084-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:25:09.9448413-03:00 TEXTO ficticio='PROCESOS'
+2026-11-29T00:25:11.6928540-03:00 BACK
+2026-11-29T00:25:15.5637816-03:00 CAPTURA adb-rapido-procesos-3 PID=5865
+2026-11-29T00:25:15.5714928-03:00 ENTRADA metodo=ADB-input-text cadencia=cadena-rafaga enviado=PROCESOS visible=PROCEOS resultado=0 resultados rep=3
+2026-11-29T00:25:51.8368277-03:00 FOCO campo=0 texto='PROCEOS' bounds=[42,659][1038,886]
+2026-11-29T00:25:52.7481145-03:00 Seleccionar todo y borrar campo enfocado
+2026-11-29T00:25:53.4927458-03:00 TEXTO pausado 180ms ficticio='ENSAYOS'
+2026-11-29T00:25:56.9741831-03:00 BACK
+2026-11-29T00:26:00.4181998-03:00 TAP texto='Materiales' indice=0 bounds=[296,1194][479,1240]
+2026-11-29T00:26:03.7465927-03:00 TAP texto='2026' indice=0 bounds=[296,1430][385,1476]
+2026-11-29T00:26:04.5508412-03:00 SWIPE 540,1800 -> 540,1200
+2026-11-29T00:26:09.3869467-03:00 CAPTURA proceso-01-contexto-antes PID=5865
+2026-11-29T00:26:09.8945320-03:00 Restauracion: HOME para onStop y guardar snapshot; am kill SOLO paquete en segundo plano, no force-stop ni CLEAR_TASK
+2026-11-29T00:26:28.6980526-03:00 Restaurar MISMA tarjeta AppCIMUC observada en Recientes bounds [173,293][907,1924], tap centro
+2026-11-29T00:26:54.9875681-03:00 Tras tap Recientes hubo mCurrentFocus=null transitorio; guarda detuvo captura, se espero sin nuevos taps
+2026-11-29T00:26:58.9532073-03:00 CAPTURA proceso-03-contexto-restaurado PID=14012
+2026-11-29T00:28:10.5331309-03:00 TAP texto='Diseño de mezclas' indice=0 bounds=[95,1849][518,1908]
+2026-11-29T00:28:11.3152968-03:00 SWIPE 540,1800 -> 540,650
+2026-11-29T00:28:14.9220290-03:00 TAP texto='Contactar sobre este proyecto' indice=0 bounds=[271,2267][809,2320]
+2026-11-29T00:28:18.2709536-03:00 FOCO campo=0 texto='' bounds=[42,725][1038,935]
+2026-11-29T00:28:19.3554914-03:00 TEXTO pausado 180ms ficticio='Persona Demo'
+2026-11-29T00:28:23.3957108-03:00 BACK
+2026-11-29T00:28:27.2289844-03:00 FOCO campo=1 texto='' bounds=[42,977][1038,1187]
+2026-11-29T00:28:28.1761053-03:00 TEXTO pausado 180ms ficticio='persona@example.test'
+2026-11-29T00:28:34.1764808-03:00 BACK
+2026-11-29T00:28:37.4826942-03:00 FOCO campo=2 texto='' bounds=[42,1229][1038,1628]
+2026-11-29T00:28:38.2620652-03:00 TEXTO pausado 180ms ficticio='Mensaje ficticio'
+2026-11-29T00:28:43.3085370-03:00 BACK
+2026-11-29T00:28:46.6363241-03:00 TAP texto='Revisar solicitud' indice=0 bounds=[398,1710][682,1756]
+2026-11-29T00:28:51.1642779-03:00 CAPTURA duplicados-01-resumen PID=14012
+2026-11-29T00:28:51.4222142-03:00 VIDEO inicio duplicados-contacto.mp4 time-limit=14s
+2026-11-29T00:28:55.3338609-03:00 BURST boton=Confirmar solicitud simulada count=5 pausa-solicitada=35ms bounds=[293,1639][787,1685] comando=input tap 540 1662; sleep 0.035; input tap 540 1662; sleep 0.035; input tap 540 1662; sleep 0.035; input tap 540 1662; sleep 0.035; input tap 540 1662
+2026-11-29T00:29:00.0088943-03:00 CAPTURA duplicados-02-contacto-resultado PID=14012
+2026-11-29T00:29:06.6135245-03:00 VIDEO guardado duplicados-contacto.mp4 bytes=216402
+2026-11-29T00:29:09.3874102-03:00 TAP texto='Volver al proyecto' indice=0 bounds=[383,955][697,1001]
+2026-11-29T00:29:13.7706141-03:00 CAPTURA duplicados-03-contacto-vuelta-proyecto PID=14012
+2026-11-29T00:29:16.6634544-03:00 TAP texto='Volver' indice=0 bounds=[43,190][153,243]
+2026-11-29T00:29:20.9381490-03:00 CAPTURA duplicados-04-contacto-catalogo PID=14012
+2026-11-29T00:29:42.8274992-03:00 TAP texto='Diseño de mezclas' indice=0 bounds=[95,1899][518,1958]
+2026-11-29T00:29:43.5659064-03:00 SWIPE 540,1800 -> 540,650
+2026-11-29T00:29:47.3083973-03:00 TAP texto='Solicitar unirse al proyecto' indice=0 bounds=[310,2038][770,2091]
+2026-11-29T00:29:50.7979556-03:00 FOCO campo=0 texto='' bounds=[63,900][1017,1089]
+2026-11-29T00:29:51.6138171-03:00 TEXTO pausado 180ms ficticio='Persona Demo'
+2026-11-29T00:29:55.8858684-03:00 BACK
+2026-11-29T00:29:59.1127406-03:00 FOCO campo=1 texto='' bounds=[63,1209][1017,1398]
+2026-11-29T00:29:59.9375422-03:00 TEXTO pausado 180ms ficticio='persona@example.test'
+2026-11-29T00:30:05.8535152-03:00 BACK
+2026-11-29T00:30:09.1191390-03:00 FOCO campo=2 texto='' bounds=[63,1518][1017,1707]
+2026-11-29T00:30:10.0186608-03:00 TEXTO pausado 180ms ficticio='Institucion Demo'
+2026-11-29T00:30:14.9669324-03:00 BACK
+2026-11-29T00:30:18.2169405-03:00 FOCO campo=3 texto='' bounds=[63,1792][1017,2095]
+2026-11-29T00:30:18.9312194-03:00 TEXTO pausado 180ms ficticio='Motivacion ficticia'
+2026-11-29T00:30:24.5222952-03:00 BACK
+2026-11-29T00:30:25.2987126-03:00 SWIPE 540,1800 -> 540,650
+2026-11-29T00:30:29.8398404-03:00 CAPTURA duplicados-05-postulacion-valida PID=14012
+2026-11-29T00:30:30.0804840-03:00 VIDEO inicio duplicados-postulacion.mp4 time-limit=14s
+2026-11-29T00:30:33.7114827-03:00 BURST boton=Enviar solicitud count=5 pausa-solicitada=35ms bounds=[409,2188][671,2234] comando=input tap 540 2211; sleep 0.035; input tap 540 2211; sleep 0.035; input tap 540 2211; sleep 0.035; input tap 540 2211; sleep 0.035; input tap 540 2211
+2026-11-29T00:30:40.3910705-03:00 CAPTURA duplicados-06-postulacion-exito PID=14012
+2026-11-29T00:30:44.9116876-03:00 VIDEO guardado duplicados-postulacion.mp4 bytes=1661612
+2026-11-29T00:33:53.4973955-03:00 Rafaga postulación mostro exito unico y luego cerro al caer taps restantes fuera del Dialog, segun video; 06 muestra detalle, no exito pese nombre
+2026-11-29T00:33:57.3657906-03:00 CAPTURA duplicados-07b-postulacion-un-cierre PID=14012
+2026-11-29T00:34:00.2904741-03:00 TAP texto='Volver' indice=0 bounds=[43,190][153,243]
+2026-11-29T00:34:04.5438131-03:00 CAPTURA duplicados-08-postulacion-catalogo PID=14012
+2026-11-29T00:34:10.4212336-03:00 TAP texto='Diseño de mezclas' indice=0 bounds=[95,1899][518,1958]
+2026-11-29T00:34:11.1300543-03:00 SWIPE 540,1800 -> 540,650
+2026-11-29T00:34:17.6725762-03:00 TAP texto='Entregar información al proyecto' indice=0 bounds=[256,2209][825,2255]
+2026-11-29T00:34:18.3544744-03:00 SWIPE 540,1800 -> 540,650
+2026-11-29T00:34:22.0293502-03:00 FOCO campo=0 texto='' bounds=[63,379][1017,568]
+2026-11-29T00:34:22.8631892-03:00 TEXTO pausado 180ms ficticio='Persona Demo'
+2026-11-29T00:34:26.6096172-03:00 BACK
+2026-11-29T00:34:29.6902677-03:00 FOCO campo=1 texto='' bounds=[63,702][1017,891]
+2026-11-29T00:34:30.3966287-03:00 TEXTO pausado 180ms ficticio='persona@example.test'
+2026-11-29T00:34:36.0733422-03:00 BACK
+2026-11-29T00:34:39.2620216-03:00 FOCO campo=2 texto='' bounds=[63,1011][1017,1263]
+2026-11-29T00:34:40.3890020-03:00 TEXTO pausado 180ms ficticio='Referencia Demo'
+2026-11-29T00:34:44.9723975-03:00 BACK
+2026-11-29T00:34:47.9877901-03:00 FOCO campo=3 texto='' bounds=[63,1369][1017,1672]
+2026-11-29T00:34:48.7725711-03:00 TEXTO pausado 180ms ficticio='Aporte ficticio'
+2026-11-29T00:34:55.8789257-03:00 BACK
+2026-11-29T00:34:56.8074613-03:00 SWIPE 540,1800 -> 540,650
+2026-11-29T00:35:02.9552453-03:00 CAPTURA duplicados-09-aporte-valido PID=14012
+2026-11-29T00:35:06.3651369-03:00 VIDEO inicio duplicados-aporte.mp4 time-limit=14s
+2026-11-29T00:35:10.8272528-03:00 BURST boton=Enviar información count=5 pausa-solicitada=35ms bounds=[380,2188][701,2234] comando=input tap 540 2211; sleep 0.035; input tap 540 2211; sleep 0.035; input tap 540 2211; sleep 0.035; input tap 540 2211; sleep 0.035; input tap 540 2211
+2026-11-29T00:35:18.8233469-03:00 CAPTURA duplicados-10-aporte-final PID=14012
+2026-11-29T00:35:21.5176404-03:00 VIDEO guardado duplicados-aporte.mp4 bytes=1238728
+2026-11-29T00:36:24.3742055-03:00 Rafaga aporte: video muestra una confirmacion y cierre por taps restantes fuera de Dialog; no cinco envios
+2026-11-29T00:36:27.1608481-03:00 TAP texto='Volver' indice=0 bounds=[43,190][153,243]
+2026-11-29T00:36:31.1719069-03:00 CAPTURA duplicados-11-aporte-catalogo PID=14012
+2026-11-29T00:36:36.2482686-03:00 TAP texto='Diseño de mezclas' indice=0 bounds=[95,1899][518,1958]
+2026-11-29T00:36:36.9636881-03:00 SWIPE 540,1800 -> 540,650
+2026-11-29T00:36:40.5476089-03:00 TAP texto='Solicitar unirse al proyecto' indice=0 bounds=[310,2038][770,2091]
+2026-11-29T00:36:43.5482503-03:00 FOCO campo=0 texto='' bounds=[63,900][1017,1089]
+2026-11-29T00:36:44.1811236-03:00 TEXTO pausado 180ms ficticio='Persona Demo'
+2026-11-29T00:36:47.4746788-03:00 BACK
+2026-11-29T00:36:50.4309694-03:00 FOCO campo=1 texto='' bounds=[63,1209][1017,1398]
+2026-11-29T00:36:51.0955937-03:00 TEXTO pausado 180ms ficticio='persona@example.test'
+2026-11-29T00:36:56.6168691-03:00 BACK
+2026-11-29T00:36:59.5966791-03:00 FOCO campo=2 texto='' bounds=[63,1518][1017,1707]
+2026-11-29T00:37:00.2551624-03:00 TEXTO pausado 180ms ficticio='Institucion Demo'
+2026-11-29T00:37:05.0034337-03:00 BACK
+2026-11-29T00:37:07.9997137-03:00 FOCO campo=3 texto='' bounds=[63,1792][1017,2095]
+2026-11-29T00:37:08.6440996-03:00 TEXTO pausado 180ms ficticio='Motivacion ficticia'
+2026-11-29T00:37:14.1817666-03:00 BACK
+2026-11-29T00:37:14.8285000-03:00 IME150: font_scale=1.5, accelerometer_rotation=0, user_rotation=1; show_ime_with_hard_keyboard=1
+2026-11-29T00:37:17.3268970-03:00 SWIPE 1800,800 -> 1800,330
+2026-11-29T00:37:20.3295674-03:00 SWIPE 1800,800 -> 1800,330
+2026-11-29T00:37:24.5620071-03:00 CAPTURA ime150-post-01-horizontal PID=14012
+2026-11-29T00:37:36.0785306-03:00 SWIPE 1800,650 -> 1800,330
+2026-11-29T00:37:37.1754363-03:00 SWIPE 1800,650 -> 1800,330
+2026-11-29T00:37:41.1589493-03:00 CAPTURA ime150-post-02-campo-final PID=14012
+2026-11-29T00:37:51.5070550-03:00 SWIPE 1800,680 -> 1800,330
+2026-11-29T00:38:03.1765246-03:00 SWIPE 1800,630 -> 1800,330
+2026-11-29T00:38:07.5406977-03:00 CAPTURA ime150-post-03-final-sin-ime PID=14012
+2026-11-29T00:38:10.0733758-03:00 FOCO campo=1 texto='Motivacion ficticia' bounds=[530,419][2002,800]
+2026-11-29T00:38:10.7467123-03:00 TEXTO pausado 180ms ficticio=' extra'
+2026-11-29T00:38:15.8798637-03:00 CAPTURA ime150-post-04-ultimo-ime PID=14012
+2026-11-29T00:38:15.8808337-03:00 Con ultimo campo enfocado: TAB nativo para foco siguiente sin ocultar IME
+2026-11-29T00:38:19.7261458-03:00 CAPTURA ime150-post-05-tab-boton PID=14012
+2026-11-29T00:38:36.7940660-03:00 TAB inserto tabulador en multilinea, no movio foco. Probar scroll real dentro del cuerpo con IME visible, sin asumir boton alcanzado
+2026-11-29T00:38:36.9450077-03:00 SWIPE 1800,350 -> 1800,270
+2026-11-29T00:38:37.9456642-03:00 SWIPE 1800,350 -> 1800,270
+2026-11-29T00:38:42.6342992-03:00 CAPTURA ime150-post-06-scroll PID=14012
+2026-11-29T00:38:59.2784756-03:00 TAP texto='Enviar solicitud' indice=0 bounds=[1058,282][1475,355]
+2026-11-29T00:39:02.8286466-03:00 CAPTURA ime150-post-07-exito PID=14012
+2026-11-29T00:39:31.3465898-03:00 SWIPE 1700,850 -> 1700,350
+2026-11-29T00:39:34.7945795-03:00 TAP texto='Entendido' indice=0 bounds=[1122,928][1410,1001]
+2026-11-29T00:39:41.8005329-03:00 TAP texto='Solicitar unirse al proyecto' indice=0 bounds=[310,2038][770,2091]
+2026-11-29T00:39:44.8226147-03:00 FOCO campo=0 texto='' bounds=[63,900][1017,1089]
+2026-11-29T00:39:45.5300622-03:00 TEXTO pausado 180ms ficticio='Borrador Demo'
+2026-11-29T00:39:54.3871779-03:00 CAPTURA ime150-post-08-cerrar-con-ime PID=14012
+2026-11-29T00:39:56.9134972-03:00 TAP texto='Cerrar formulario' indice=0 bounds=[1908,144][1971,207]
+2026-11-29T00:40:00.3988268-03:00 CAPTURA ime150-post-09-cerrado PID=14012
+2026-11-29T00:40:30.2824364-03:00 TAP texto='Entregar información al proyecto' indice=0 bounds=[256,2209][825,2255]
+2026-11-29T00:40:31.1086651-03:00 SWIPE 540,1800 -> 540,650
+2026-11-29T00:40:34.4712471-03:00 FOCO campo=0 texto='' bounds=[63,379][1017,568]
+2026-11-29T00:40:35.1275387-03:00 TEXTO pausado 180ms ficticio='Persona Demo'
+2026-11-29T00:40:38.5326886-03:00 BACK
+2026-11-29T00:40:41.4217459-03:00 FOCO campo=1 texto='' bounds=[63,702][1017,891]
+2026-11-29T00:40:42.0279913-03:00 TEXTO pausado 180ms ficticio='persona@example.test'
+2026-11-29T00:40:47.0498150-03:00 BACK
+2026-11-29T00:40:49.9113866-03:00 FOCO campo=2 texto='' bounds=[63,1011][1017,1263]
+2026-11-29T00:40:50.5156567-03:00 TEXTO pausado 180ms ficticio='Referencia Demo'
+2026-11-29T00:40:54.3998269-03:00 BACK
+2026-11-29T00:40:57.3092371-03:00 FOCO campo=3 texto='' bounds=[63,1369][1017,1672]
+2026-11-29T00:40:57.9191451-03:00 TEXTO pausado 180ms ficticio='Aporte ficticio'
+2026-11-29T00:41:01.6938979-03:00 BACK
+2026-11-29T00:41:04.5846414-03:00 FOCO campo=4 texto='' bounds=[63,1792][1017,2095]
+2026-11-29T00:41:05.2146003-03:00 TEXTO pausado 180ms ficticio='Referencia ficticia'
+2026-11-29T00:41:15.2875497-03:00 CAPTURA ime150-aporte-01-ultimo-ime PID=14012
+2026-11-29T00:41:15.3440579-03:00 Aporte horizontal150 con IME: rueda nativa VSCROLL=-8, sin ocultar IME ni cambiar layout
+2026-11-29T00:41:18.6251740-03:00 CAPTURA ime150-aporte-02-boton-ime PID=14012
+2026-11-29T00:41:31.4198729-03:00 Cambio de configuracion oculto IME en aporte; 01/02 no acreditan teclado abierto. Reenfocar fuente tras rotacion
+2026-11-29T00:41:31.5267971-03:00 SWIPE 1800,890 -> 1800,330
+2026-11-29T00:41:43.2997211-03:00 SWIPE 1800,740 -> 1800,330
+2026-11-29T00:41:46.6076682-03:00 FOCO campo=1 texto='Referencia ficticia' bounds=[530,419][2002,800]
+2026-11-29T00:41:47.2189669-03:00 TEXTO pausado 180ms ficticio=' extra'
+2026-11-29T00:41:51.7377773-03:00 CAPTURA ime150-aporte-03-ultimo-real-ime PID=14012
+2026-11-29T00:41:55.2773348-03:00 CAPTURA ime150-aporte-04-boton-real-ime PID=14012
+2026-11-29T00:42:13.1589680-03:00 TAP texto='Enviar información' indice=0 bounds=[1010,282][1522,355]
+2026-11-29T00:42:16.4941016-03:00 CAPTURA ime150-aporte-05-exito PID=14012
+2026-11-29T00:42:16.5569238-03:00 SWIPE 1700,850 -> 1700,350
+2026-11-29T00:42:19.7420531-03:00 TAP texto='Entendido' indice=0 bounds=[1122,928][1410,1001]
+2026-11-29T00:42:26.0807709-03:00 TAP texto='Entregar información al proyecto' indice=0 bounds=[256,2209][825,2255]
+2026-11-29T00:42:28.9792948-03:00 FOCO campo=0 texto='' bounds=[63,900][1017,1089]
+2026-11-29T00:42:29.5873317-03:00 TEXTO pausado 180ms ficticio='Borrador Demo'
+2026-11-29T00:42:59.9185024-03:00 FOCO campo=0 texto='Borrador Demo' bounds=[530,320][2002,519]
+2026-11-29T00:43:03.3851899-03:00 CAPTURA ime150-aporte-06-cerrar-real-ime PID=14012
+2026-11-29T00:43:07.9738505-03:00 TAP texto='Cerrar formulario' indice=0 bounds=[1933,119][1996,182]
+2026-11-29T00:43:11.3320249-03:00 CAPTURA ime150-aporte-07-cerrado PID=14012
+2026-11-29T00:43:14.9213686-03:00 TAP texto='Solicitar unirse al proyecto' indice=0 bounds=[310,2038][770,2091]
+2026-11-29T00:43:36.0126363-03:00 SWIPE 1800,700 -> 1800,330
+2026-11-29T00:43:39.2252593-03:00 FOCO campo=0 texto='' bounds=[530,591][2002,808]
+2026-11-29T00:43:42.7624441-03:00 CAPTURA ime150-post-10-cerrar-real-ime PID=14012
+2026-11-29T00:43:47.3049874-03:00 TAP texto='Cerrar formulario' indice=0 bounds=[1933,119][1996,182]
+2026-11-29T00:43:50.7006869-03:00 CAPTURA ime150-post-11-cerrado PID=14012
+2026-11-29T00:43:52.3619744-03:00 Restaurados ajustes originales del emulador y texto previo del clipboard host (sin publicarlo)

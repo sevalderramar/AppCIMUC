@@ -1,0 +1,2 @@
+﻿Fuentes/recursos app/src y wrapper/gradle comparados SHA256=52; cambiados=0
+Comprobacion final: archivos=52; cambiados=0
