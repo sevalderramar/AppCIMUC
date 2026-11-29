@@ -55,7 +55,9 @@ fun AppNavHost() {
     val foco = LocalFocusManager.current
     val currentEntry by navController.currentBackStackEntryAsState()
     val currentRoute = currentEntry?.destination?.route
-    val isPrincipal = currentRoute == Routes.INICIO || currentRoute == Routes.EXPLORAR
+    // Mientras Navigation publica la entrada restaurada, reservar la barra inicial evita
+    // medir Explorar con un viewport mayor y recortar su offset guardado al máximo temporal.
+    val isPrincipal = currentRoute == null || currentRoute == Routes.INICIO || currentRoute == Routes.EXPLORAR
     val onPrincipal: (String) -> Unit = { route ->
         teclado?.hide()
         foco.clearFocus()
