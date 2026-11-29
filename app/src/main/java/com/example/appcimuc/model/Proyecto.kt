@@ -1,7 +1,7 @@
 package com.example.appcimuc.model
 
 // Relaciones provisionales por ID; pendientes de contraste con el diagrama del equipo.
-data class Proyecto(
+data class Proyecto @JvmOverloads constructor(
     val id: String,
     val titulo: String,
     val descripcion: String,
@@ -14,7 +14,9 @@ data class Proyecto(
     val imagenRes: Int? = null,
     // null significa información desconocida, no cero ni rechazo de postulaciones.
     val cuposDisponibles: Int? = null,
-    val aceptaPostulaciones: Boolean? = null
+    val aceptaPostulaciones: Boolean? = null,
+    // La descripción anterior se conserva como resumen. No se persiste ninguna entidad.
+    val descripcionCompleta: String = descripcion
 ) {
     val puedePostular: Boolean get() = aceptaPostulaciones == true && (cuposDisponibles ?: 0) > 0
 }

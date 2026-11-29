@@ -53,6 +53,7 @@ internal fun ProyectoCard(proyecto: Proyecto, onProyecto: (String) -> Unit, cate
             }
         }
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (imagenRes != null) Text("Fotografía ilustrativa", style = MaterialTheme.typography.bodySmall)
             Text(proyecto.titulo, style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)) {
