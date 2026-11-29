@@ -27,7 +27,24 @@ class ApiExceptionHandler {
     fun noElegible() = error(422, "PROYECTO_NO_ELEGIBLE", "El proyecto no existe o no está habilitado para postular.")
     @ExceptionHandler(CatalogoNoDisponible::class)
     fun catalogo() = error(503, "CATALOGO_NO_DISPONIBLE", "No se pudo verificar el proyecto. Intenta más tarde.")
-    @ExceptionHandler(EntradaInvalida::class, MethodArgumentNotValidException::class,
+    @ExceptionHandler(MethodArgumentNotValidException::class)
+    fun camposInvalidos(ex: MethodArgumentNotValidException): ResponseEntity<ApiError> {
+        val campos = ex.bindingResult.fieldErrors.associate { fallo ->
+            fallo.field to when (fallo.code) {
+                "NotBlank" -> "Completa este campo."
+                "Email" -> "Ingresa un correo válido."
+                "Size" -> when (fallo.field) {
+                    "nombre", "institucion" -> "Máximo 120 caracteres."
+                    "correo" -> "Máximo 254 caracteres."
+                    "motivacion" -> "Máximo 2000 caracteres."
+                    else -> "Revisa la longitud de este campo."
+                }
+                else -> "Revisa este campo."
+            }
+        }
+        return ResponseEntity.badRequest().body(ApiError("ENTRADA_INVALIDA", "Revisa los campos y parámetros de la solicitud.", campos))
+    }
+    @ExceptionHandler(EntradaInvalida::class,
         HttpMessageNotReadableException::class, MethodArgumentTypeMismatchException::class,
         MissingServletRequestParameterException::class, ConstraintViolationException::class,
         HandlerMethodValidationException::class)

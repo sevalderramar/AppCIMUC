@@ -1,5 +1,19 @@
 # Participación — etapa 4.1
 
+## Actualización compatible — etapa 4.2
+
+El 400 de validación puede añadir `campos: {"nombre":"Completa este campo."}` manteniendo
+`codigo` y `mensaje`. El mapa se omite si está vacío; nunca contiene valores rechazados ni
+trazas. Ampliación autorizada y comprobada con 21 casos MVC, sin modificar reglas ni migraciones.
+El POST desde Android, los estados de envío y la comprobación GET/SQL se documentan en
+[el informe 4.2](../../docs/validacion/postulacion-remota-20261129/Informe.md), con base exclusiva
+de pruebas y limpieza de solo los dos UUID creados. Los resultados de 4.1 que siguen son históricos.
+
+Nota de revisión para publicación: el ejecutor `localFlowTest` de 4.1 comprueba que cada error
+tenga exactamente dos propiedades. Esa condición rechazaría un 400 válido con `campos`.
+No se reejecutó ese recorrido con el formato ampliado: queda pendiente adaptar el verificador,
+sin modificar el contrato compatible ni atribuirle un fallo observado en la integración Android.
+
 CRUD de **postulaciones académicas ficticias**, almacenadas localmente en PostgreSQL.
 No equivale a recepción o aceptación institucional de CIM UC. Sin autenticación, correos,
 archivos, integración Android ni API externa. Escucha únicamente en **127.0.0.1:8082**.

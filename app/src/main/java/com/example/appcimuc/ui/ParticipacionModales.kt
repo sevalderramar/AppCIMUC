@@ -74,7 +74,7 @@ fun ParticipacionModales(
             estado.postulacion, onCerrar, onCampo, onEnviar)
         ModalParticipacion.APORTE -> HojaParticipacion(TipoParticipacion.APORTE, proyecto.titulo,
             estado.aporte, onCerrar, onCampo, onEnviar, onRespaldo, onQuitarRespaldo, onErrorRespaldo)
-        ModalParticipacion.EXITO_POSTULACION -> ExitoParticipacion(TipoParticipacion.POSTULACION, onCerrar)
+        ModalParticipacion.EXITO_POSTULACION -> ExitoParticipacion(TipoParticipacion.POSTULACION, onCerrar, estado.solicitudRegistradaId)
         ModalParticipacion.EXITO_APORTE -> ExitoParticipacion(TipoParticipacion.APORTE, onCerrar)
     }
 }
@@ -97,9 +97,11 @@ private fun HojaParticipacion(
     val foco = LocalFocusManager.current
     val teclado = LocalSoftwareKeyboardController.current
     val colorAccion = if (esPostulacion) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary
+    val envioActual by rememberUpdatedState(formulario.enviando)
     ModalBottomSheet(
         onDismissRequest = onCerrar,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true,
+            confirmValueChange = { it != SheetValue.Hidden || !envioActual }),
         sheetMaxWidth = 640.dp, dragHandle = null,
         contentWindowInsets = { WindowInsets.safeDrawing },
         shape = ParticipacionEstilo.formaModal,
@@ -147,7 +149,8 @@ private fun HojaParticipacion(
                             style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
                         Text(proyecto, style = MaterialTheme.typography.bodyLarge)
                     }
-                    IconButton(onClick = onCerrar, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)) {
+                    IconButton(onClick = onCerrar, enabled = !formulario.enviando,
+                        modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)) {
                         Icon(painterResource(R.drawable.ic_cerrar), contentDescription = "Cerrar formulario")
                     }
                 }
@@ -159,7 +162,7 @@ private fun HojaParticipacion(
                         contentColor = if (esPostulacion) ParticipacionEstilo.avisoPostulacionTexto else MaterialTheme.colorScheme.primary,
                         border = BorderStroke(1.dp, if (esPostulacion) ParticipacionEstilo.avisoPostulacionBorde else ParticipacionEstilo.avisoAporteBorde)) {
                         Text(if (esPostulacion)
-                            "En un proceso real, el líder del proyecto y un administrador revisarían tu solicitud. Esta es una simulación académica: no se ejecuta una evaluación institucional ni se enviarán datos o correos reales."
+                            "La postulación se registra en el backend académico local con datos ficticios. No se envían correos, no implica aceptación ni incorporación al proyecto y no reserva cupos. Si se interrumpe el envío, el servidor podría haberla guardado; reintentar podría duplicarla."
                             else "En un proceso real, el aporte se evaluaría por su veracidad y pertinencia. Esta es una simulación académica: no se realiza una evaluación institucional ni se enviarán datos o correos reales.",
                             Modifier.padding(16.dp), style = MaterialTheme.typography.bodyLarge)
                     }
@@ -180,6 +183,7 @@ private fun HojaParticipacion(
                                 textStyle = MaterialTheme.typography.bodyLarge,
                                 placeholder = { Text(campo.placeholder) },
                                 isError = campo.campo in formulario.errores,
+                                enabled = !formulario.enviando,
                                 supportingText = { formulario.errores[campo.campo]?.let { Text(it) } },
                                 singleLine = !campo.multilinea, minLines = if (campo.multilinea) 3 else 1,
                                 shape = MaterialTheme.shapes.small,
@@ -210,10 +214,23 @@ private fun HojaParticipacion(
                     if (!esPostulacion) {
                         RespaldoAporteSelector(formulario, onRespaldo, onQuitarRespaldo, onErrorRespaldo)
                     }
-                    Button(onClick = { onEnviar(tipo) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                    if (formulario.enviando) {
+                        Text("Enviando al backend local… Espera el resultado antes de cerrar. No cierres la aplicación durante el envío.",
+                            style = MaterialTheme.typography.bodyMedium)
+                    }
+                    formulario.errorEnvio?.let {
+                        Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+                    }
+                    Button(onClick = { onEnviar(tipo) }, enabled = !formulario.enviando,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                         shape = ParticipacionEstilo.formaBoton,
                         colors = ButtonDefaults.buttonColors(containerColor = colorAccion, contentColor = Color.White)) {
-                        Text(if (esPostulacion) "Enviar solicitud" else "Enviar información", style = MaterialTheme.typography.labelLarge)
+                        Text(when {
+                            formulario.enviando -> "Enviando…"
+                            esPostulacion && formulario.errorEnvio != null -> "Reintentar solicitud"
+                            esPostulacion -> "Enviar solicitud"
+                            else -> "Enviar información"
+                        }, style = MaterialTheme.typography.labelLarge)
                     }
                 }
             }
@@ -222,7 +239,7 @@ private fun HojaParticipacion(
 }
 
 @Composable
-private fun ExitoParticipacion(tipo: TipoParticipacion, onCerrar: () -> Unit) {
+private fun ExitoParticipacion(tipo: TipoParticipacion, onCerrar: () -> Unit, solicitudId: String? = null) {
     val esPostulacion = tipo == TipoParticipacion.POSTULACION
     val color = if (esPostulacion) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary
     Dialog(onDismissRequest = onCerrar, properties = DialogProperties(usePlatformDefaultWidth = false)) {
@@ -236,10 +253,14 @@ private fun ExitoParticipacion(tipo: TipoParticipacion, onCerrar: () -> Unit) {
                     Icon(painterResource(R.drawable.ic_verificado), contentDescription = null, tint = color,
                         modifier = Modifier.padding(20.dp).size(32.dp))
                 }
-                Text(if (esPostulacion) "¡Solicitud simulada registrada!" else "¡Información registrada en la simulación!",
+                Text(if (esPostulacion) "Solicitud registrada en el backend académico local" else "¡Información registrada en la simulación!",
                     style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, color = color)
-                Text("No se enviaron datos ni correos. La evaluación institucional no se ejecuta realmente.",
+                Text(if (esPostulacion) "Se almacenaron los datos ficticios en el backend local. No se enviaron correos; no implica aceptación ni incorporación al proyecto y no descuenta cupos."
+                    else "No se enviaron datos ni correos. La evaluación institucional no se ejecuta realmente.",
                     style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+                if (esPostulacion && solicitudId != null) {
+                    Text("Registro: $solicitudId", style = MaterialTheme.typography.bodyMedium)
+                }
                 Button(onClick = onCerrar, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     shape = ParticipacionEstilo.formaBoton,
                     colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = Color.White)) {

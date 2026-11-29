@@ -72,6 +72,17 @@ class SolicitudControllerTest {
     @Test fun `UUID incorrecto es 400`() {
         mvc.get("/api/v1/solicitudes/no-uuid").andExpect { status { isBadRequest() } }
     }
+    @Test fun `errores por campo no reflejan valores ni trazas`() {
+        val body = valido + mapOf("nombre" to " ", "correo" to "dato-ficticio-invalido")
+        mvc.post("/api/v1/solicitudes") { contentType = MediaType.APPLICATION_JSON; content = mapper.writeValueAsString(body) }.andExpect {
+            status { isBadRequest() }
+            jsonPath("$.campos.nombre") { value("Completa este campo.") }
+            jsonPath("$.campos.correo") { value("Ingresa un correo válido.") }
+            jsonPath("$.trace") { doesNotExist() }
+            jsonPath("$.rejectedValue") { doesNotExist() }
+        }
+        verifyNoInteractions(service)
+    }
     @Test fun `editar rechaza proyecto extra y version ausente nula o negativa`() {
         val datos = valido - "proyectoId"
         for (body in listOf(datos, datos + ("version" to null), datos + ("version" to -1),

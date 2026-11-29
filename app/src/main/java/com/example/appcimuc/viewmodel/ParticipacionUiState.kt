@@ -12,14 +12,18 @@ data class FormularioParticipacion @JvmOverloads constructor(
     val errores: Map<CampoParticipacion, String> = emptyMap(),
     val intento: Int = 0,
     val respaldo: RespaldoLocal? = null,
-    val errorRespaldo: String? = null
+    val errorRespaldo: String? = null,
+    val enviando: Boolean = false,
+    val errorEnvio: String? = null,
+    val registroIncierto: Boolean = false
 )
 
 data class ParticipacionUiState(
     val proyecto: Proyecto? = null,
     val modal: ModalParticipacion = ModalParticipacion.CERRADO,
     val postulacion: FormularioParticipacion = FormularioParticipacion(),
-    val aporte: FormularioParticipacion = FormularioParticipacion()
+    val aporte: FormularioParticipacion = FormularioParticipacion(),
+    val solicitudRegistradaId: String? = null
 )
 
 internal fun camposParticipacion(tipo: TipoParticipacion): List<CampoParticipacion> = when (tipo) {
@@ -40,7 +44,8 @@ internal fun abrirParticipacion(estado: ParticipacionUiState, tipo: TipoParticip
 }
 
 internal fun cerrarParticipacion(estado: ParticipacionUiState) = estado.copy(
-    modal = ModalParticipacion.CERRADO, postulacion = FormularioParticipacion(), aporte = FormularioParticipacion())
+    modal = ModalParticipacion.CERRADO, postulacion = FormularioParticipacion(), aporte = FormularioParticipacion(),
+    solicitudRegistradaId = null)
 
 private fun errorCampo(campo: CampoParticipacion, valor: String): String? = when {
     campo == CampoParticipacion.FUENTE -> null // Respaldo libre, no exige URL.
@@ -72,9 +77,7 @@ internal fun enviarParticipacion(estado: ParticipacionUiState, tipo: TipoPartici
     if (estado.modal != modalFormulario(tipo) || estado.proyecto == null) return estado
     if (tipo == TipoParticipacion.POSTULACION && !estado.proyecto.puedePostular) return cerrarParticipacion(estado)
     val formulario = if (tipo == TipoParticipacion.POSTULACION) estado.postulacion else estado.aporte
-    val errores = camposParticipacion(tipo).mapNotNull { campo ->
-        errorCampo(campo, formulario.valores[campo].orEmpty())?.let { campo to it }
-    }.toMap()
+    val errores = validarFormularioParticipacion(formulario, tipo)
     if (errores.isNotEmpty()) {
         val invalido = formulario.copy(errores = errores, intento = formulario.intento + 1)
         return if (tipo == TipoParticipacion.POSTULACION) estado.copy(postulacion = invalido) else estado.copy(aporte = invalido)
@@ -84,3 +87,16 @@ internal fun enviarParticipacion(estado: ParticipacionUiState, tipo: TipoPartici
         postulacion = FormularioParticipacion()) else estado.copy(modal = ModalParticipacion.EXITO_APORTE,
         aporte = FormularioParticipacion())
 }
+
+internal fun validarFormularioParticipacion(formulario: FormularioParticipacion, tipo: TipoParticipacion): Map<CampoParticipacion, String> =
+    camposParticipacion(tipo).mapNotNull { campo ->
+        val valor = formulario.valores[campo].orEmpty()
+        val maximo = if (tipo == TipoParticipacion.POSTULACION) when (campo) {
+            CampoParticipacion.NOMBRE, CampoParticipacion.INSTITUCION -> 120
+            CampoParticipacion.CORREO -> 254
+            CampoParticipacion.MOTIVACION -> 2000
+            else -> null
+        } else null
+        val error = errorCampo(campo, valor) ?: if (maximo != null && valor.length > maximo) "Máximo $maximo caracteres." else null
+        error?.let { campo to it }
+    }.toMap()

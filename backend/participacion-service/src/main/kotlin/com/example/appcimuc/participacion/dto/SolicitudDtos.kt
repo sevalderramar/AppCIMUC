@@ -2,6 +2,7 @@ package com.example.appcimuc.participacion.dto
 
 import com.example.appcimuc.participacion.model.EstadoSolicitud
 import com.example.appcimuc.participacion.model.Solicitud
+import com.fasterxml.jackson.annotation.JsonInclude
 import jakarta.validation.constraints.*
 import java.time.Instant
 import java.util.UUID
@@ -23,7 +24,8 @@ data class EditarSolicitudRequest(
 )
 
 data class CambiarEstadoRequest(val estado: EstadoSolicitud, @field:PositiveOrZero val version: Long)
-data class ApiError(val codigo: String, val mensaje: String)
+data class ApiError(val codigo: String, val mensaje: String,
+    @field:JsonInclude(JsonInclude.Include.NON_EMPTY) val campos: Map<String, String> = emptyMap())
 
 data class SolicitudDto(
     val id: UUID, val proyectoId: String, val nombre: String, val correo: String,
