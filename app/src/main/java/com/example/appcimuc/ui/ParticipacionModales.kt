@@ -232,11 +232,12 @@ private fun ExitoParticipacion(tipo: TipoParticipacion, onCerrar: () -> Unit, so
                     Icon(painterResource(R.drawable.ic_verificado), contentDescription = null, tint = color,
                         modifier = Modifier.padding(20.dp).size(32.dp))
                 }
-                Text(if (esPostulacion) "Solicitud registrada en el backend académico local" else "¡Información registrada en la simulación!",
+                Text(if (esPostulacion) "Solicitud registrada" else "¡Información registrada en la simulación!",
                     style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, color = color)
-                Text(if (esPostulacion) "Se almacenaron los datos ficticios en el backend local. No se enviaron correos; no implica aceptación ni incorporación al proyecto y no descuenta cupos."
-                    else "No se enviaron datos ni correos. La evaluación institucional no se ejecuta realmente.",
-                    style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+                if (!esPostulacion) {
+                    Text("No se enviaron datos ni correos. La evaluación institucional no se ejecuta realmente.",
+                        style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+                }
                 if (esPostulacion && solicitudId != null) {
                     Text("Registro: $solicitudId", style = MaterialTheme.typography.bodyMedium)
                 }
