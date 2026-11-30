@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.appcimuc.repository.PostulacionesRemotasRepositoryTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-30T04:58:00" hostname="SEBAPC" time="0.455">
+  <properties/>
+  <testcase name="maneja422Y503SinReintentosAutomaticos" classname="com.example.appcimuc.repository.PostulacionesRemotasRepositoryTest" time="0.041"/>
+  <testcase name="otroCodigoO201InvalidoNoConfirmanRegistro" classname="com.example.appcimuc.repository.PostulacionesRemotasRepositoryTest" time="0.086"/>
+  <testcase name="postSoloEnviaCincoCamposY201ValidoConfirma" classname="com.example.appcimuc.repository.PostulacionesRemotasRepositoryTest" time="0.033"/>
+  <testcase name="errores400PorCampoSeConservan" classname="com.example.appcimuc.repository.PostulacionesRemotasRepositoryTest" time="0.014"/>
+  <testcase name="conexionRechazadaNoConfirmaRegistro" classname="com.example.appcimuc.repository.PostulacionesRemotasRepositoryTest" time="0.05"/>
+  <testcase name="timeoutEsInciertoYNoReenviaPost" classname="com.example.appcimuc.repository.PostulacionesRemotasRepositoryTest" time="0.23"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[55461] starting to accept connections
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55461] received request: POST /api/v1/solicitudes HTTP/1.1 and responded: HTTP/1.1 422 Client Error
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55461] received request: POST /api/v1/solicitudes HTTP/1.1 and responded: HTTP/1.1 503 Server Error
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[55461] done accepting connections: Socket closed
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[55463] starting to accept connections
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55463] received request: POST /api/v1/solicitudes HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55463] received request: POST /api/v1/solicitudes HTTP/1.1 and responded: HTTP/1.1 201 OK
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55463] received request: POST /api/v1/solicitudes HTTP/1.1 and responded: HTTP/1.1 201 OK
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55463] received request: POST /api/v1/solicitudes HTTP/1.1 and responded: HTTP/1.1 201 OK
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55463] received request: POST /api/v1/solicitudes HTTP/1.1 and responded: HTTP/1.1 201 OK
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[55463] done accepting connections: Socket closed
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[55465] starting to accept connections
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55465] received request: POST /api/v1/solicitudes HTTP/1.1 and responded: HTTP/1.1 201 OK
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[55465] done accepting connections: Socket closed
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[64574] starting to accept connections
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[64574] received request: POST /api/v1/solicitudes HTTP/1.1 and responded: HTTP/1.1 400 Client Error
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[64574] done accepting connections: Socket closed
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[64576] starting to accept connections
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[64576] done accepting connections: Socket closed
+nov 30, 2026 1:58:01 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[64578] starting to accept connections
+nov 30, 2026 1:58:01 A. M. okhttp3.mockwebserver.MockWebServer$4 processConnection
+ADVERTENCIA: MockWebServer[64578] connection from /127.0.0.1 didn't make a request
+nov 30, 2026 1:58:01 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[64578] done accepting connections: Socket closed
+]]></system-err>
+</testsuite>

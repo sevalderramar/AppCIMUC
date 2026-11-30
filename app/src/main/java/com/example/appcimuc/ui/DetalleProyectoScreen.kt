@@ -46,6 +46,8 @@ import com.example.appcimuc.model.Categoria
 import com.example.appcimuc.model.Integrante
 import com.example.appcimuc.model.Proyecto
 import com.example.appcimuc.model.Recurso
+import com.example.appcimuc.model.FuenteContextoMaterial
+import com.example.appcimuc.viewmodel.ContextoMaterialUiState
 
 @Composable
 @OptIn(ExperimentalLayoutApi::class)
@@ -61,7 +63,9 @@ fun DetalleProyectoScreen(
     onAportar: (String) -> Unit,
     onBack: () -> Unit,
     recursos: List<Recurso> = emptyList(),
-    onSolicitudes: ((String) -> Unit)? = null
+    onSolicitudes: ((String) -> Unit)? = null,
+    contextoMaterial: ContextoMaterialUiState = ContextoMaterialUiState(),
+    onConsultarContexto: () -> Unit = {}
 ) {
     var recursoAbiertoId by rememberSaveable(proyecto?.id) { mutableStateOf<String?>(null) }
     recursos.find { it.id == recursoAbiertoId }?.let { recurso ->
@@ -82,6 +86,9 @@ fun DetalleProyectoScreen(
             }
             TituloSeccion("Descripción")
             Text(proyecto.descripcionCompleta, style = MaterialTheme.typography.bodyLarge)
+            if (proyecto.id == FuenteContextoMaterial.PROYECTO_ID) {
+                ContextoMaterialCard(contextoMaterial, onConsultarContexto)
+            }
             if (imagen != null) {
                 Box(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large)) {
                     Image(painterResource(imagen), contentDescription = "Fotografía ilustrativa; no documenta el proyecto ${proyecto.titulo}",

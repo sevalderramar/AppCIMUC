@@ -6,8 +6,8 @@ Permite buscar contenidos y consultar sus relaciones. Las postulaciones se regis
 
 El proyecto corresponde a un MVP académico desarrollado para la asignatura **DSY1105 · Desarrollo de Aplicaciones Móviles**. Utiliza datos sintéticos y no realiza trámites ni envíos a sistemas institucionales.
 
-> **Alcance actual:** sin API externa. El consumo de una API externa mediante Retrofit
-> sigue pendiente; el backend propio no lo sustituye. No se declara cumplimiento completo de EP4.
+> **Alcance actual:** consulta externa manual de contexto de material en Wikipedia mediante Retrofit,
+> separada del catálogo sintético y del backend propio. No se declara cumplimiento completo de EP4.
 
 ## Objetivo
 
@@ -208,6 +208,27 @@ También existe `SolicitudesViewModel` para la gestión remota de solicitudes.
 
 Participación devuelve errores `{codigo, mensaje}` y puede añadir `campos` en un 400 de
 validación. Maneja 400, 404, 405, 409, 415, 422, 500 y 503 (Catálogo no disponible).
+
+### Externo: contexto de material (2026-11-30)
+
+Solo el detalle de `proy-reciclaje` incorpora, debajo de Descripción, **Contexto externo: tablero
+aglomerado**. “Consultar” realiza `GET https://en.wikipedia.org/api/rest_v1/page/summary/Particle_board`
+con User-Agent AppCIMUC identificable y sin datos personales. Reutiliza Retrofit/Gson existentes.
+No hay llamadas al entrar, recomponer, rotar o recuperar conectividad ni reintentos automáticos.
+
+La tarjeta distingue carga, resultado y error con reintento manual. Valida tipo de respuesta, idioma,
+título, extracto y URL HTTPS exacta del artículo. Desactiva reintentos de transporte y redirecciones.
+Respeta `Retry-After` en segundos o fecha HTTP; un 429 sin valor válido aplica 60 segundos.
+El bloqueo de consultas y la espera se comparten en memoria durante el proceso.
+El ViewModel conserva el resultado durante rotación, no después de morir el proceso.
+
+Presenta texto plano original **en inglés**, sin traducción, recortes ni imágenes externas.
+Atribución: [Wikipedia y sus colaboradores](https://en.wikipedia.org/wiki/Particle_board),
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), extracto sin modificaciones.
+Es información externa general: **no confirma los materiales utilizados en este proyecto**
+ni constituye información institucional de CIM UC. No se restaura Crossref ni bibliografía.
+
+Ver [evidencia de implementación y validación actual](docs/validacion/wikipedia-material-20261130/Validacion.md).
 
 ## Estado y persistencia
 
@@ -524,7 +545,7 @@ Sus licencias se encuentran en:
 - Verificar con `apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk`.
 - **Límite:** la APK release solo funciona con los backends activos en la PC y en un emulador (`10.0.2.2`).
 
-La release acreditada tiene firma v2 válida (un firmante) y SHA-256:
+La release anterior al contexto Wikipedia tiene firma v2 válida (un firmante) y SHA-256:
 
 ```text
 f0f0c1d000147fb9debe376b29a143a35c0e528d85cdc2ad65ac33a31ac9996e
@@ -539,7 +560,11 @@ Get-FileHash app/build/outputs/apk/release/app-release.apk -Algorithm SHA256
 ```
 
 La ruta de SDK/Build Tools debe ajustarse a la instalación local. Huella del certificado,
-identidad de la APK instalada y resultados en el [informe vigente](docs/validacion/cierre-release/Postretiro-verificacion.md).
+identidad de la APK anterior y resultados en el [informe postretiro](docs/validacion/cierre-release/Postretiro-verificacion.md).
+La nueva release Wikipedia tiene SHA-256
+`8de6f00ad9a3090670da575a806aee7bbc0c1a02aadfe52cce0bcd44dc27d6ce`;
+firma v2 e identidad instalada verificadas. La anterior se conservó fuera del repositorio.
+Consulta rutas, pruebas actuales y límites en la [validación Wikipedia](docs/validacion/wikipedia-material-20261130/Validacion.md).
 
 ## Alcance y limitaciones
 
@@ -555,8 +580,8 @@ identidad de la APK instalada y resultados en el [informe vigente](docs/validaci
 
 ### Límites conocidos
 
-- **API externa mediante Retrofit pendiente; el backend propio no sustituye este requisito.
-  No se declara cumplimiento completo de EP4.**
+- **Consulta externa Wikipedia implementada y comprobada en release. El backend propio no
+  sustituye la API externa. No se declara cumplimiento completo de EP4.**
 - SAF: no se verificó en dispositivo el fallo de lectura (cubierto por pruebas JVM).
 - No se probó en tiempo de ejecución que release bloquee el texto plano hacia otros hosts; solo se revisó la configuración compilada.
 - Sin minify/R8 y con `allowBackup="true"`.
@@ -565,7 +590,8 @@ identidad de la APK instalada y resultados en el [informe vigente](docs/validaci
 
 ## Evidencias y antecedentes
 
-- [Verificación vigente: pruebas, cobertura, firma y CRUD release](docs/validacion/cierre-release/Postretiro-verificacion.md).
+- [Verificación actual: Wikipedia, pruebas Android, cobertura y firma release](docs/validacion/wikipedia-material-20261130/Validacion.md).
+- [Verificación previa: pruebas, cobertura, firma y CRUD release postretiro](docs/validacion/cierre-release/Postretiro-verificacion.md).
 - [Historial de mediciones y alcance de cobertura](docs/validacion/cobertura/ESTADO.md).
 - [Casos y resultados históricos del MVP](docs/PRUEBAS_MVP.md).
 - [Documentación anterior de los README, conservada para trazabilidad](docs/validacion/readme-historicos-20261130/Indice.md).

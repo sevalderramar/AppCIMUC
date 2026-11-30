@@ -1,0 +1,30 @@
+APK generada:
+
+
+Algorithm : SHA256
+Hash      : 8DE6F00AD9A3090670DA575A806AEE7BBC0C1A02AADFE52CCE0BCD44DC27D6CE
+Path      : C:\Users\sebyv\Desktop\AppCIMUC\app\build\outputs\apk\release\app-release.apk
+
+
+
+
+APK instalada extraída:
+
+
+Algorithm : SHA256
+Hash      : 8DE6F00AD9A3090670DA575A806AEE7BBC0C1A02AADFE52CCE0BCD44DC27D6CE
+Path      : C:\Users\sebyv\AppData\Local\Temp\opencode\wikipedia-material-20261130\instalada.apk
+
+
+
+
+APK anterior:
+
+
+Algorithm : SHA256
+Hash      : F0F0C1D000147FB9DEBE376B29A143A35C0E528D85CDC2AD65AC33A31AC9996E
+Path      : C:\Users\sebyv\AppData\Local\Temp\opencode\wikipedia-material-20261130\app-release-anterior-f0f0c1d.apk
+
+
+
+

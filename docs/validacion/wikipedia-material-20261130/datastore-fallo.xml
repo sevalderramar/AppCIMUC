@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.appcimuc.repository.PreferenciasFiltrosRepositoryTest" tests="5" skipped="0" failures="1" errors="0" timestamp="2026-11-30T04:57:04" hostname="SEBAPC" time="0.674">
+  <properties/>
+  <testcase name="desactivarRecordarBorraLosFiltrosDelArchivo" classname="com.example.appcimuc.repository.PreferenciasFiltrosRepositoryTest" time="0.071"/>
+  <testcase name="erroresDeLecturaYEscrituraSePropaganSinSimularExito" classname="com.example.appcimuc.repository.PreferenciasFiltrosRepositoryTest" time="0.007"/>
+  <testcase name="archivoNuevoDevuelveValoresPorDefecto" classname="com.example.appcimuc.repository.PreferenciasFiltrosRepositoryTest" time="0.294"/>
+  <testcase name="filtrosSinRecordarNoSeExponenAlLeer" classname="com.example.appcimuc.repository.PreferenciasFiltrosRepositoryTest" time="0.003"/>
+  <testcase name="guardarPersisteEntreInstanciasYReemplazaFiltrosAnteriores" classname="com.example.appcimuc.repository.PreferenciasFiltrosRepositoryTest" time="0.299">
+    <failure message="java.lang.IllegalStateException: There are multiple DataStores active for the same file: C:\Users\sebyv\AppData\Local\Temp\junit14545333757482018812\filtros.preferences_pb. You should either maintain your DataStore as a singleton or confirm that there is no two DataStore's active on the same file (by confirming that the scope is cancelled)." type="java.lang.IllegalStateException">java.lang.IllegalStateException: There are multiple DataStores active for the same file: C:\Users\sebyv\AppData\Local\Temp\junit14545333757482018812\filtros.preferences_pb. You should either maintain your DataStore as a singleton or confirm that there is no two DataStore's active on the same file (by confirming that the scope is cancelled).
+	at androidx.datastore.core.okio.OkioStorage.createConnection(OkioStorage.kt:65)
+	at androidx.datastore.core.DataStoreImpl$storageConnectionDelegate$1.invoke(DataStoreImpl.kt:189)
+	at androidx.datastore.core.DataStoreImpl$storageConnectionDelegate$1.invoke(DataStoreImpl.kt:188)
+	at kotlin.SynchronizedLazyImpl.getValue(LazyJVM.kt:74)
+	at androidx.datastore.core.DataStoreImpl.getStorageConnection$datastore_core_release(DataStoreImpl.kt:191)
+	at androidx.datastore.core.DataStoreImpl$coordinator$2.invoke(DataStoreImpl.kt:192)
+	at androidx.datastore.core.DataStoreImpl$coordinator$2.invoke(DataStoreImpl.kt:192)
+	at kotlin.SynchronizedLazyImpl.getValue(LazyJVM.kt:74)
+	at androidx.datastore.core.DataStoreImpl.getCoordinator(DataStoreImpl.kt:192)
+	at androidx.datastore.core.DataStoreImpl.readAndInitOrPropagateAndThrowFailure(DataStoreImpl.kt:272)
+	at androidx.datastore.core.DataStoreImpl.access$readAndInitOrPropagateAndThrowFailure(DataStoreImpl.kt:53)
+	at androidx.datastore.core.DataStoreImpl$readState$2.invokeSuspend(DataStoreImpl.kt:226)
+	at _COROUTINE._BOUNDARY._(CoroutineDebugging.kt:46)
+	at kotlinx.coroutines.flow.FlowKt__ReduceKt.first(Reduce.kt:183)
+	at com.example.appcimuc.repository.PreferenciasFiltrosRepository.leer(PreferenciasFiltrosRepository.kt:21)
+	at com.example.appcimuc.repository.PreferenciasFiltrosRepositoryTest$guardarPersisteEntreInstanciasYReemplazaFiltrosAnteriores$2.invokeSuspend(PreferenciasFiltrosRepositoryTest.kt:43)
+	at com.example.appcimuc.repository.PreferenciasFiltrosRepositoryTest$conArchivo$1.invokeSuspend(PreferenciasFiltrosRepositoryTest.kt:29)
+Caused by: java.lang.IllegalStateException: There are multiple DataStores active for the same file: C:\Users\sebyv\AppData\Local\Temp\junit14545333757482018812\filtros.preferences_pb. You should either maintain your DataStore as a singleton or confirm that there is no two DataStore's active on the same file (by confirming that the scope is cancelled).
+	at androidx.datastore.core.okio.OkioStorage.createConnection(OkioStorage.kt:65)
+	at androidx.datastore.core.DataStoreImpl$storageConnectionDelegate$1.invoke(DataStoreImpl.kt:189)
+	at androidx.datastore.core.DataStoreImpl$storageConnectionDelegate$1.invoke(DataStoreImpl.kt:188)
+	at kotlin.SynchronizedLazyImpl.getValue(LazyJVM.kt:74)
+	at androidx.datastore.core.DataStoreImpl.getStorageConnection$datastore_core_release(DataStoreImpl.kt:191)
+	at androidx.datastore.core.DataStoreImpl$coordinator$2.invoke(DataStoreImpl.kt:192)
+	at androidx.datastore.core.DataStoreImpl$coordinator$2.invoke(DataStoreImpl.kt:192)
+	at kotlin.SynchronizedLazyImpl.getValue(LazyJVM.kt:74)
+	at androidx.datastore.core.DataStoreImpl.getCoordinator(DataStoreImpl.kt:192)
+	at androidx.datastore.core.DataStoreImpl.readAndInitOrPropagateAndThrowFailure(DataStoreImpl.kt:272)
+	at androidx.datastore.core.DataStoreImpl.access$readAndInitOrPropagateAndThrowFailure(DataStoreImpl.kt:53)
+	at androidx.datastore.core.DataStoreImpl$readState$2.invokeSuspend(DataStoreImpl.kt:226)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:115)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:103)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

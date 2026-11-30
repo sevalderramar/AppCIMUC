@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.appcimuc.repository.ContextoMaterialRepositoryTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-11-30T04:57:58" hostname="SEBAPC" time="1.7">
+  <properties/>
+  <testcase name="retryAfterInvalido429UsaPausaYFechasInvalidasNoInventan" classname="com.example.appcimuc.repository.ContextoMaterialRepositoryTest" time="0.938"/>
+  <testcase name="retryAfterFechaHttpYEnJsonInvalidoTambienSeRespeta" classname="com.example.appcimuc.repository.ContextoMaterialRepositoryTest" time="0.161"/>
+  <testcase name="esperaHttpSeRespetaAunqueNoSea429" classname="com.example.appcimuc.repository.ContextoMaterialRepositoryTest" time="0.079"/>
+  <testcase name="peticionesSimultaneasSeRechazanYCancelacionLiberaBloqueo" classname="com.example.appcimuc.repository.ContextoMaterialRepositoryTest" time="0.035"/>
+  <testcase name="retryAfterSegundosBloqueaSinHacerOtraPeticion" classname="com.example.appcimuc.repository.ContextoMaterialRepositoryTest" time="0.041"/>
+  <testcase name="jsonMalformadoRaizNoObjetoYVacioNoSonExito" classname="com.example.appcimuc.repository.ContextoMaterialRepositoryTest" time="0.039"/>
+  <testcase name="enlacesSoloHttpsProveedorYArticuloEsperados" classname="com.example.appcimuc.repository.ContextoMaterialRepositoryTest" time="0.009"/>
+  <testcase name="timeoutYConexionRechazadaNoReintentan" classname="com.example.appcimuc.repository.ContextoMaterialRepositoryTest" time="0.237"/>
+  <testcase name="getFijoSinDatosPersonalesNiAutenticacionYExtractoIntacto" classname="com.example.appcimuc.repository.ContextoMaterialRepositoryTest" time="0.027"/>
+  <testcase name="httpYRedireccionNoConfirmanNiSiguenEnlaces" classname="com.example.appcimuc.repository.ContextoMaterialRepositoryTest" time="0.115"/>
+  <testcase name="rechazaCamposAusentesNulosVaciosYTiposIncorrectos" classname="com.example.appcimuc.repository.ContextoMaterialRepositoryTest" time="0.018"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[nov 30, 2026 1:57:58 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[55421] starting to accept connections
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55421] received request: GET /api/rest_v1/page/summary/Particle_board HTTP/1.1 and responded: HTTP/1.1 429 Client Error
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[55421] done accepting connections: Socket closed
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[55423] starting to accept connections
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55423] received request: GET /api/rest_v1/page/summary/Particle_board HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[55423] done accepting connections: Socket closed
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[55425] starting to accept connections
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55425] received request: GET /api/rest_v1/page/summary/Particle_board HTTP/1.1 and responded: HTTP/1.1 503 Server Error
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[55425] done accepting connections: Socket closed
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[55427] starting to accept connections
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[55427] done accepting connections: Socket is closed
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[55428] starting to accept connections
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55428] received request: GET /api/rest_v1/page/summary/Particle_board HTTP/1.1 and responded: HTTP/1.1 429 Client Error
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55428] received request: GET /api/rest_v1/page/summary/Particle_board HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[55428] done accepting connections: Socket closed
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[55430] starting to accept connections
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55430] received request: GET /api/rest_v1/page/summary/Particle_board HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55430] received request: GET /api/rest_v1/page/summary/Particle_board HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55430] received request: GET /api/rest_v1/page/summary/Particle_board HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55430] received request: GET /api/rest_v1/page/summary/Particle_board HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55430] received request: GET /api/rest_v1/page/summary/Particle_board HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[55430] done accepting connections: Socket closed
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[55434] starting to accept connections
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[55434] done accepting connections: Socket closed
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[55435] starting to accept connections
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$4 processConnection
+ADVERTENCIA: MockWebServer[55435] connection from /127.0.0.1 didn't make a request
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[55435] done accepting connections: Socket closed
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[55438] starting to accept connections
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55438] received request: GET /api/rest_v1/page/summary/Particle_board HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 1:57:59 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[55438] done accepting connections: Socket closed
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[55440] starting to accept connections
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55440] received request: GET /api/rest_v1/page/summary/Particle_board HTTP/1.1 and responded: HTTP/1.1 204 OK
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55440] received request: GET /api/rest_v1/page/summary/Particle_board HTTP/1.1 and responded: HTTP/1.1 302 Redirection
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55440] received request: GET /api/rest_v1/page/summary/Particle_board HTTP/1.1 and responded: HTTP/1.1 404 Client Error
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55440] received request: GET /api/rest_v1/page/summary/Particle_board HTTP/1.1 and responded: HTTP/1.1 500 Server Error
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[55440] received request: GET /api/rest_v1/page/summary/Particle_board HTTP/1.1 and responded: HTTP/1.1 503 Server Error
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[55440] done accepting connections: Socket closed
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[55442] starting to accept connections
+nov 30, 2026 1:58:00 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[55442] done accepting connections: Socket is closed
+]]></system-err>
+</testsuite>

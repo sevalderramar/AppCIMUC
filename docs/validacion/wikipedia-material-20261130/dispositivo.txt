@@ -1,0 +1,14 @@
+Android:
+17
+API:
+37
+Paquete:
+    versionCode=1 minSdk=24 targetSdk=35
+    versionName=1.0
+    lastUpdateTime=2026-11-30 04:58:45
+      firstInstallTime=2026-11-30 03:23:09
+wifi, datos, rotación automática, rotación usuario:
+1
+1
+1
+0

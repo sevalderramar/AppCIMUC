@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.appcimuc.repository.PreferenciasFiltrosRepositoryTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-30T04:57:56" hostname="SEBAPC" time="1.464">
+  <properties/>
+  <testcase name="desactivarRecordarBorraLosFiltrosDelArchivo" classname="com.example.appcimuc.repository.PreferenciasFiltrosRepositoryTest" time="0.37"/>
+  <testcase name="erroresDeLecturaYEscrituraSePropaganSinSimularExito" classname="com.example.appcimuc.repository.PreferenciasFiltrosRepositoryTest" time="0.011"/>
+  <testcase name="archivoNuevoDevuelveValoresPorDefecto" classname="com.example.appcimuc.repository.PreferenciasFiltrosRepositoryTest" time="0.621"/>
+  <testcase name="filtrosSinRecordarNoSeExponenAlLeer" classname="com.example.appcimuc.repository.PreferenciasFiltrosRepositoryTest" time="0.004"/>
+  <testcase name="guardarPersisteEntreInstanciasYReemplazaFiltrosAnteriores" classname="com.example.appcimuc.repository.PreferenciasFiltrosRepositoryTest" time="0.454"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

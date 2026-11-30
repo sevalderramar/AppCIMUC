@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.appcimuc.viewmodel.SolicitudesViewModelTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-30T04:58:01" hostname="SEBAPC" time="0.073">
+  <properties/>
+  <testcase name="inicioUnaVezPaginacionYReintentoManual" classname="com.example.appcimuc.viewmodel.SolicitudesViewModelTest" time="0.014"/>
+  <testcase name="consulta404NoPermiteEscribirConDetalleAnterior" classname="com.example.appcimuc.viewmodel.SolicitudesViewModelTest" time="0.008"/>
+  <testcase name="conflictoConservaBorradorYBloqueaHastaConsultarNuevaVersion" classname="com.example.appcimuc.viewmodel.SolicitudesViewModelTest" time="0.01"/>
+  <testcase name="resultadoInciertoDeEliminarNoLoOcultaNiRepite" classname="com.example.appcimuc.viewmodel.SolicitudesViewModelTest" time="0.009"/>
+  <testcase name="bloqueaPulsacionesEdicionConsultaYSalidaDuranteEscritura" classname="com.example.appcimuc.viewmodel.SolicitudesViewModelTest" time="0.005"/>
+  <testcase name="cancelarYEliminarRequierenConfirmacionYVersionActual" classname="com.example.appcimuc.viewmodel.SolicitudesViewModelTest" time="0.012"/>
+  <testcase name="consultaAntesDeEditarValidaYEnviaVersionSinCambiarProyecto" classname="com.example.appcimuc.viewmodel.SolicitudesViewModelTest" time="0.01"/>
+  <testcase name="error400MapeaCamposSinPerderBorradorYPermiteCorregir" classname="com.example.appcimuc.viewmodel.SolicitudesViewModelTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

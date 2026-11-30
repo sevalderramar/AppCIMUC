@@ -9,7 +9,7 @@ import com.example.appcimuc.repository.DataStoreFalso.Companion.RECORDAR
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Rule
@@ -23,12 +23,13 @@ class PreferenciasFiltrosRepositoryTest {
 
     // DataStore real sobre archivo temporal; se cierra antes de abrir otra instancia del mismo archivo.
     private fun <T> conArchivo(archivo: File, bloque: suspend (PreferenciasFiltrosRepository) -> T): T {
-        val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
+        val trabajo = SupervisorJob()
+        val scope = CoroutineScope(Dispatchers.IO + trabajo)
         try {
             val store = PreferenceDataStoreFactory.create(scope = scope) { archivo }
             return runBlocking { bloque(PreferenciasFiltrosRepository(store)) }
         } finally {
-            scope.cancel()
+            runBlocking { trabajo.cancelAndJoin() }
         }
     }
 

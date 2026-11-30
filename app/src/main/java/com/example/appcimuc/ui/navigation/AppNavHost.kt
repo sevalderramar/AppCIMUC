@@ -46,6 +46,9 @@ import com.example.appcimuc.viewmodel.TipoParticipacion
 import com.example.appcimuc.ui.ParticipacionModales
 import com.example.appcimuc.ui.SolicitudesScreen
 import com.example.appcimuc.viewmodel.SolicitudesViewModel
+import com.example.appcimuc.viewmodel.ContextoMaterialViewModel
+import com.example.appcimuc.viewmodel.ContextoMaterialUiState
+import com.example.appcimuc.model.FuenteContextoMaterial
 
 @Composable
 fun AppNavHost() {
@@ -143,12 +146,18 @@ fun AppNavHost() {
                 val participacionViewModel: ParticipacionViewModel = viewModel(
                     viewModelStoreOwner = entry, factory = participacionFactory)
                 val participacion by participacionViewModel.uiState.collectAsState()
+                val contextoVm: ContextoMaterialViewModel? = if (id == FuenteContextoMaterial.PROYECTO_ID) {
+                    viewModel(viewModelStoreOwner = entry, factory = ContextoMaterialViewModel.factory)
+                } else null
+                val contexto = contextoVm?.uiState?.collectAsState()?.value ?: ContextoMaterialUiState()
                 DetalleProyectoScreen(
                     proyecto = proyecto,
                     categoria = proyecto?.let { mainViewModel.categoria(it.categoriaId) },
                     integrantes = mainViewModel.integrantes(id),
                     capacidades = mainViewModel.capacidades(id),
                     recursos = mainViewModel.recursos(id),
+                    contextoMaterial = contexto,
+                    onConsultarContexto = { contextoVm?.consultar() },
                     onSolicitudes = { abrirDetalle(Routes.solicitudes(it)) },
                     onIntegrante = { abrirDetalle(Routes.integrante(it)) },
                     onCapacidad = { abrirDetalle(Routes.capacidad(it)) },
