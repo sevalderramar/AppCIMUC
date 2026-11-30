@@ -34,7 +34,7 @@ Verificado contra el código actual (`viewmodel/ParticipacionViewModel.kt`, `Con
 | Postulación | **Real (backend local)** | `POST /api/v1/solicitudes` al servicio Participación, que valida el proyecto contra Catálogo y persiste en PostgreSQL. Datos ficticios; no envía correos, no implica aceptación y no descuenta cupos. |
 | Gestión de solicitudes | **Real (backend local)** | Listar, consultar, editar, cancelar y eliminar con control de versión. |
 | Contacto | Simulado | Validación, resumen y confirmación solo en memoria; no envía ni persiste datos. |
-| Aporte de información | Simulado | Validación y confirmación locales; no se envía al backend. |
+| Aporte de información | Simulado | Validación y confirmación locales; no se envía ni se guarda. |
 | Respaldo del aporte (SAF) | Local, no se sube | Solo se guarda URI y nombre en memoria; se lee un byte para comprobar acceso. |
 | Preferencias de filtros | Local | Preferences DataStore. |
 

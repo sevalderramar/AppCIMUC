@@ -108,9 +108,8 @@ private fun DatoResumen(etiqueta: String, valor: String) {
 @Composable
 fun ContactoConfirmacionScreen(onProyecto: () -> Unit, onExplorar: () -> Unit) {
     CatalogoLayout("Resultado", onProyecto) {
-        Text("Solicitud simulada completada. No se envió un correo real",
-            style = MaterialTheme.typography.headlineMedium)
-        Text("Esta demostración no representa una solicitud recibida por CIM UC.")
+        Text("Formulario completado", style = MaterialTheme.typography.headlineMedium)
+        Text("Demostración: la información no se envía ni se guarda.")
         AccionPrincipal("Volver al proyecto", onClick = onProyecto)
         OutlinedButton(onClick = onExplorar, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
             shape = MaterialTheme.shapes.small) { Text("Volver a Explorar") }

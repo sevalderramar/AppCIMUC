@@ -147,7 +147,7 @@ private fun HojaParticipacion(
                         border = BorderStroke(1.dp, if (esPostulacion) ParticipacionEstilo.avisoPostulacionBorde else ParticipacionEstilo.avisoAporteBorde)) {
                         Text(if (esPostulacion)
                             "La postulación se registra en el backend académico local con datos ficticios. No se envían correos, no implica aceptación ni incorporación al proyecto y no reserva cupos. Si se interrumpe el envío, el servidor podría haberla guardado; reintentar podría duplicarla."
-                            else "En un proceso real, el aporte se evaluaría por su veracidad y pertinencia. Esta es una simulación académica: no se realiza una evaluación institucional ni se enviarán datos o correos reales.",
+                            else "Demostración: la información no se envía ni se guarda.",
                             Modifier.padding(16.dp), style = MaterialTheme.typography.bodyLarge)
                     }
                     campos.forEachIndexed { indice, campo ->
@@ -232,10 +232,10 @@ private fun ExitoParticipacion(tipo: TipoParticipacion, onCerrar: () -> Unit, so
                     Icon(painterResource(R.drawable.ic_verificado), contentDescription = null, tint = color,
                         modifier = Modifier.padding(20.dp).size(32.dp))
                 }
-                Text(if (esPostulacion) "Solicitud registrada" else "¡Información registrada en la simulación!",
+                Text(if (esPostulacion) "Solicitud registrada" else "Formulario completado",
                     style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, color = color)
                 if (!esPostulacion) {
-                    Text("No se enviaron datos ni correos. La evaluación institucional no se ejecuta realmente.",
+                    Text("Demostración: la información no se envía ni se guarda.",
                         style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
                 }
                 if (esPostulacion && solicitudId != null) {
