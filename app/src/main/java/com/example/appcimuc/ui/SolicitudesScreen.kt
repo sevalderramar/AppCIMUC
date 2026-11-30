@@ -29,8 +29,7 @@ fun SolicitudesScreen(
         }
     }
     BackHandler(onBack = volver)
-    CatalogoLayout("Solicitudes del proyecto", volver) {
-        Text("Backend académico local · sin autenticación. Solo datos ficticios; no son trámites recibidos por CIM UC.")
+    CatalogoLayout("Solicitudes del proyecto", volver, aviso = "Historial de demostración · datos del backend local") {
         estado.aviso?.let { Text(it) }
         estado.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         if (estado.ocupado) Text("Procesando… Espera antes de salir o realizar otra operación.")

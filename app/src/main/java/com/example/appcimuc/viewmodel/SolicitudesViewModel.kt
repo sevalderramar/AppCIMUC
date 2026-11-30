@@ -128,7 +128,7 @@ class SolicitudesViewModel(
         _uiState.value = _uiState.value.copy(ocupado = true, error = null, aviso = null, confirmacion = null)
         (scope ?: viewModelScope).launch {
             when (val r = accion()) {
-                is ResultadoGestion.Exito -> aceptarDetalle(r.dato, "Cambio confirmado por el backend académico local.")
+                is ResultadoGestion.Exito -> aceptarDetalle(r.dato, "Cambio guardado.")
                 is ResultadoGestion.Fallo -> fallo(r)
             }
         }
