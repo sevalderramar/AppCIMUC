@@ -50,6 +50,17 @@ android {
         uriDebug.userInfo == null && uriDebug.query == null && uriDebug.fragment == null && urlDebug.endsWith("/")) {
         "participacionBaseUrl debe ser una URL local del emulador, sin secretos y terminada en /."
     }
+    // Etapa 4.7: release evaluado en EMULADOR. Sin valor por defecto: si falta, queda "" y los
+    // repositorios fallan de forma controlada sin red. Si se entrega, solo host 10.0.2.2.
+    val urlRelease = providers.gradleProperty("participacionReleaseUrl").orElse("").get()
+    if (urlRelease.isNotEmpty()) {
+        val uriRelease = URI(urlRelease)
+        require(uriRelease.scheme in listOf("http", "https") && uriRelease.host == "10.0.2.2" &&
+            uriRelease.userInfo == null && uriRelease.query == null && uriRelease.fragment == null &&
+            urlRelease.endsWith("/")) {
+            "participacionReleaseUrl debe usar http(s)://10.0.2.2, sin credenciales ni query y terminar en /."
+        }
+    }
     signingConfigs {
         // Solo se crea con datos completos; si faltan, verificarFirmaRelease detiene el release.
         if (faltantesFirma.isEmpty()) create("release") {
@@ -62,7 +73,7 @@ android {
     buildTypes {
         getByName("debug") { buildConfigField("String", "PARTICIPACION_BASE_URL", "\"$urlDebug\"") }
         getByName("release") {
-            buildConfigField("String", "PARTICIPACION_BASE_URL", "\"\"")
+            buildConfigField("String", "PARTICIPACION_BASE_URL", "\"$urlRelease\"")
             signingConfig = signingConfigs.findByName("release")
         }
     }

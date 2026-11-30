@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Etapa 4.7: release evaluado en emulador; texto plano solo hacia el host 10.0.2.2. -->
+    <application android:networkSecurityConfig="@xml/red_release_emulador" />
+</manifest>
