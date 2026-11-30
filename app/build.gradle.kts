@@ -1,4 +1,5 @@
 import java.net.URI
+import java.util.Properties
 
 plugins {
     id("com.android.application")
@@ -8,6 +9,23 @@ plugins {
 }
 
 jacoco { toolVersion = "0.8.13" }
+
+// Etapa 4.7: firma release sin secretos en el repositorio. Fuente: keystore.properties (ignorado
+// por Git, ver keystore.properties.example) o variables APPCIMUC_*. Nunca se imprimen los valores.
+val propiedadesFirma = Properties().apply {
+    val archivo = rootProject.file("keystore.properties")
+    if (archivo.isFile) archivo.inputStream().use { load(it) }
+}
+fun datoFirma(clave: String, variable: String): String? =
+    propiedadesFirma.getProperty(clave)?.takeIf { it.isNotBlank() }
+        ?: System.getenv(variable)?.takeIf { it.isNotBlank() }
+val firmaRelease = mapOf(
+    "storeFile" to datoFirma("storeFile", "APPCIMUC_STORE_FILE"),
+    "storePassword" to datoFirma("storePassword", "APPCIMUC_STORE_PASSWORD"),
+    "keyAlias" to datoFirma("keyAlias", "APPCIMUC_KEY_ALIAS"),
+    "keyPassword" to datoFirma("keyPassword", "APPCIMUC_KEY_PASSWORD")
+)
+val faltantesFirma = firmaRelease.filterValues { it == null }.keys
 
 android {
     namespace = "com.example.appcimuc"
@@ -32,9 +50,21 @@ android {
         uriDebug.userInfo == null && uriDebug.query == null && uriDebug.fragment == null && urlDebug.endsWith("/")) {
         "participacionBaseUrl debe ser una URL local del emulador, sin secretos y terminada en /."
     }
+    signingConfigs {
+        // Solo se crea con datos completos; si faltan, verificarFirmaRelease detiene el release.
+        if (faltantesFirma.isEmpty()) create("release") {
+            storeFile = file(firmaRelease.getValue("storeFile")!!)
+            storePassword = firmaRelease.getValue("storePassword")
+            keyAlias = firmaRelease.getValue("keyAlias")
+            keyPassword = firmaRelease.getValue("keyPassword")
+        }
+    }
     buildTypes {
         getByName("debug") { buildConfigField("String", "PARTICIPACION_BASE_URL", "\"$urlDebug\"") }
-        getByName("release") { buildConfigField("String", "PARTICIPACION_BASE_URL", "\"\"") }
+        getByName("release") {
+            buildConfigField("String", "PARTICIPACION_BASE_URL", "\"\"")
+            signingConfig = signingConfigs.findByName("release")
+        }
     }
 
     compileOptions {
@@ -128,3 +158,20 @@ tasks.register<JacocoCoverageVerification>("jacocoDebugUnitTestCoverageVerificat
         }
     }
 }
+
+// Falla solo al construir release (debug no depende de esto), con mensaje sin valores secretos.
+val verificarFirmaRelease = tasks.register("verificarFirmaRelease") {
+    group = "verification"
+    description = "Comprueba que la firma release esté configurada fuera del repositorio."
+    doFirst {
+        check(faltantesFirma.isEmpty()) {
+            "Firma release no configurada: faltan ${faltantesFirma.joinToString()}. Copia " +
+                "keystore.properties.example a keystore.properties (ignorado por Git) o define " +
+                "APPCIMUC_STORE_FILE, APPCIMUC_STORE_PASSWORD, APPCIMUC_KEY_ALIAS y APPCIMUC_KEY_PASSWORD."
+        }
+        check(file(firmaRelease.getValue("storeFile")!!).isFile) {
+            "Firma release: no existe el archivo indicado en storeFile/APPCIMUC_STORE_FILE."
+        }
+    }
+}
+tasks.matching { it.name == "preReleaseBuild" }.configureEach { dependsOn(verificarFirmaRelease) }

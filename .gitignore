@@ -30,3 +30,9 @@ DevLog.md
 .env.*
 !.env.example
 build/
+
+# Firma release (etapa 4.7): keystore y credenciales nunca se versionan
+*.jks
+*.keystore
+keystore.properties
+!keystore.properties.example
