@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.appcimuc.viewmodel.CamposParticipacionTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-30T03:48:10" hostname="SEBAPC" time="0.006">
+  <properties/>
+  <testcase name="textoDelBotonSegunEnvioErrorYTipo" classname="com.example.appcimuc.viewmodel.CamposParticipacionTest" time="0.004"/>
+  <testcase name="cadaHojaTieneSusCamposEnOrdenYSoloTextosLargosSonMultilinea" classname="com.example.appcimuc.viewmodel.CamposParticipacionTest" time="0.002"/>
+  <testcase name="focoVaAlPrimerErrorEnOrdenVisualNoDelMapa" classname="com.example.appcimuc.viewmodel.CamposParticipacionTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

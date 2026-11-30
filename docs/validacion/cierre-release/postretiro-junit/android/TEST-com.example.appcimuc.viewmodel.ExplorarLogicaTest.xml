@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.appcimuc.viewmodel.ExplorarLogicaTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-30T03:48:10" hostname="SEBAPC" time="0.028">
+  <properties/>
+  <testcase name="guardarYLeerConservaEntradasPequenasSinResultados" classname="com.example.appcimuc.viewmodel.ExplorarLogicaTest" time="0.015"/>
+  <testcase name="filtrosSeCombinanConYYLaBusquedaNormalizaEspaciosYMayusculas" classname="com.example.appcimuc.viewmodel.ExplorarLogicaTest" time="0.01"/>
+  <testcase name="propiedadesDerivadasDependenDelTipoActivo" classname="com.example.appcimuc.viewmodel.ExplorarLogicaTest" time="0.0"/>
+  <testcase name="catalogoVacioSeDistingueDeSinResultados" classname="com.example.appcimuc.viewmodel.ExplorarLogicaTest" time="0.0"/>
+  <testcase name="sinMarcaDeGuardadoSeUsaLaBase" classname="com.example.appcimuc.viewmodel.ExplorarLogicaTest" time="0.001"/>
+  <testcase name="entradasRestauradasInvalidasOManipuladasSeSanean" classname="com.example.appcimuc.viewmodel.ExplorarLogicaTest" time="0.0"/>
+  <testcase name="restaurarPreferenciasRespetaPrioridadYValidez" classname="com.example.appcimuc.viewmodel.ExplorarLogicaTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

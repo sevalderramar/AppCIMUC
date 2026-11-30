@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.appcimuc.repository.GestionSolicitudesRepositoryTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-30T03:48:07" hostname="SEBAPC" time="1.476">
+  <properties/>
+  <testcase name="escrituraNoConfirmaOtroEstadoVersionOCodigo" classname="com.example.appcimuc.repository.GestionSolicitudesRepositoryTest" time="1.049"/>
+  <testcase name="putEnviaSoloDatosEditablesYVersion" classname="com.example.appcimuc.repository.GestionSolicitudesRepositoryTest" time="0.027"/>
+  <testcase name="errores404Y409ExigenConsultaY400ConservaCampos" classname="com.example.appcimuc.repository.GestionSolicitudesRepositoryTest" time="0.047"/>
+  <testcase name="consultaRechazaDtoIncompletoOFechaInvalida" classname="com.example.appcimuc.repository.GestionSolicitudesRepositoryTest" time="0.017"/>
+  <testcase name="paginaVaciaEsValida" classname="com.example.appcimuc.repository.GestionSolicitudesRepositoryTest" time="0.018"/>
+  <testcase name="rechazaPaginasIncompletasIncoherentesODeOtroProyecto" classname="com.example.appcimuc.repository.GestionSolicitudesRepositoryTest" time="0.024"/>
+  <testcase name="listadoFiltraProyectoYPaginaYConsultaDetalle" classname="com.example.appcimuc.repository.GestionSolicitudesRepositoryTest" time="0.017"/>
+  <testcase name="timeoutDeEscrituraNoReintentaYExigeConsulta" classname="com.example.appcimuc.repository.GestionSolicitudesRepositoryTest" time="0.253"/>
+  <testcase name="patchCanceladaYDeleteConVersionActual" classname="com.example.appcimuc.repository.GestionSolicitudesRepositoryTest" time="0.019"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[56701] starting to accept connections
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[56701] received request: PATCH /api/v1/solicitudes/4534e91d-2e66-4c0b-8d86-edb55eff1fa0/estado HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[56701] received request: PATCH /api/v1/solicitudes/4534e91d-2e66-4c0b-8d86-edb55eff1fa0/estado HTTP/1.1 and responded: HTTP/1.1 201 OK
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[56701] received request: PATCH /api/v1/solicitudes/4534e91d-2e66-4c0b-8d86-edb55eff1fa0/estado HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[56701] received request: PATCH /api/v1/solicitudes/4534e91d-2e66-4c0b-8d86-edb55eff1fa0/estado HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[56701] received request: DELETE /api/v1/solicitudes/4534e91d-2e66-4c0b-8d86-edb55eff1fa0?version=0 HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[56701] done accepting connections: Socket closed
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[56703] starting to accept connections
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[56703] received request: PUT /api/v1/solicitudes/4534e91d-2e66-4c0b-8d86-edb55eff1fa0 HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[56703] done accepting connections: Socket closed
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[56705] starting to accept connections
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[56705] received request: PATCH /api/v1/solicitudes/4534e91d-2e66-4c0b-8d86-edb55eff1fa0/estado HTTP/1.1 and responded: HTTP/1.1 404 Client Error
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[56705] received request: PATCH /api/v1/solicitudes/4534e91d-2e66-4c0b-8d86-edb55eff1fa0/estado HTTP/1.1 and responded: HTTP/1.1 409 Client Error
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[56705] received request: PATCH /api/v1/solicitudes/4534e91d-2e66-4c0b-8d86-edb55eff1fa0/estado HTTP/1.1 and responded: HTTP/1.1 400 Client Error
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[56705] done accepting connections: Socket closed
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[56707] starting to accept connections
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[56707] received request: GET /api/v1/solicitudes/4534e91d-2e66-4c0b-8d86-edb55eff1fa0 HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[56707] received request: GET /api/v1/solicitudes/4534e91d-2e66-4c0b-8d86-edb55eff1fa0 HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[56707] done accepting connections: Socket closed
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[56709] starting to accept connections
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[56709] received request: GET /api/v1/solicitudes?proyectoId=proy-energia&page=0&size=20 HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[56709] done accepting connections: Socket closed
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[56711] starting to accept connections
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[56711] received request: GET /api/v1/solicitudes?proyectoId=proy-energia&page=0&size=20 HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[56711] received request: GET /api/v1/solicitudes?proyectoId=proy-energia&page=0&size=20 HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[56711] received request: GET /api/v1/solicitudes?proyectoId=proy-energia&page=0&size=20 HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 12:48:08 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[56711] received request: GET /api/v1/solicitudes?proyectoId=proy-energia&page=0&size=20 HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 12:48:09 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[56711] received request: GET /api/v1/solicitudes?proyectoId=proy-energia&page=0&size=20 HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 12:48:09 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[56711] received request: GET /api/v1/solicitudes?proyectoId=proy-energia&page=0&size=20 HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 12:48:09 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[56711] done accepting connections: Socket closed
+nov 30, 2026 12:48:09 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[56713] starting to accept connections
+nov 30, 2026 12:48:09 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[56713] received request: GET /api/v1/solicitudes?proyectoId=proy-energia&page=0&size=20 HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 12:48:09 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[56713] received request: GET /api/v1/solicitudes/4534e91d-2e66-4c0b-8d86-edb55eff1fa0 HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 12:48:09 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[56713] done accepting connections: Socket closed
+nov 30, 2026 12:48:09 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[56715] starting to accept connections
+nov 30, 2026 12:48:09 A. M. okhttp3.mockwebserver.MockWebServer$4 processConnection
+ADVERTENCIA: MockWebServer[56715] connection from /127.0.0.1 didn't make a request
+nov 30, 2026 12:48:09 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[56715] done accepting connections: Socket closed
+nov 30, 2026 12:48:09 A. M. okhttp3.mockwebserver.MockWebServer$3 execute
+INFORMACIÓN: MockWebServer[56717] starting to accept connections
+nov 30, 2026 12:48:09 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[56717] received request: PATCH /api/v1/solicitudes/4534e91d-2e66-4c0b-8d86-edb55eff1fa0/estado HTTP/1.1 and responded: HTTP/1.1 200 OK
+nov 30, 2026 12:48:09 A. M. okhttp3.mockwebserver.MockWebServer$4 processOneRequest
+INFORMACIÓN: MockWebServer[56717] received request: DELETE /api/v1/solicitudes/4534e91d-2e66-4c0b-8d86-edb55eff1fa0?version=2 HTTP/1.1 and responded: HTTP/1.1 204 OK
+nov 30, 2026 12:48:09 A. M. okhttp3.mockwebserver.MockWebServer$3 acceptConnections
+INFORMACIÓN: MockWebServer[56717] done accepting connections: Socket closed
+]]></system-err>
+</testsuite>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.appcimuc.catalogo.model.ProyectoReferenciaTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-30T03:48:25" hostname="SEBAPC" time="0.159">
+  <properties/>
+  <testcase name="[1] acepta=true, cupos=2, esperado=true" classname="com.example.appcimuc.catalogo.model.ProyectoReferenciaTest" time="0.139"/>
+  <testcase name="[2] acepta=true, cupos=1, esperado=true" classname="com.example.appcimuc.catalogo.model.ProyectoReferenciaTest" time="0.001"/>
+  <testcase name="[3] acepta=false, cupos=0, esperado=false" classname="com.example.appcimuc.catalogo.model.ProyectoReferenciaTest" time="0.001"/>
+  <testcase name="[4] acepta=true, cupos=0, esperado=false" classname="com.example.appcimuc.catalogo.model.ProyectoReferenciaTest" time="0.0"/>
+  <testcase name="[5] acepta=false, cupos=2, esperado=false" classname="com.example.appcimuc.catalogo.model.ProyectoReferenciaTest" time="0.0"/>
+  <testcase name="[6] acepta=null, cupos=2, esperado=false" classname="com.example.appcimuc.catalogo.model.ProyectoReferenciaTest" time="0.001"/>
+  <testcase name="[7] acepta=true, cupos=null, esperado=false" classname="com.example.appcimuc.catalogo.model.ProyectoReferenciaTest" time="0.002"/>
+  <testcase name="[8] acepta=null, cupos=null, esperado=false" classname="com.example.appcimuc.catalogo.model.ProyectoReferenciaTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,19 @@
+﻿Emulador aislado emulator-5556; ajustes finales (sin modificarlos):
+airplane_mode_on=0
+wifi_on=1
+mobile_data=1
+Eliminados exclusivamente los dos respaldos ficticios y temporales XML/PNG propios del emulador.
+Cierre del emulador aislado sin guardar snapshot:
+OK: killing emulator, bye bye
+
+OK
+
+Detenido servicio propio PID=31412
+Detenido servicio propio PID=34196
+Contenedores conservados (estado inicial: ambos activos/healthy):
+appcimuc-catalogo-local-participacion-postgres-1 Up 10 hours (healthy)
+appcimuc-catalogo-local-postgres-1 Up 11 hours (healthy)
+Dispositivos al terminar:
+List of devices attached
+emulator-5556          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:3
+

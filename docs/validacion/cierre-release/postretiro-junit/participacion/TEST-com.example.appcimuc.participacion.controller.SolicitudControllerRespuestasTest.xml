@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.appcimuc.participacion.controller.SolicitudControllerRespuestasTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-30T03:48:28" hostname="SEBAPC" time="1.925">
+  <properties/>
+  <testcase name="listar aplica valores por defecto y filtra por proyecto()" classname="com.example.appcimuc.participacion.controller.SolicitudControllerRespuestasTest" time="1.267"/>
+  <testcase name="error inesperado es 500 generico sin detalle interno()" classname="com.example.appcimuc.participacion.controller.SolicitudControllerRespuestasTest" time="0.294"/>
+  <testcase name="editar devuelve version nueva y 409 ante bloqueo optimista()" classname="com.example.appcimuc.participacion.controller.SolicitudControllerRespuestasTest" time="0.162"/>
+  <testcase name="obtener devuelve la solicitud y 404 uniforme si no existe()" classname="com.example.appcimuc.participacion.controller.SolicitudControllerRespuestasTest" time="0.014"/>
+  <testcase name="metodo no soportado es 405 uniforme()" classname="com.example.appcimuc.participacion.controller.SolicitudControllerRespuestasTest" time="0.013"/>
+  <testcase name="cancelar delega el cambio de estado y conflicto de dominio es 409()" classname="com.example.appcimuc.participacion.controller.SolicitudControllerRespuestasTest" time="0.052"/>
+  <testcase name="mensajes por campo cubren longitud generica y restricciones sin mensaje propio()" classname="com.example.appcimuc.participacion.controller.SolicitudControllerRespuestasTest" time="0.067"/>
+  <testcase name="eliminar responde 204 y rechaza version negativa o ausente()" classname="com.example.appcimuc.participacion.controller.SolicitudControllerRespuestasTest" time="0.03"/>
+  <testcase name="contenido no JSON es 415 sin invocar servicio()" classname="com.example.appcimuc.participacion.controller.SolicitudControllerRespuestasTest" time="0.008"/>
+  <system-out><![CDATA[00:48:24.484 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.appcimuc.participacion.controller.SolicitudControllerRespuestasTest]: SolicitudControllerRespuestasTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+00:48:24.794 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.appcimuc.participacion.ParticipacionApplication for test class com.example.appcimuc.participacion.controller.SolicitudControllerRespuestasTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-30T00:48:25.673-03:00  INFO 28544 --- [participacion-service] [    Test worker] .a.p.c.SolicitudControllerRespuestasTest : Starting SolicitudControllerRespuestasTest using Java 21.0.11 with PID 28544 (started by sebyv in C:\Users\sebyv\Desktop\AppCIMUC\backend\participacion-service)
+2026-11-30T00:48:25.675-03:00  INFO 28544 --- [participacion-service] [    Test worker] .a.p.c.SolicitudControllerRespuestasTest : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T00:48:28.622-03:00  INFO 28544 --- [participacion-service] [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-30T00:48:28.622-03:00  INFO 28544 --- [participacion-service] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30T00:48:28.625-03:00  INFO 28544 --- [participacion-service] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-30T00:48:28.660-03:00  INFO 28544 --- [participacion-service] [    Test worker] .a.p.c.SolicitudControllerRespuestasTest : Started SolicitudControllerRespuestasTest in 3.751 seconds (process running for 9.022)
+]]></system-out>
+  <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\sebyv\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.17.8\f09415827a71be7ed621c7bd02550678f28bc81c\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

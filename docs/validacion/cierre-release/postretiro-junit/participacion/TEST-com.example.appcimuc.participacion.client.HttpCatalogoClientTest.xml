@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.appcimuc.participacion.client.HttpCatalogoClientTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-30T03:48:21" hostname="SEBAPC" time="2.79">
+  <properties/>
+  <testcase name="tiempo de lectura acotado()" classname="com.example.appcimuc.participacion.client.HttpCatalogoClientTest" time="2.294"/>
+  <testcase name="JSON remoto invalido se trata como indisponibilidad()" classname="com.example.appcimuc.participacion.client.HttpCatalogoClientTest" time="0.302"/>
+  <testcase name="interpreta DTO real de catalogo ignorando campos ajenos()" classname="com.example.appcimuc.participacion.client.HttpCatalogoClientTest" time="0.141"/>
+  <testcase name="500 no expone cuerpo remoto()" classname="com.example.appcimuc.participacion.client.HttpCatalogoClientTest" time="0.014"/>
+  <testcase name="404 significa proyecto no elegible()" classname="com.example.appcimuc.participacion.client.HttpCatalogoClientTest" time="0.013"/>
+  <testcase name="id distinto no se acepta()" classname="com.example.appcimuc.participacion.client.HttpCatalogoClientTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

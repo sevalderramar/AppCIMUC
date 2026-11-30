@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.appcimuc.viewmodel.MainViewModelTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-11-30T03:48:10" hostname="SEBAPC" time="0.115">
+  <properties/>
+  <testcase name="busquedaPorTipoFiltrosInvalidosYLimpiezaAislada" classname="com.example.appcimuc.viewmodel.MainViewModelTest" time="0.067"/>
+  <testcase name="restauraFiltrosRecordadosValidosSinEscribirAlCargar" classname="com.example.appcimuc.viewmodel.MainViewModelTest" time="0.009"/>
+  <testcase name="consultasDelCatalogoToleranIdsDesconocidos" classname="com.example.appcimuc.viewmodel.MainViewModelTest" time="0.005"/>
+  <testcase name="edicionAntesDeLeerConservaSesionYPersisteSiRecordar" classname="com.example.appcimuc.viewmodel.MainViewModelTest" time="0.005"/>
+  <testcase name="filtrosGuardadosObsoletosVuelvenATodos" classname="com.example.appcimuc.viewmodel.MainViewModelTest" time="0.002"/>
+  <testcase name="activarRecordarPersisteYLosCambiosSeGuardanHastaDesactivar" classname="com.example.appcimuc.viewmodel.MainViewModelTest" time="0.003"/>
+  <testcase name="falloDeGuardadoNoConfirmaYReintentoUsaFiltrosActuales" classname="com.example.appcimuc.viewmodel.MainViewModelTest" time="0.003"/>
+  <testcase name="estadoInicialDerivadoDelCatalogoSinPreferencias" classname="com.example.appcimuc.viewmodel.MainViewModelTest" time="0.003"/>
+  <testcase name="tareaRestauradaPrevaleceSobrePreferenciaPersistente" classname="com.example.appcimuc.viewmodel.MainViewModelTest" time="0.005"/>
+  <testcase name="duranteGuardadoSeBloqueanFiltrosDeProyectosPeroNoOtrasBusquedas" classname="com.example.appcimuc.viewmodel.MainViewModelTest" time="0.003"/>
+  <testcase name="errorDeLecturaSePuedeReintentar" classname="com.example.appcimuc.viewmodel.MainViewModelTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

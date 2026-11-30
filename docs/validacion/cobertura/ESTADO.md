@@ -531,3 +531,51 @@ Red restaurada (airplane 0 / wifi 1 / datos 1), `/sdcard/ui.xml` eliminado, Pixe
   teléfono físico ni fuera de esa red.
 - No se probó el bloqueo de texto plano hacia otros hosts en tiempo de ejecución (solo se verificó la configuración compilada).
 - Sin minify/R8; `allowBackup="true"` sin cambios.
+
+---
+
+# Retiro autorizado de bibliografía externa — 2026-11-30
+
+El usuario autorizó retirar la funcionalidad completa, no solo ocultar el acceso.
+Se eliminaron siete archivos de producción y cinco clases de pruebas exclusivos de
+Crossref/DOI; se quitaron acceso, ruta y exclusión JaCoCo de la pantalla eliminada.
+No se cambiaron dependencias, versiones ni el umbral de 80%.
+
+Las métricas y los 94 tests Android de 4.5 quedan como **históricos anteriores al retiro**,
+no como medición de las fuentes actuales. No se recalculó cobertura ni se reejecutaron suites
+ya acreditadas. Se compiló producción release/debug y el código de pruebas restante, sin
+ejecutarlo. El bloqueo personal de Chrome no se transforma en aprobado: el DOI deja de
+pertenecer al alcance nuevo. Evidencias previas conservadas.
+
+Detalle, nueva APK y verificación acotada:
+[`../cierre-release/Retiro-bibliografia.md`](../cierre-release/Retiro-bibliografia.md).
+
+---
+
+# Verificación actual posterior al retiro — 2026-11-30
+
+Ejecución explícita autorizada de todas las suites unitarias restantes, reportes y umbrales.
+Los apartados anteriores quedan como resultados históricos de cada etapa; no se borran.
+
+| Módulo | Suites / pruebas | Fallos / errores / omitidas | LINE | BRANCH | Umbral LINE 0,80 |
+|---|---|---|---|---|---|
+| Android (alcance lógico JVM debug) | 10 / 69 | 0 / 0 / 0 | 802/857 = **93,58%** | 577/753 = **76,63%** | Pasó |
+| Catálogo | 3 / 13 | 0 / 0 / 0 | 27/31 = **87,10%** | 6/6 = **100,00%** | Pasó |
+| Participación | 4 / 56 | 0 / 0 / 0 | 133/135 = **98,52%** | 56/74 = **75,68%** | Pasó |
+| **Total** | **17 / 138** | **0 / 0 / 0** | **962/1023 = 94,04%** | **639/833 = 76,71%** | **3/3 pasan** |
+
+Comandos: raíz `:app:jacocoDebugUnitTestReport :app:jacocoDebugUnitTestCoverageVerification`;
+cada backend `test jacocoTestReport jacocoTestCoverageVerification`, con su wrapper y
+`--rerun-tasks --offline --console=plain`. BUILD SUCCESSFUL: Android 26 s, Catálogo 41 s,
+Participación 46 s; todas las tareas de pruebas/reportes/umbrales ejecutadas, no UP-TO-DATE.
+
+JaCoCo 0.8.13 y exclusiones actuales sin cambios nuevos, sin umbral de ramas.
+No se ejecutaron `postgresTest`/`localFlowTest`; CRUD manual no entra en JaCoCo.
+Android tenía 94 pruebas antes del retiro; las 25 retiradas eran exclusivas de Crossref/DOI.
+No se presenta la comparación de porcentajes como si el universo de código fuera idéntico.
+
+Reportes originales en las rutas anteriores; copias XML, resumen JSON, logs y JUnit en
+`../cierre-release/postretiro-*`. Firma/hash y CRUD completo acreditados sobre release
+`f0f0c1d…` en [Postretiro-verificacion.md](../cierre-release/Postretiro-verificacion.md).
+**API externa mediante Retrofit: pendiente tras retirar Crossref. El backend propio NO es
+sustituto.** Sin nuevas APIs, funciones, cambios de versiones, commits ni push.
