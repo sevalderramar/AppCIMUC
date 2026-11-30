@@ -1,14 +1,11 @@
-# Catálogo — AppCIMUC (etapa 2.1)
-
-**Actualización etapa 2.2 (2026-11-29):** PostgreSQL real, migraciones, HTTP y persistencia
-tras reiniciar servicio/contenedor **verificados**. Configuración Compose, comandos y resultados
-en [VERIFICACION_POSTGRESQL.md](VERIFICACION_POSTGRESQL.md). Los bloqueos y pendientes
-indicados más abajo corresponden al registro histórico de la etapa 2.1.
+# Catálogo — AppCIMUC
 
 Microservicio académico independiente, solo para ejecución local y datos ficticios.
 No representa convocatorias, recepción de solicitudes ni actividad institucional de CIM UC.
-No implementa Participación, autenticación, gateway, descubrimiento ni API externa.
-No cambia ni integra todavía Android.
+Participación consulta este servicio para validar la elegibilidad de una postulación.
+La app Android no lo consulta directamente: su catálogo visual sigue siendo local, definido
+en Kotlin con datos sintéticos. Sin autenticación, gateway, descubrimiento ni API externa.
+Equipo y responsabilidades: [README principal](../../README.md#integrantes).
 
 ## Requisitos y versiones
 
@@ -20,8 +17,8 @@ No cambia ni integra todavía Android.
 - Wrapper Gradle incluido (scripts Windows/Unix, JAR y propiedades). Generado con Gradle 8.9;
   checksum de distribución obtenido de [Gradle](https://services.gradle.org/distributions/gradle-8.9-bin.zip.sha256).
   No se necesita Maven ni Gradle global. En Unix: `sh ./gradlew` si el archivo no tiene permiso ejecutable.
-- PostgreSQL, recomendado **17**, con base dedicada y almacenamiento persistente. No requiere Docker.
-  PostgreSQL y Docker **no fueron instalados ni arrancados** por esta etapa.
+- PostgreSQL **17**, con base dedicada y almacenamiento persistente; puede usarse el Compose
+  incluido o una instalación propia equivalente.
 - Red para la primera descarga de dependencias por wrapper/Maven Central.
 
 Dependencias: Web, Validation, Data JPA, driver PostgreSQL y pruebas de Spring Boot.
@@ -36,31 +33,34 @@ No hay credenciales por defecto ni secretos guardados. Todas estas variables son
 
 | Variable | Significado / ejemplo ficticio |
 |---|---|
-| `CATALOGO_DB_URL` | `jdbc:postgresql://127.0.0.1:5432/appcimuc_catalogo` |
+| `CATALOGO_DB_URL` | Con el Compose/plantilla: `jdbc:postgresql://127.0.0.1:55432/appcimuc_catalogo_test` |
 | `CATALOGO_DB_USER` | Usuario propietario de esa base, por ejemplo `catalogo_local` |
 | `CATALOGO_DB_PASSWORD` | Contraseña local elegida por quien prepara PostgreSQL |
 
-Preparación **manual pendiente**, con un administrador PostgreSQL, si no existen rol/base:
+Desde `backend/catalogo-service/`, preparar infraestructura **solo con datos ficticios**:
 
-```sql
-CREATE ROLE catalogo_local LOGIN;
--- En psql, establecer contraseña interactivamente, sin escribirla en este documento:
-\password catalogo_local
-CREATE DATABASE appcimuc_catalogo OWNER catalogo_local;
-CREATE DATABASE appcimuc_catalogo_test OWNER catalogo_local;
+```powershell
+if (!(Test-Path ../.env)) { Copy-Item ../.env.example ../.env }
+# Completar todos los marcadores de contraseñas en ../.env antes de continuar.
+docker compose --env-file ../.env -f ../compose.yaml config --quiet
+docker compose --env-file ../.env -f ../compose.yaml up -d --wait postgres
 ```
 
-Usar bases nuevas dedicadas, no una base institucional ni con datos previos. La cuenta necesita
-DDL en su esquema para Flyway. No usar la cuenta administradora para ejecutar el servicio.
-Si se utiliza un PostgreSQL ya existente en contenedor, su directorio de datos debe tener volumen
-persistente; borrar ese almacenamiento pierde los datos y no equivale a reiniciar el servicio.
+La plantilla [`../.env.example`](../.env.example) define `POSTGRES_DB=appcimuc_catalogo_test`,
+`CATALOGO_DB_PORT=55432` y usuario de aplicación `catalogo_local`.
+El contenedor escucha en 5432 internamente, publicado solo en `127.0.0.1:55432`;
+los volúmenes conservan los datos. En un volumen nuevo, `init-catalogo.sh` crea el rol y asigna
+la base/esquema: **no es un script para reejecutar sobre un rol existente**.
+Con PostgreSQL propio, preparar un rol/base dedicados y permisos DDL para Flyway.
+No usar el administrador como usuario de Spring ni borrar volúmenes para resolver credenciales.
 
 En PowerShell, desde `backend/catalogo-service/`:
 
 ```powershell
-$env:CATALOGO_DB_URL = 'jdbc:postgresql://127.0.0.1:5432/appcimuc_catalogo'
-$env:CATALOGO_DB_USER = 'catalogo_local'
-$env:CATALOGO_DB_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host 'Contraseña local PostgreSQL' -AsSecureString)).Password
+$c = ConvertFrom-StringData (Get-Content ../.env -Raw -Encoding UTF8)
+$env:CATALOGO_DB_URL = "jdbc:postgresql://127.0.0.1:$($c.CATALOGO_DB_PORT)/$($c.POSTGRES_DB)"
+$env:CATALOGO_DB_USER = $c.CATALOGO_DB_USER
+$env:CATALOGO_DB_PASSWORD = $c.CATALOGO_DB_PASSWORD
 .\gradlew.bat bootRun --console=plain
 ```
 
@@ -86,7 +86,7 @@ Los dos campos de condiciones admiten `null` (desconocido). El DTO conserva esos
 y agrega `puedePostular`, calculado únicamente como aceptación explícita y cupos conocidos > 0.
 Desconocido **no habilita**; no se convierte en una afirmación institucional ni consume cupos.
 Base y Bean Validation impiden IDs/títulos vacíos o demasiado largos y cupos negativos.
-No hay endpoints de escritura en esta etapa.
+No hay endpoints de escritura.
 
 | Método y ruta | Respuesta |
 |---|---|
@@ -139,12 +139,12 @@ También puede arrancarse con `java -jar build/libs/catalogo-service-0.0.1-SNAPS
 Comprueba 200, 404 y JSON con condiciones desconocidas; **no comprueba migraciones,
 persistencia, socket HTTP ni una conexión real**. Informe: `build/reports/tests/test/index.html`.
 
-### PostgreSQL real: ejecución explícita pendiente
+### PostgreSQL real: ejecución explícita separada
 
 Usar **la base de pruebas dedicada**, vacía inicialmente, en una terminal con las tres variables:
 
 ```powershell
-$env:CATALOGO_DB_URL = 'jdbc:postgresql://127.0.0.1:5432/appcimuc_catalogo_test'
+$env:CATALOGO_DB_URL = "jdbc:postgresql://127.0.0.1:$($c.CATALOGO_DB_PORT)/appcimuc_catalogo_test"
 .\gradlew.bat postgresTest --rerun-tasks --console=plain
 ```
 
@@ -154,28 +154,26 @@ tres filas exactas, JPA/HTTP de los tres proyectos y 404. Fallan sin infraestruc
 No borran ni reinicializan datos. Informe: `build/reports/tests/postgresTest/index.html`.
 No ejecutarlas en una base compartida o modificada: esperan los tres ejemplos iniciales.
 
-### Control manual de reinicio (pendiente)
+### Cobertura y evidencia vigente
 
-1. Arrancar contra `appcimuc_catalogo_test`, consultar los tres IDs y registrar historial Flyway.
-2. Solo en esa base ficticia, con cliente SQL, ejecutar y confirmar:
-   `UPDATE proyecto_referencia SET titulo = 'Eficiencia de procesos - prueba reinicio' WHERE id = 'proy-energia';`
-3. Verificar que GET devuelve ese título; detener el servicio con Ctrl+C y arrancarlo otra vez
-   con las mismas variables. GET debe conservar el título modificado, los cupos y las tres filas.
-   Flyway debe mantener dos migraciones exitosas, sin nueva carga inicial.
-4. Para comprobar también reinicio de PostgreSQL, reiniciarlo conservando su directorio de datos
-   y repetir el arranque/consulta. No eliminar bases, volúmenes ni directorios.
-5. Reponer el título sintético con SQL:
-   `UPDATE proyecto_referencia SET titulo = 'Eficiencia de procesos' WHERE id = 'proy-energia';`
+```powershell
+.\gradlew.bat test jacocoTestReport jacocoTestCoverageVerification --console=plain
+```
 
-La modificación testigo distingue conservar datos de volver a insertar valores iniciales idénticos.
-Registrar respuestas y comandos sin contraseñas. Esta comprobación no queda acreditada por los mocks.
+Resultado acreditado: **13 pruebas, 0 fallos/errores/omitidas**; JaCoCo 0.8.13:
+**27/31 líneas = 87,10%**, 6/6 ramas = 100%. Pasa el umbral de **80% de líneas**.
+Se excluye solo el arranque Spring `*Application*`; no es cobertura visual de Android.
+`postgresTest` y CRUD manual no entran en este reporte.
+Para forzar una ejecución nueva, añadir `--rerun-tasks`; `--offline` exige caché previa.
 
-## Resultado de esta etapa
+Reportes generados: `build/reports/jacoco/test/{html/index.html,jacocoTestReport.xml}`.
+[Verificación vigente y copias XML](../../docs/validacion/cierre-release/Postretiro-verificacion.md).
+[Persistencia y PostgreSQL: informe histórico](VERIFICACION_POSTGRESQL.md).
 
-- Compilación/JAR y **13 casos aprobados** mediante wrapper, con Java 21.0.11; sin cambios Android.
-- PostgreSQL local no detectado en 5432; sin variables de conexión alternativas.
-  Docker CLI existe, pero su motor no responde. No se instaló ni arrancó infraestructura.
-- **Migraciones, pruebas PostgreSQL y conservación tras reinicios no ejecutadas**.
-  Se preparó su configuración y procedimiento, no se declara persistencia probada.
-- Siguiente paso: preparar PostgreSQL local, ejecutar `postgresTest` y el control de reinicio.
-  Participación y Retrofit quedan para etapas posteriores.
+## Integración y límites
+
+- Iniciar este servicio antes de crear postulaciones en Participación; no descuenta cupos.
+- Android habla con Participación mediante `10.0.2.2:8082`; la conexión entre servicios usa
+  `127.0.0.1:8081`. [Arranque del sistema](../../README.md#backends-locales).
+- No hay API externa implementada; el requisito de API externa mediante Retrofit sigue
+  pendiente. Estos servicios propios no lo sustituyen ni acreditan EP4 completo.

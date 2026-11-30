@@ -1,22 +1,10 @@
-# Participación — etapa 4.1
-
-## Actualización compatible — etapa 4.2
-
-El 400 de validación puede añadir `campos: {"nombre":"Completa este campo."}` manteniendo
-`codigo` y `mensaje`. El mapa se omite si está vacío; nunca contiene valores rechazados ni
-trazas. Ampliación autorizada y comprobada con 21 casos MVC, sin modificar reglas ni migraciones.
-El POST desde Android, los estados de envío y la comprobación GET/SQL se documentan en
-[el informe 4.2](../../docs/validacion/postulacion-remota-20261129/Informe.md), con base exclusiva
-de pruebas y limpieza de solo los dos UUID creados. Los resultados de 4.1 que siguen son históricos.
-
-Nota de revisión para publicación: el ejecutor `localFlowTest` de 4.1 comprueba que cada error
-tenga exactamente dos propiedades. Esa condición rechazaría un 400 válido con `campos`.
-No se reejecutó ese recorrido con el formato ampliado: queda pendiente adaptar el verificador,
-sin modificar el contrato compatible ni atribuirle un fallo observado en la integración Android.
+# Participación — AppCIMUC
 
 CRUD de **postulaciones académicas ficticias**, almacenadas localmente en PostgreSQL.
-No equivale a recepción o aceptación institucional de CIM UC. Sin autenticación, correos,
-archivos, integración Android ni API externa. Escucha únicamente en **127.0.0.1:8082**.
+No equivale a recepción o aceptación institucional de CIM UC. Android crea y gestiona
+solicitudes mediante Retrofit hacia este backend propio. Sin autenticación, correos,
+subida de archivos ni API externa. Escucha únicamente en **127.0.0.1:8082**.
+Equipo y responsabilidades: [README principal](../../README.md#integrantes).
 
 ## Requisitos y arquitectura
 
@@ -34,12 +22,12 @@ permanecen separados y sin cambios.
 
 ## Infraestructura y credenciales
 
-El Compose existente conserva su nombre para no cambiar recursos de Catálogo. Se añadió
-**otro servicio `participacion-postgres`**, PostgreSQL 17 (ejecutado **17.12**), puerto
+El Compose incluye un servicio independiente **`participacion-postgres`**, PostgreSQL 17, puerto
 **127.0.0.1:55433**, healthcheck y volumen `appcimuc-catalogo-local_participacion-pgdata`.
 No se reutiliza ni borra el volumen de Catálogo.
 
-Variables adicionales en `backend/.env`, ignorado por Git; ejemplos sin secretos en `.env.example`:
+Variables en `backend/.env`, ignorado por Git; plantilla sin secretos en
+[`../.env.example`](../.env.example). Copiar solo si no existe y completar todos los marcadores:
 
 | Variable Compose | Ejemplo / uso |
 |---|---|
@@ -53,6 +41,8 @@ Variables adicionales en `backend/.env`, ignorado por Git; ejemplos sin secretos
 Desde raíz, con `.env` completado sin sobrescribir credenciales existentes:
 
 ```powershell
+if (!(Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
+# Completar las contraseñas locales antes de ejecutar Compose.
 docker compose --env-file backend/.env -f backend/compose.yaml config --quiet
 docker compose --env-file backend/.env -f backend/compose.yaml up -d --wait participacion-postgres
 # Ejecutar explícitamente también si el volumen ya existe: initdb no vuelve a ejecutar scripts.
@@ -62,7 +52,7 @@ docker compose --env-file backend/.env -f backend/compose.yaml exec -T participa
 `init-participacion.sh` conecta como administrador a `postgres`, crea rol/bases si faltan
 y asigna propietarios de bases/esquemas. No elimina datos ni cambia contraseñas de roles ya
 existentes. Se ejecutó explícitamente sobre el volumen ya inicializado y fue idempotente.
-El usuario de aplicación tiene **NOSUPERUSER, NOCREATEDB, NOCREATEROLE**. No usar el administrador
+El rol creado por el script tiene **NOSUPERUSER, NOCREATEDB, NOCREATEROLE**. No usar el administrador
 para arrancar Spring. Cambiar `.env` no cambia automáticamente la contraseña de un rol existente.
 No usar `down -v`, prune, recreación destructiva ni borrar almacenamiento para probar reinicios.
 
@@ -85,11 +75,17 @@ $env:PARTICIPACION_DB_URL = "jdbc:postgresql://127.0.0.1:$($c.PARTICIPACION_DB_P
 $env:PARTICIPACION_TEST_DB_URL = "jdbc:postgresql://127.0.0.1:$($c.PARTICIPACION_DB_PORT)/$($c.PARTICIPACION_TEST_DB_NAME)"
 $env:PARTICIPACION_DB_USER = $c.PARTICIPACION_DB_USER
 $env:PARTICIPACION_DB_PASSWORD = $c.PARTICIPACION_DB_PASSWORD
-# Opcional: establecer CATALOGO_BASE_URL y los dos tiempos para cambiar los defaults.
+$env:CATALOGO_BASE_URL = $c.CATALOGO_BASE_URL
+# Tiempos opcionales: CATALOGO_CONNECT_TIMEOUT_MS y CATALOGO_READ_TIMEOUT_MS.
 .\gradlew.bat bootRun --console=plain
 ```
 
-Catálogo debe estar disponible en la URL configurada; se conserva su arranque/documentación actual.
+Catálogo debe estar disponible en la URL configurada para crear solicitudes; seguir su
+[README](../catalogo-service/README.md). Android en emulador usa `http://10.0.2.2:8082/`,
+no el loopback del dispositivo. Debug tiene esa URL por defecto; release requiere
+`-PparticipacionReleaseUrl=http://10.0.2.2:8082/` al construir y la firma configurada.
+La release acreditada está firmada y depende de los servicios locales activos:
+[APK y evidencia vigente](../../docs/validacion/cierre-release/Postretiro-verificacion.md).
 Alternativa: `java -jar build/libs/participacion-service-0.0.1-SNAPSHOT.jar`, con el mismo entorno.
 Flyway aplica `V1__crear_solicitud.sql` una sola vez; Hibernate **validate**, SQL init desactivado,
 Flyway clean desactivado. Sin create/create-drop/update ni solicitudes precargadas.
@@ -136,19 +132,20 @@ aceptación. Error uniforme, sin cuerpo remoto, datos personales ni trazas inter
 
 Códigos adicionales: ENTRADA_INVALIDA (400), SOLICITUD_NO_ENCONTRADA (404),
 PROYECTO_NO_ELEGIBLE (422), CATALOGO_NO_DISPONIBLE (503), ERROR_INTERNO (500).
+Un 400 de validación puede añadir `campos: {"nombre":"Completa este campo."}` manteniendo
+`codigo` y `mensaje`; el mapa se omite si está vacío y no incluye valores rechazados ni trazas.
 Sin autenticación: usar solo entorno académico aislado con información ficticia, no publicar la API.
 
 ## Pruebas ejecutables por Gradle
 
 ```powershell
 .\gradlew.bat build --console=plain
+.\gradlew.bat test jacocoTestReport jacocoTestCoverageVerification --console=plain
 # Con variables cargadas y PostgreSQL exclusivo preparado:
 .\gradlew.bat postgresTest --console=plain
-# Catálogo real en 8081; 8082 libre. Windows/PowerShell, lee ../.env:
-.\gradlew.bat localFlowTest --console=plain
 ```
 
-- `test`/`build`: **46 casos**, servicio con repositorio/Catálogo dobles, MVC con servicio doble,
+- `test`/`build`: **56 casos**, servicio con repositorio/Catálogo dobles, MVC con servicio doble,
   cliente RestClient contra servidor HTTP ficticio (incluido timeout). No son PostgreSQL/Catálogo reales.
   Cubre creación, límites/blancos/correo, rechazo de campos controlados, elegibilidad/desconocidos,
   400/422/503, consulta, orden de página, edición, cancelación, delete y versiones.
@@ -158,7 +155,11 @@ Sin autenticación: usar solo entorno académico aislado con información fictic
   fixture propia, cierra/reabre el contexto de servicio y verifica la fila; no llama a Catálogo.
   Ese reinicio de contexto no equivale por sí solo a reiniciar una JVM o el contenedor.
   Limpieza solo de UUID creados por los tests, cancelando antes de eliminar; no deleteAll/truncate.
-- `localFlowTest`: ejecutor PowerShell de HTTP real con **ambos microservicios**. No depende de
+- `localFlowTest`: ejecutor PowerShell de HTTP real con **ambos microservicios**, actualmente
+  **pendiente de adaptación**: exige exactamente dos propiedades por error y rechaza el 400
+  válido que incluye `campos` (`scripts/VerificarFlujoLocal.ps1:35`). No se recomienda ejecutarlo
+  como verificación vigente sin corregir antes esa comprobación; no es un defecto del contrato.
+  Requiere Catálogo real en 8081, 8082 libre y `.env` local. No depende de
   test ni repite la suite. Primero arranca contra base principal para migrar/consultar sin insertar;
   luego todo el CRUD destructivo usa **la base exclusiva *_test**. Bloquea si 8082 está ocupado.
   Reinicia solo sus JVM y `participacion-postgres`; no detiene Catálogo ni su PostgreSQL.
@@ -171,30 +172,23 @@ Informes: `build/reports/tests/test/`, `build/reports/tests/postgresTest/`,
 En otros sistemas ejecutar manualmente el mismo recorrido HTTP, manteniendo base exclusiva y
 el registro antes de reiniciar JVM/contenedor; no se probó el ejecutor PowerShell fuera de Windows.
 
-## Resultados reales — 2026-11-29
+## Cobertura y evidencia vigente
 
-- `build`: **BUILD SUCCESSFUL**, 8 s; 46 pruebas, cero fallos/errores/omitidas.
-- `postgresTest`: **BUILD SUCCESSFUL**, 11 s; 4 pruebas, cero fallos/errores/omitidas.
-- `localFlowTest`: **BUILD SUCCESSFUL**, 46 s; sin usar dobles para el recorrido de ambos servicios.
-  [Registro del recorrido final](validacion/flujo-real-20261129.json).
-- Solicitud ficticia final `a03d2d44-7fda-4e23-81aa-fb8d8278c85f`: POST 201/v0, detalle/página 200,
-  PUT 200/v1; versión vieja y borrado pendiente 409. **Antes de eliminar**, todos sus campos
-  permanecieron iguales tras JVM **22536→33664** y reinicio de PostgreSQL con mismo contenedor
-  `4826fdba465ecd9c87cd1af333121198c78c025c16857c247eaa3e23e12e9a4b` y volumen persistente.
-  Después PATCH 200/v2, GET aún 200 (historial), DELETE viejo 409, DELETE 204 y GET 404.
-- POST inválido 400, proyecto cerrado/inexistente 422; destino de Catálogo cerrado 503 sin fila
-  adicional. Cupos de proy-energia quedaron en 2. Catálogo real y contenedor anteriores intactos.
-- Flyway V1 exitosa en **ambas bases**; control SQL final: cero solicitudes en principal y pruebas.
-  Los dos PostgreSQL quedan healthy; Participación detenido, 8082 libre, Catálogo sigue en 8081.
-- Hubo fallos iniciales **en fixtures Mockito** (matchers null en parámetros Kotlin y reconfiguración
-  de un stub que lanzaba). Se corrigieron y ambas suites quedaron verdes. El primer localFlowTest
-  completó el recorrido, pero el ejecutor agotó timeout dejando la JVM hija abierta; se corrigió
-  el cierre de esa JVM propia y se repitió el recorrido con éxito. No se cambiaron migraciones aplicadas.
-- JAR SHA-256: `423E2698A85A61CDD56D6CE8FB42155EFEE4495F268FBECF24EA263B90F047A3`.
-- Diff y archivos nuevos revisados: sin eliminaciones inesperadas ni cambios en Android/Catálogo;
-  comprobaciones de whitespace sin errores (avisos LF/CRLF locales). Credenciales contrastadas
-  sin hallazgos en fuentes/evidencia publicables; `.env`, DevLog y builds continúan ignorados.
-  No se realizaron commits ni push.
-- No se midió cobertura: los conteos **no acreditan 80%**. No se probaron carga, fallos de disco,
-  reinstalación, recuperación de backups ni integración Android. No hay bloqueo actual para este alcance.
-  Autenticación, integración Android, archivos y API externa quedan fuera de esta etapa.
+Resultado acreditado: **56 pruebas, 0 fallos/errores/omitidas**; JaCoCo 0.8.13:
+**133/135 líneas = 98,52%**, 56/74 ramas = 75,68%. Pasa el umbral **80% de líneas**,
+no un 80% de ramas. Se excluye solo el arranque Spring `*Application*`;
+`postgresTest`, `localFlowTest` y CRUD manual no entran en este reporte.
+Para forzar una ejecución futura, añadir `--rerun-tasks`; `--offline` requiere caché previa.
+
+Reportes generados: `build/reports/jacoco/test/{html/index.html,jacocoTestReport.xml}`.
+[Verificación vigente: XML, firma y CRUD completo release con GET/SQL](../../docs/validacion/cierre-release/Postretiro-verificacion.md).
+Los registros históricos se conservan en [validacion/flujo-real-20261129.json](validacion/flujo-real-20261129.json)
+y en el [archivo de documentación anterior](../../docs/validacion/readme-historicos-20261130/Indice.md).
+
+## Límites
+
+- Contacto y aportes Android son simulados; el respaldo SAF es local y no se sube.
+- No hay autenticación, idempotencia ni exposición pública segura; usar únicamente datos ficticios.
+- El catálogo visual Android es local, distinto del servicio Catálogo consultado para validar.
+- **Actualmente no hay API externa. El requisito de consumir una API externa mediante Retrofit
+  está pendiente; el backend propio no lo sustituye. No se declara EP4 completo.**

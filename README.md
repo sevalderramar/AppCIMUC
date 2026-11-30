@@ -2,20 +2,41 @@
 
 Aplicación Android para explorar proyectos, capacidades de investigación y desarrollo e integrantes del Centro UC de Innovación en Madera (CIM UC).
 
-Permite buscar contenidos, consultar sus relaciones y completar solicitudes simuladas de contacto, participación y aporte de información.
+Permite buscar contenidos y consultar sus relaciones. Las postulaciones se registran en un backend académico local (Spring Boot + PostgreSQL) y pueden consultarse, editarse, cancelarse y eliminarse desde la app; el contacto y los aportes de información son simulados.
 
 El proyecto corresponde a un MVP académico desarrollado para la asignatura **DSY1105 · Desarrollo de Aplicaciones Móviles**. Utiliza datos sintéticos y no realiza trámites ni envíos a sistemas institucionales.
 
-> **Actualización 4.3 (2026-11-29):** postulación debug usa el backend académico local
-> y ahora permite consultar, editar, cancelar y eliminar solicitudes. Los apartados históricos
-> que describen postulación solo simulada/sin servidor corresponden al MVP anterior;
-> contacto y aportes sí siguen simulados. Ver [alcance y evidencia 4.3](docs/validacion/crud-android-20261129/Informe.md).
+> **Alcance actual:** sin API externa. El consumo de una API externa mediante Retrofit
+> sigue pendiente; el backend propio no lo sustituye. No se declara cumplimiento completo de EP4.
 
 ## Objetivo
 
 Facilitar el descubrimiento y consulta de información sobre proyectos y capacidades de innovación en madera mediante una experiencia móvil clara.
 
-La aplicación permite identificar proyectos de interés, conocer sus capacidades y equipo asociado y expresar interés en colaborar mediante formularios simulados.
+La aplicación permite identificar proyectos de interés, conocer sus capacidades y equipo asociado y expresar interés en colaborar mediante formularios: la postulación se registra en el backend local y el contacto y los aportes son simulados.
+
+## Integrantes
+
+| Integrante | Responsabilidad confirmada |
+|---|---|
+| Sebastián Valderrama | Desarrollo de la aplicación y backend. |
+| Vicente Rodríguez | Diseño visual de la aplicación. |
+
+Estas responsabilidades no atribuyen contribuciones más específicas ni cambian la autoría del historial Git.
+
+## Qué es real y qué es simulado
+
+Verificado contra el código actual (`viewmodel/ParticipacionViewModel.kt`, `ContactoViewModel.kt`, `repository/*`).
+
+| Flujo | Estado | Detalle |
+|---|---|---|
+| Catálogo en la app (proyectos, capacidades, integrantes) | Local | Datos sintéticos en `CatalogoEjemplo.kt`; la app no consulta el servicio Catálogo. |
+| Postulación | **Real (backend local)** | `POST /api/v1/solicitudes` al servicio Participación, que valida el proyecto contra Catálogo y persiste en PostgreSQL. Datos ficticios; no envía correos, no implica aceptación y no descuenta cupos. |
+| Gestión de solicitudes | **Real (backend local)** | Listar, consultar, editar, cancelar y eliminar con control de versión. |
+| Contacto | Simulado | Validación, resumen y confirmación solo en memoria; no envía ni persiste datos. |
+| Aporte de información | Simulado | Validación y confirmación locales; no se envía al backend. |
+| Respaldo del aporte (SAF) | Local, no se sube | Solo se guarda URI y nombre en memoria; se lee un byte para comprobar acceso. |
+| Preferencias de filtros | Local | Preferences DataStore. |
 
 ## Funcionalidades
 
@@ -67,7 +88,18 @@ El formulario solicita:
 - Institución o universidad.
 - Motivación y competencias relevantes.
 
-La confirmación es simulada y no modifica los cupos ni incorpora integrantes al proyecto.
+La postulación se registra en el backend académico local (servicio Participación). No modifica los cupos ni incorpora integrantes al proyecto. Si se interrumpe el envío, el servidor podría haberla guardado y reintentar podría duplicarla (no hay idempotencia).
+
+### Gestión de solicitudes
+
+Desde **Detalle del proyecto → Consultar y gestionar solicitudes**:
+
+- Listado por proyecto, páginas de 20 y consulta por UUID.
+- Edición de nombre, correo, institución y motivación solo en estado PENDIENTE.
+- Cancelación con confirmación: conserva el registro como historial.
+- Eliminación definitiva con confirmación, solo en estado CANCELADA.
+- Control de versión optimista; ante un resultado incierto se exige volver a consultar.
+  No hay reenvío automático ni garantía de idempotencia.
 
 ### Aporte de información
 
@@ -80,6 +112,10 @@ El formulario solicita:
 - Fuente o respaldo opcional.
 
 La aplicación valida los campos y muestra una confirmación simulada. No realiza una evaluación institucional ni envía información al equipo del centro.
+
+El respaldo opcional permite seleccionar un PDF o imagen mediante SAF, reemplazarlo o quitar
+su selección. Solo mantiene URI/nombre en memoria y lee un byte para comprobar acceso;
+**no copia ni sube el contenido**, ni garantiza acceso después de terminar el proceso.
 
 ## Flujo de uso
 
@@ -114,12 +150,31 @@ Los documentos de demostración se encuentran en:
 
 ## Arquitectura
 
+### Sistema
+
+```text
+App Android (MVVM, Compose)
+ └─ HTTP (debug/release en emulador: 10.0.2.2:8082) ─▶ Participación (Spring Boot, 127.0.0.1:8082) ─▶ PostgreSQL
+                                                           └─ HTTP ─▶ Catálogo (Spring Boot, 127.0.0.1:8081) ─▶ PostgreSQL
+```
+
+| Componente | Ubicación | Puerto / destino |
+|---|---|---|
+| App Android | `app/` | Emulador; host de la PC visto como `10.0.2.2` |
+| Catálogo | `backend/catalogo-service/` | `127.0.0.1:8081` |
+| Participación | `backend/participacion-service/` | `127.0.0.1:8082`; consulta Catálogo en `CATALOGO_BASE_URL` (por defecto `http://127.0.0.1:8081`) |
+| PostgreSQL 17 | `backend/compose.yaml` | Bases separadas por servicio; puertos locales por defecto 55432 / 55433 |
+
+Ambos servicios escuchan solo en `127.0.0.1`; no están preparados para exposición pública.
+
+### Aplicación Android
+
 La aplicación utiliza una separación de responsabilidades basada en **MVVM**.
 
 | Capa | Responsabilidad |
 |---|---|
-| `model` | Define las entidades del catálogo, recursos y preferencias. |
-| `repository` | Proporciona datos, resuelve relaciones y administra el acceso a DataStore. |
+| `model` | Define catálogo, solicitudes, recursos y preferencias. |
+| `repository` | Resuelve datos locales, DataStore, SAF y acceso HTTP al backend propio mediante Retrofit. |
 | `viewmodel` | Gestiona el estado, las búsquedas, los filtros, las validaciones y los formularios. |
 | `ui` | Representa el estado mediante Jetpack Compose y comunica acciones mediante callbacks. |
 
@@ -135,6 +190,25 @@ El flujo de interacción es:
 
 El estado de pantalla se expone mediante `StateFlow`.
 
+También existe `SolicitudesViewModel` para la gestión remota de solicitudes.
+
+## Endpoints
+
+### Propios
+
+| Servicio | Método y ruta | Uso |
+|---|---|---|
+| Catálogo | `GET /api/v1/proyectos/{id}` | Referencia de proyecto; la usa Participación para validar elegibilidad |
+| Participación | `POST /api/v1/solicitudes` | Crear postulación (201 + `Location`) |
+| Participación | `GET /api/v1/solicitudes?proyectoId=&page=&size=` | Listar (por defecto `page=0`, `size=20`) |
+| Participación | `GET /api/v1/solicitudes/{id}` | Consultar |
+| Participación | `PUT /api/v1/solicitudes/{id}` | Editar (requiere `version`) |
+| Participación | `PATCH /api/v1/solicitudes/{id}/estado` | Cancelar (`CANCELADA` + `version`) |
+| Participación | `DELETE /api/v1/solicitudes/{id}?version=` | Eliminar (204) |
+
+Participación devuelve errores `{codigo, mensaje}` y puede añadir `campos` en un 400 de
+validación. Maneja 400, 404, 405, 409, 415, 422, 500 y 503 (Catálogo no disponible).
+
 ## Estado y persistencia
 
 La aplicación distingue entre estado temporal, restaurable y persistente.
@@ -146,6 +220,7 @@ La aplicación distingue entre estado temporal, restaurable y persistente.
 | Posición de los listados | Estado de interfaz restaurable | Mantiene el contexto de exploración según el ciclo de vida de la pantalla. |
 | Preferencias de filtros | Preferences DataStore | Conserva la preferencia y los filtros habilitados entre aperturas. |
 | Borradores de formularios | ViewModel en memoria | Se conservan durante rotación, pero pueden perderse si termina el proceso. |
+| Solicitudes enviadas | PostgreSQL del servicio Participación | Persisten en el backend; no se almacenan en DataStore. |
 
 ### Recordar filtros de proyectos
 
@@ -186,6 +261,12 @@ AppCIMUC/
 │           ├── raw/
 │           └── values/
 ├── docs/
+├── backend/
+│   ├── .env.example
+│   ├── compose.yaml
+│   ├── postgres/
+│   ├── catalogo-service/
+│   └── participacion-service/
 ├── gradle/
 ├── build.gradle.kts
 ├── settings.gradle.kts
@@ -203,11 +284,14 @@ AppCIMUC/
 | Componentes visuales | Material 3 |
 | Android Gradle Plugin | 8.7.3 |
 | Gradle Wrapper | 8.9 |
-| Java / JVM | 17 |
+| Objetivo Java / JVM Android | 17 |
 | Compose BOM | 2024.12.01 |
 | Navigation Compose | 2.8.5 |
 | Lifecycle ViewModel Compose | 2.8.7 |
 | Preferences DataStore | 1.1.1 |
+| Retrofit / Gson | 2.11.0 |
+| JaCoCo | 0.8.13 |
+| Backends | Spring Boot 3.5.16, Kotlin 2.0.21, Java 21, Flyway, PostgreSQL 17 |
 | Android mínimo | API 24 · Android 7.0 |
 | compileSdk | 35 |
 | targetSdk | 35 |
@@ -217,12 +301,18 @@ AppCIMUC/
 ## Requisitos de ejecución
 
 - Android Studio compatible con la configuración del proyecto.
-- JDK 17.
+- JDK 17 para Gradle Android o JDK 21 (usado en la verificación); los backends requieren JDK 21.
 - Android SDK Platform 35.
-- Dispositivo o emulador con Android 7.0 o superior.
+- Emulador Android 7.0 o superior para el flujo completo; la conexión actual al backend usa `10.0.2.2`.
 - Conexión a internet para descargar Gradle y dependencias durante la configuración inicial.
 
-Las funciones actuales utilizan datos y recursos locales y no requieren un servidor.
+El catálogo, el contacto y los aportes funcionan sin servidor. Las postulaciones y su gestión requieren los backends locales activos.
+
+Para los backends:
+
+- JDK 21 (toolchain de Gradle; cada servicio trae su wrapper Gradle 8.9).
+- Docker con Compose para PostgreSQL 17 (`backend/compose.yaml`), o un PostgreSQL propio con bases dedicadas.
+- Archivo `backend/.env` creado desde `backend/.env.example` (ignorado por Git; sin contraseñas en el repositorio).
 
 ## Instalación y ejecución
 
@@ -235,11 +325,81 @@ Las funciones actuales utilizan datos y recursos locales y no requieren un servi
    ```
 
 2. Abrir la carpeta `AppCIMUC` en Android Studio.
-3. Configurar el JDK de Gradle en Java 17.
+3. Configurar el JDK de Gradle (17 o 21 para Android; 21 para los servicios independientes).
 4. Sincronizar el proyecto.
 5. Instalar los componentes del SDK solicitados.
-6. Seleccionar un emulador o dispositivo físico.
+6. Seleccionar un emulador para verificar también postulaciones y CRUD.
 7. Ejecutar la configuración `app`.
+
+### Backends locales
+
+Detalle completo, variables y preparación de bases en
+[`backend/catalogo-service/README.md`](backend/catalogo-service/README.md) y
+[`backend/participacion-service/README.md`](backend/participacion-service/README.md). Resumen (PowerShell, desde la raíz):
+
+```powershell
+# Preparar solo si no existe; después completar TODOS los marcadores de contraseña locales.
+if (!(Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
+# No usar los marcadores de .example como contraseñas.
+docker compose --env-file backend/.env -f backend/compose.yaml config --quiet
+docker compose --env-file backend/.env -f backend/compose.yaml up -d --wait
+```
+
+En una terminal nueva **desde la raíz**, iniciar Catálogo:
+
+```powershell
+$c = ConvertFrom-StringData (Get-Content backend/.env -Raw -Encoding UTF8)
+$env:CATALOGO_DB_URL = "jdbc:postgresql://127.0.0.1:$($c.CATALOGO_DB_PORT)/$($c.POSTGRES_DB)"
+$env:CATALOGO_DB_USER = $c.CATALOGO_DB_USER
+$env:CATALOGO_DB_PASSWORD = $c.CATALOGO_DB_PASSWORD
+.\backend\catalogo-service\gradlew.bat -p backend/catalogo-service bootRun --console=plain
+```
+
+En otra terminal **desde la raíz**, iniciar Participación:
+
+```powershell
+$c = ConvertFrom-StringData (Get-Content backend/.env -Raw -Encoding UTF8)
+$env:PARTICIPACION_DB_URL = "jdbc:postgresql://127.0.0.1:$($c.PARTICIPACION_DB_PORT)/$($c.PARTICIPACION_DB_NAME)"
+$env:PARTICIPACION_DB_USER = $c.PARTICIPACION_DB_USER
+$env:PARTICIPACION_DB_PASSWORD = $c.PARTICIPACION_DB_PASSWORD
+$env:CATALOGO_BASE_URL = $c.CATALOGO_BASE_URL
+.\backend\participacion-service\gradlew.bat -p backend/participacion-service bootRun --console=plain
+```
+
+`.env` no se carga automáticamente en Spring. La plantilla usa Catálogo en
+`appcimuc_catalogo_test` y Participación en `appcimuc_participacion`, con otra base
+`appcimuc_participacion_test` exclusiva para pruebas. Puertos PostgreSQL por defecto
+55432/55433. Para reproducir el CRUD ficticio aislado, sustituir en la URL de Participación
+`PARTICIPACION_DB_NAME` por `PARTICIPACION_TEST_DB_NAME`.
+
+No publicar `.env` ni imprimir contraseñas. Los scripts inicializan volúmenes nuevos; cambiar
+`.env` no actualiza contraseñas de roles existentes. No borrar volúmenes para solucionar
+credenciales. Comprobar puertos libres y detener solo procesos propios con Ctrl+C.
+
+### Android debug
+
+```powershell
+.\gradlew.bat :app:assembleDebug
+# URL por defecto http://10.0.2.2:8082/; solo se acepta 10.0.2.2 o 127.0.0.1:
+.\gradlew.bat :app:assembleDebug -PparticipacionBaseUrl=http://10.0.2.2:8082/
+```
+
+Debug permite texto plano solo hacia `10.0.2.2` y `127.0.0.1` (`app/src/debug/res/xml/red_local_debug.xml`).
+
+### Android release (evaluación en emulador)
+
+```powershell
+.\gradlew.bat :app:assembleRelease -PparticipacionReleaseUrl=http://10.0.2.2:8082/
+# Salida: app/build/outputs/apk/release/app-release.apk
+```
+
+- `participacionReleaseUrl`: solo `http(s)://10.0.2.2`, sin credenciales ni query y terminada en `/`. Sin valor por
+  defecto: si se omite, las solicitudes fallan de forma controlada sin red.
+- Release permite texto plano solo hacia `10.0.2.2` (`app/src/release/res/xml/red_release_emulador.xml`).
+- Requiere la firma configurada (ver [Firma release](#firma-release-sin-secretos)).
+- Release y debug comparten `applicationId`, pero tienen firmas distintas y no pueden
+  actualizarse entre sí. Usar un emulador aislado para release; no desinstalar ni borrar datos
+  sin autorización. Las actualizaciones con la misma firma admiten `adb install -r`.
 
 ### Dispositivo físico
 
@@ -249,6 +409,9 @@ Puede utilizarse:
 
 - Conexión USB, autorizando el computador desde el teléfono.
 - Depuración inalámbrica, si el dispositivo la admite.
+
+La versión actual no está verificada en dispositivo físico. Las postulaciones no funcionarían sin cambios: las URL
+aceptadas apuntan al host del emulador.
 
 ## Compilación
 
@@ -284,35 +447,48 @@ El informe se genera en:
 
 ## Pruebas
 
-Etapa 4.2: [postulación Android con Retrofit al backend local — recorrido real, GET/SQL, reintento y limpieza](docs/validacion/postulacion-remota-20261129/Informe.md). Solo debug y datos ficticios; contacto/aporte siguen simulados y no hay garantía de idempotencia.
+Evidencia vigente: [pruebas, cobertura, firma y CRUD de la release](docs/validacion/cierre-release/Postretiro-verificacion.md).
+Incluye creación, listado, consulta, edición, cancelación y eliminación mediante UI, contraste
+GET/SQL, limpieza exclusiva de la solicitud ficticia y cupos intactos. Las pruebas JVM,
+compilación y análisis estático no sustituyen la verificación de interacción.
 
-Cierre técnico EP3: [posición corregida, transición existente y pendientes táctiles/SAF](docs/validacion/ep3-cierre/Informe.md). Incluye evidencia nueva y límites; no declara EP3 al 100% ni cobertura del 80%.
+### Pruebas automatizadas y cobertura
 
-Etapa 3: [respaldo local opcional en aportes — API, verificaciones y límites](docs/validacion/respaldo/README.md). Selección mediante SAF, sin subida ni permisos generales de almacenamiento.
+JaCoCo 0.8.13 con umbral de **80% de líneas** en los tres módulos. Comandos (PowerShell):
 
-Diagnóstico acotado del buscador (2026-11-29): [resultado y control manual breve](docs/validacion/mvp11-emulador-20261129/DiagnosticoBuscador.md). Causa no aislada; sin cambios de producción y sin dispositivo conectado para reproducir en esta sesión.
+```powershell
+.\gradlew.bat :app:jacocoDebugUnitTestReport :app:jacocoDebugUnitTestCoverageVerification
+.\backend\catalogo-service\gradlew.bat -p backend/catalogo-service test jacocoTestReport jacocoTestCoverageVerification
+.\backend\participacion-service\gradlew.bat -p backend/participacion-service test jacocoTestReport jacocoTestCoverageVerification
+```
 
-Los casos y evidencias disponibles se encuentran en:
+`postgresTest` y `localFlowTest` son tareas separadas (requieren PostgreSQL) y no entran en la cobertura.
+Informes: `app/build/reports/jacoco/jacocoDebugUnitTestReport/` y `backend/*/build/reports/jacoco/test/`.
 
-[Pruebas del MVP](docs/PRUEBAS_MVP.md)
+**Resultados acreditados de las fuentes actuales (2026-11-30):** suites completas
+ejecutadas con `--rerun-tasks`, sin filtros; 138 pruebas, 0 fallos/errores/omitidas.
 
-Las verificaciones contemplan:
+| Módulo | Suites / pruebas | Líneas | Ramas | Umbral 80% LINE |
+|---|---|---|---|---|
+| Android (alcance lógico JVM debug) | 10 / 69 | 802/857 = **93,58%** | 577/753 = 76,63% | Pasó |
+| Catálogo | 3 / 13 | 27/31 = **87,10%** | 6/6 = 100% | Pasó |
+| Participación | 4 / 56 | 133/135 = **98,52%** | 56/74 = 75,68% | Pasó |
+| **Total, suma de contadores** | **17 / 138** | **962/1023 = 94,04%** | **639/833 = 76,71%** | **3/3 pasan** |
 
-- Búsqueda y combinación de filtros.
-- Resultados vacíos y limpieza.
-- Consulta de fichas y relaciones.
-- Visualización de recursos.
-- Validaciones de formularios.
-- Edición desde el resumen de contacto.
-- Confirmaciones simuladas.
-- Prevención de envíos duplicados.
-- Adaptación de ventanas al teclado.
-- Rotación y conservación del estado.
-- Preferencias guardadas con DataStore.
+Sin umbral de ramas; CRUD manual release no incluido en la medición JVM.
+[Comandos, XML, logs y límites actuales](docs/validacion/cierre-release/Postretiro-verificacion.md).
 
-El registro del 21 de octubre de 2026 documenta compilación, análisis estático, comprobaciones de lógica y apertura en un dispositivo Android. También identifica recorridos de interfaz pendientes de ejecución.
+Se supera el 80% de **líneas del alcance lógico documentado**, con exclusiones justificadas;
+no es cobertura visual ni una afirmación del 80% de ramas. El historial de métricas se conserva
+en [ESTADO.md](docs/validacion/cobertura/ESTADO.md). Para forzar una nueva ejecución futura,
+añadir `--rerun-tasks`; `--offline` requiere dependencias previamente descargadas.
 
-La compilación y el análisis estático no sustituyen las pruebas de interacción en dispositivo.
+**Incluye:** ViewModels, UiState y validaciones, filtros y restauración, preferencias, repositorios, cliente HTTP,
+modelos y DTO (Android); servicios, controladores, manejadores de error, cliente HTTP, modelos y DTO (backends).
+
+**Excluye:** código generado (`R`, `BuildConfig`, `ComposableSingletons`), `MainActivity`, tema, pantallas Compose
+declarativas (su lógica no visual se movió a `viewmodel`/`repository`) y clases `*Application` de Spring.
+`ui/navigation/Routes` sigue medido. Son pruebas JVM: no hay pruebas instrumentadas (`androidTest`).
 
 ## Diseño
 
@@ -337,130 +513,62 @@ Sus licencias se encuentran en:
 
 `app/src/main/assets/licenses/`
 
+## Firma release sin secretos
+
+- Credenciales en `keystore.properties` (raíz, ignorado por Git) a partir de
+  [`keystore.properties.example`](keystore.properties.example), o variables `APPCIMUC_STORE_FILE`,
+  `APPCIMUC_STORE_PASSWORD`, `APPCIMUC_KEY_ALIAS` y `APPCIMUC_KEY_PASSWORD`.
+- En Windows, `storeFile` debe usar `/` (en `.properties`, `\` es carácter de escape).
+- `.gitignore` cubre `*.jks`, `*.keystore` y `keystore.properties`. El keystore se guarda fuera del repositorio.
+- Si faltan datos, `verificarFirmaRelease` detiene solo el release con un mensaje que no muestra valores; debug no se ve afectado.
+- Verificar con `apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk`.
+- **Límite:** la APK release solo funciona con los backends activos en la PC y en un emulador (`10.0.2.2`).
+
+La release acreditada tiene firma v2 válida (un firmante) y SHA-256:
+
+```text
+f0f0c1d000147fb9debe376b29a143a35c0e528d85cdc2ad65ac33a31ac9996e
+```
+
+Es una salida local generada, no un archivo versionado. Comprobar una APK nueva con:
+
+```powershell
+Get-FileHash app/build/outputs/apk/release/app-release.apk -Algorithm SHA256
+# Usar apksigner.bat de una versión instalada del Android SDK Build Tools:
+& "$env:LOCALAPPDATA/Android/Sdk/build-tools/36.0.0/apksigner.bat" verify --verbose --print-certs app/build/outputs/apk/release/app-release.apk
+```
+
+La ruta de SDK/Build Tools debe ajustarse a la instalación local. Huella del certificado,
+identidad de la APK instalada y resultados en el [informe vigente](docs/validacion/cierre-release/Postretiro-verificacion.md).
+
 ## Alcance y limitaciones
 
 - El catálogo utiliza información sintética para demostración.
 - La aplicación no reemplaza los canales institucionales del CIM UC.
 - No incluye autenticación ni registro de cuentas.
-- No envía correos ni solicitudes reales.
+- No envía correos ni solicitudes a sistemas institucionales.
 - No ejecuta evaluaciones administrativas.
-- No almacena permanentemente contactos, postulaciones o aportes.
-- No utiliza bases de datos ni servicios productivos.
+- Las postulaciones se guardan en PostgreSQL local con datos ficticios; los contactos y aportes no se almacenan.
+- No utiliza servicios productivos; las bases y los servicios son locales y académicos.
 - Las fotografías de proyectos son opcionales; la muestra asigna dos JPG ilustrativos a Materiales reciclados y Eficiencia de procesos. Ambos recursos están incluidos en el repositorio y no documentan proyectos reales de CIM UC.
-- La cobertura completa de interacción y adaptación visual requiere finalizar las pruebas pendientes.
+- La cobertura completa de interacción y adaptación visual no está acreditada; ver límites en el informe vigente.
 
-## Etapa 4.3 — gestión remota de solicitudes en Android
+### Límites conocidos
 
-### Realizado
+- **API externa mediante Retrofit pendiente; el backend propio no sustituye este requisito.
+  No se declara cumplimiento completo de EP4.**
+- SAF: no se verificó en dispositivo el fallo de lectura (cubierto por pruebas JVM).
+- No se probó en tiempo de ejecución que release bloquee el texto plano hacia otros hosts; solo se revisó la configuración compilada.
+- Sin minify/R8 y con `allowBackup="true"`.
+- Postulaciones sin idempotencia: reintentar tras una interrupción podría duplicar la solicitud.
+- La APK release depende de backends activos en la PC vía `10.0.2.2`; no está verificada en teléfono físico.
 
-- Acceso **Detalle del proyecto → Consultar y gestionar solicitudes**, también para proyectos
-  sin cupos: consultar historial no requiere poder crear otra postulación.
-- Listado filtrado por proyecto, páginas de 20, actualizar/reintentar manualmente y detalle por UUID.
-- Edición de nombre/correo/institución/motivación solo en PENDIENTE, sin cambiar proyecto.
-- Cancelación con confirmación: conserva historial; eliminación física con segunda confirmación,
-  solo en CANCELADA. Ambas envían la versión consultada; nunca borran un listado completo.
-- Errores por campo, 404, conflictos 409 y resultados inciertos. En estos últimos se conserva
-  el borrador pero se bloquean escrituras hasta consultar de nuevo; esa consulta advierte
-  que descarta cambios locales. Sin reenvío automático ni promesa de idempotencia.
-- UI → `SolicitudesViewModel` (StateFlow, propietario de la ruta) →
-  `GestionSolicitudesRemotasRepository` → Retrofit → Participación/PostgreSQL → DTO → UI.
-  El UUID, estado, fechas y versión vienen del servidor; solo un resultado válido confirma éxito.
-- Sin dependencias ni versiones nuevas, cambios de backend o persistencia personal Android.
-  El borrador vive en memoria y no se garantiza recuperación tras muerte del proceso.
+## Evidencias y antecedentes
 
-### Comprobado
+- [Verificación vigente: pruebas, cobertura, firma y CRUD release](docs/validacion/cierre-release/Postretiro-verificacion.md).
+- [Historial de mediciones y alcance de cobertura](docs/validacion/cobertura/ESTADO.md).
+- [Casos y resultados históricos del MVP](docs/PRUEBAS_MVP.md).
+- [Documentación anterior de los README, conservada para trazabilidad](docs/validacion/readme-historicos-20261130/Indice.md).
 
-- `assembleDebug` y `lintDebug`: correctos; lint **0 errores / 9 advertencias existentes**.
-- **30 pruebas JVM aprobadas**: 17 nuevas (9 repositorio, 8 VM) y 13 de regresión del POST
-  porque se amplió su interfaz Retrofit compartida. No son cobertura del 80%.
-- Emulador: listado/detalle, PUT, conflicto de versión, consulta de recuperación, PATCH,
-  descarte de ambas confirmaciones, DELETE y listado vacío. Contrastados por GET/SQL.
-  Solo una fixture propia en `appcimuc_participacion_test`, creada por HTTP para esta prueba;
-  creación desde Android se conserva acreditada por 4.2, sin repetir ese recorrido.
-- Evidencia, UUID, secuencia de versiones, comandos y límites:
-  [Informe 4.3](docs/validacion/crud-android-20261129/Informe.md).
-
-### Pendiente
-
-- Cobertura del **80% no acreditada**. Parámetros de paginación y fallos HTTP/transporte
-  tienen comprobaciones JVM; no se ensayaron múltiples páginas con más de 20 filas en emulador.
-- No se repitieron pruebas de IME/fuente ampliada/horizontal, SAF, auditorías anteriores ni suites
-  backend. No hay autenticación: usar solo entorno académico local y datos ficticios.
-- Arranque de los servicios: reutilizar las instrucciones de [4.2](docs/validacion/postulacion-remota-20261129/Informe.md#conexión-y-arranque),
-  comprobando puertos y base de pruebas. No reiniciar PostgreSQL ni usar el ejecutor destructivo de 4.1.
-
-## Etapa 4.4 — Bibliografía externa · Crossref
-
-### Realizado
-
-- Acceso desde **Explorar → Bibliografía externa · Crossref**, sin alterar catálogo, filtros,
-  contacto, aportes ni gestión de solicitudes de 4.3.
-- Consulta pública HTTPS fija: `GET https://api.crossref.org/works` con
-  `query.title=cross laminated timber`, `rows=5`, `select=DOI,title,published`.
-  Sin credenciales, buscador, paginación, backend, persistencia ni dependencias nuevas.
-- Hasta cinco referencias con título, año disponible, fuente Crossref y DOI disponible.
-  El enlace se construye únicamente sobre `https://doi.org/`; no se confía en URLs arbitrarias.
-  Ausencia de aplicación compatible/bloqueo del sistema se comunica sin cerrar la app.
-- Aviso explícito de referencias externas, sin afiliación ni selección institucional CIM UC.
-  No se solicitan ni reproducen resúmenes/textos completos. El aviso de contenido sintético del
-  contenedor se conserva por defecto en las pantallas anteriores, pero no se aplica a bibliografía real.
-- Estados de carga/resultados/vacío/error, campos opcionales tolerados y respuesta malformada
-  diferenciada de `items: []`. Una consulta inicial por VM; resultados en memoria al rotar.
-- Repositorio compartido por proceso: una petición simultánea y al menos un segundo después
-  de finalizar antes de otra. Respeta `Retry-After` en segundos o fecha HTTP; 429 sin valor válido
-  espera 60 segundos. La UI muestra contador y fecha/hora estimada, bloqueando el botón hasta
-  vencer la espera. **Nunca reintenta automáticamente**, tampoco al recuperar red.
-
-### Comprobado
-
-- Compilación y lint correctos: **0 errores / 9 advertencias existentes**.
-- **21 pruebas nuevas aprobadas**: 13 repositorio/conversión/HTTP/frecuencia, 5 VM y 3 de apertura
-  mediante lanzador doble. Solo se ejecutaron estas clases; no se repitieron suites previas.
-- Android real en emulador: cinco referencias, años opcionales, carga del reintento observada,
-  desconexión controlada, error persistente tras restaurar red y éxito solo al tocar Reintentar.
-  Resultados conservados al rotar con red deshabilitada; ajustes originales restaurados.
-- Abrir DOI lanzó Chrome con HTTPS; su configuración inicial impidió acreditar la página editorial.
-  No se aceptaron condiciones ni se añadieron cuentas/cambiaron preferencias del navegador.
-- Evidencia y límites: [Informe 4.4](docs/validacion/bibliografia-externa-20261129/Informe.md).
-
-### Pendiente y defensa
-
-- Completar la apertura hasta la página del DOI con un navegador ya configurado por el usuario.
-- 429/Retry-After, vacío, JSON malformado y ausencia de manejador se verificaron con dobles JVM,
-  no provocando esos escenarios contra Crossref real ni retirando aplicaciones del emulador.
-- **Cobertura del 80% no acreditada**. Sin prueba de muerte de proceso ni persistencia prometida.
-- Flujo oral: acción en Explorar → ruta/VM → repositorio limita y consulta → Gson conserva tipos
-  JSON → conversión de metadatos → UiState/StateFlow → Compose. El contador habilita el botón;
-  solo la pulsación manual produce otro GET. Los DOI salen al navegador, no al backend local.
-
-## Etapa 4.5 — diagnóstico inicial de cobertura
-
-- Realizado: revisión acotada de configuración y pruebas de Android, Catálogo y Participación.
-- Comprobado: los tres listados de tareas Gradle offline terminaron correctamente; no hay
-  herramienta de cobertura configurada. No se ejecutaron tests, servicios ni emuladores.
-- Pendiente: autorizar JaCoCo y obtener una línea base por módulo; **80% no medido/no acreditado**.
-  [Estado, comandos y próximo paso](docs/validacion/cobertura/ESTADO.md).
-
-### Etapa 4.5 — Paso A: medición inicial JaCoCo
-
-- Realizado: JaCoCo 0.8.12 (plugin Gradle `jacoco`) en `app`, Catálogo y Participación; solo `build.gradle.kts`.
-- Comprobado: Android 51 pruebas, Catálogo 13, Participación 47, sin fallos. Líneas/ramas:
-  Android 47,85%/34,98%; Catálogo 87,10%/100%; Participación 89,63%/74,32%; total 52,67%/37,19%.
-- Pendiente: Paso B (pruebas para brechas medidas). **80% no alcanzado en Android ni en total.**
-  [Comandos, exclusiones y límites](docs/validacion/cobertura/ESTADO.md).
-
-### Etapa 4.5 — Paso B: JaCoCo 0.8.13 y pruebas de brechas
-
-- Realizado: JaCoCo 0.8.13; 30 pruebas Android (preferencias, restauración, contacto, explorar) y 9 en
-  Participación (404/405/409/415/500 y rutas del controlador). Sin cambios de producción.
-- Comprobado: Android 81, Catálogo 13, Participación 56 pruebas, 0 fallos. Líneas: Android 73,37%,
-  Catálogo 87,10%, Participación 98,52%, total 76,09%.
-- Pendiente: decidir opción para Android (ver ESTADO.md); umbral `jacocoTestCoverageVerification` no agregado.
-
-### Etapa 4.5 — Opción C: extracción, exclusiones y umbral
-
-- Realizado: lógica no visual de Bibliografía, hojas de participación y respaldo SAF movida a
-  `viewmodel`/`repository`; 13 pruebas nuevas; excluidas solo las 3 pantallas que quedaron Compose puro.
-- Comprobado: 94/13/56 pruebas sin fallos. Líneas: Android 93,65% (76,35% sin exclusiones nuevas),
-  Catálogo 87,10%, Participación 98,52%. Umbral 80% LINE pasa y falla con mínimo 0,99.
-- Pendiente: verificación visual en emulador de las pantallas modificadas.
+Los informes históricos conservan sus fechas, APK y límites; no representan nuevas ejecuciones
+ni describen funciones retiradas como parte de la versión actual.
