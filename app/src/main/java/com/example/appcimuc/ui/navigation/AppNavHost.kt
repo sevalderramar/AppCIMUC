@@ -46,8 +46,6 @@ import com.example.appcimuc.viewmodel.TipoParticipacion
 import com.example.appcimuc.ui.ParticipacionModales
 import com.example.appcimuc.ui.SolicitudesScreen
 import com.example.appcimuc.viewmodel.SolicitudesViewModel
-import com.example.appcimuc.ui.BibliografiaScreen
-import com.example.appcimuc.viewmodel.BibliografiaViewModel
 
 @Composable
 fun AppNavHost() {
@@ -135,15 +133,8 @@ fun AppNavHost() {
                     onBack = onBack,
                     preferencias = preferencias,
                     onRecordarFiltros = mainViewModel::cambiarRecordarFiltros,
-                    onReintentarPreferencias = mainViewModel::reintentarPreferencias,
-                    onBibliografia = { abrirDetalle(Routes.BIBLIOGRAFIA) }
+                    onReintentarPreferencias = mainViewModel::reintentarPreferencias
                 )
-            }
-            composable(Routes.BIBLIOGRAFIA) { entry ->
-                val vm: BibliografiaViewModel = viewModel(viewModelStoreOwner = entry, factory = BibliografiaViewModel.factory)
-                val estado by vm.uiState.collectAsState()
-                LaunchedEffect(vm) { vm.iniciar() }
-                BibliografiaScreen(estado, vm::reintentar, onBack)
             }
             composable(Routes.PROYECTO, arguments = listOf(navArgument(Routes.ID) { type = NavType.StringType })) { entry ->
                 val id = entry.arguments?.getString(Routes.ID).orEmpty()

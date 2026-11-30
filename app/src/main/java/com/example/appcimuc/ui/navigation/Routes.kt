@@ -5,7 +5,6 @@ import android.net.Uri
 object Routes {
     const val INICIO = "inicio"
     const val EXPLORAR = "explorar"
-    const val BIBLIOGRAFIA = "bibliografia"
     const val ID = "id"
     const val PROYECTO = "proyecto/{id}"
     const val INTEGRANTE = "integrante/{id}"

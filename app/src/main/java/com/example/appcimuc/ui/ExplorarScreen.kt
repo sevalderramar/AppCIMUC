@@ -61,8 +61,7 @@ fun ExplorarScreen(
     onBack: () -> Unit,
     preferencias: PreferenciasFiltrosUiState = PreferenciasFiltrosUiState(),
     onRecordarFiltros: (Boolean) -> Unit = {},
-    onReintentarPreferencias: () -> Unit = {},
-    onBibliografia: (() -> Unit)? = null
+    onReintentarPreferencias: () -> Unit = {}
 ) {
     // rememberLazyGridState utiliza Saver: una posición independiente por tipo, restaurable
     // en la entrada de Navigation al regresar de detalle, cambiar de pestaña o rotar.
@@ -99,11 +98,6 @@ fun ExplorarScreen(
             ) {
                 item(key = "controles", span = { GridItemSpan(maxLineSpan) }) {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        onBibliografia?.let { abrir ->
-                            OutlinedButton(onClick = { ocultarTeclado(); abrir() }, modifier = Modifier.fillMaxWidth()) {
-                                Text("Bibliografía externa · Crossref")
-                            }
-                        }
                         ControlesExplorar(
                             estado = estado,
                             onTipo = { ocultarTeclado(); onTipo(it) },

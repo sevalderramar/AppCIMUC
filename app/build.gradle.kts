@@ -132,7 +132,7 @@ val exclusionesCobertura = listOf(
     "**/ui/DetalleProyectoScreenKt*", "**/ui/ExplorarScreenKt*", "**/ui/HomeScreenKt*",
     "**/ui/RecursoProyectoDialogKt*", "**/ui/SolicitudesScreenKt*",
     // Opción C (etapa 4.5): su lógica se extrajo a viewmodel/repository; quedan solo Compose.
-    "**/ui/BibliografiaScreenKt*", "**/ui/ParticipacionModalesKt*", "**/ui/RespaldoAporteSelectorKt*"
+    "**/ui/ParticipacionModalesKt*", "**/ui/RespaldoAporteSelectorKt*"
 )
 val clasesCobertura = files(
     fileTree(layout.buildDirectory.dir("tmp/kotlin-classes/debug")) { exclude(exclusionesCobertura) },
