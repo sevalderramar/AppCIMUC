@@ -361,3 +361,89 @@ Límites: sin verificación visual (sin emulador); la extracción se validó por
 El adaptador SAF, `abrirDoi` y `Routes` dependen de Android y siguen sin cubrir en JVM.
 
 Commit sugerido (no realizado): `refactor(cobertura): extrae logica no visual de UI, agrega pruebas y umbral JaCoCo 80%`.
+
+---
+
+# Etapa 4.6 — Commits y verificación del refactor en emulador (2026-11-29)
+
+## Commits
+
+Al iniciar, `git status` estaba **limpio**: todo el trabajo de 4.5 ya existía en un único commit
+`ab30cd13b8564c1e0003696b08d53ed29ce406e7` (`refactor(cobertura): …`, autor del repositorio, 22:36),
+y `origin/main` ya apuntaba a él (**publicado**). Dividirlo en los tres commits pedidos
+(`build(cobertura)`, `refactor(android)`, `test(cobertura)`) exige reescribir historia publicada y
+force push, prohibido por AGENTS.md. **No se creó, reescribió ni publicó ningún commit.** Decisión pendiente del usuario.
+
+## Verificación en emulador (solo los cuatro flujos del refactor)
+
+Entorno: `emulator-5554`, Android 17, 1080×2400, ya en ejecución. APK debug del commit `ab30cd1`
+(SHA-256 `f163d03bdd05e8f1188eb61781d51ae62d9bcb564dde33cd95001cd96543ef5f`), `adb install -r` sin borrar datos.
+Interacción por ADB/uiautomator (no prueba humana). Evidencias: `docs/validacion/refactor-4.6-20261129/`.
+Las evidencias previas (`bibliografia-externa-20261129`, `respaldo`, `postulacion-remota-20261129`) corresponden
+al código anterior al refactor; solo se reutilizó su método (corte de red con `svc`, archivos sintéticos).
+
+| Flujo | Resultado | Evidencia |
+|---|---|---|
+| Hojas de participación: campos | **Pasó** | Postulación: 4 campos en orden; aporte: 5 campos, Fuente “(opcional)” (`01`, `04`) |
+| Foco al primer error (orden visual) | **Pasó** | Postulación solo con nombre → foco en EditText bajo “Correo” (y=1188 vs etiqueta 1128); aporte con nombre+correo → foco bajo “Asunto” (y=834 vs 774) y teclado visible (`02`, `05`) |
+| Texto del botón | **Pasó** | “Enviar solicitud”, “Enviar información”; tras fallo de conexión “Reintentar solicitud” (`03`) |
+| SAF PDF/imagen: elegir, reemplazar, quitar, rotar | **Pasó** | PDF elegido muestra nombre + “Quitar respaldo”; se conserva tras horizontal→vertical; PNG reemplaza; quitar vuelve a “Seleccionar respaldo” (`06`–`09`) |
+| `abrirDoi` | **Pasó** | logcat: `VIEW` + `BROWSABLE`, `dat=https://doi.org/...`, desde `com.example.appcimuc` hacia Chrome (`doi-intent.txt`, `12`) |
+| Errores Crossref: CONEXION | **Pasó** | Sin red: “Sin conexión o tiempo de espera agotado. No se reintentará automáticamente.”; sin reintento automático al restaurar red; reintento manual carga resultados (`10`, `11`) |
+| Errores Crossref: HTTP, LIMITE, RESPUESTA_INVALIDA, ESPERA | **No verificado en emulador** | Requieren manipular el servicio externo; cubiertos por `BibliografiaTextosTest` |
+| SAF: error de lectura / “sin app” al abrir DOI | **No verificado en emulador** | DocumentsUI filtra MIME; no se deshabilitó Chrome. Cubiertos por pruebas JVM |
+
+Ningún flujo falló; no hubo correcciones.
+
+**Cuidado de datos:** los backends locales del usuario estaban activos (8081/8082). El envío de postulación se hizo
+con wifi/datos del emulador desactivados; `GET /api/v1/solicitudes?proyectoId=proy-energia` dio `totalElements` 0
+antes, después y al final (`solicitudes-*.txt`). El aporte no se envió (se cerró la hoja).
+
+**Restauración/limpieza:** red restaurada a airplane 0 / wifi 1 / datos 1 (estado original); rotación a
+`accelerometer_rotation=1`, `user_rotation=0` (original); eliminado `/sdcard/ui.xml` creado por la sesión.
+Archivos sintéticos de etapa 3 en Download reutilizados y conservados (no creados aquí). Chrome quedó en su pantalla
+de primer uso sin interacción. Volcados XML eliminados por poder no coincidir con la captura; se conservan PNG y textos.
+
+## Pendientes
+
+- Decidir sobre los commits: mantener `ab30cd1` tal cual (recomendado) o autorizar explícitamente reescritura + force push.
+- Comprobación manual del usuario sobre los mismos flujos.
+- Este anexo de ESTADO.md y la carpeta de evidencias quedan **sin commitear**.
+
+---
+
+# Etapa 4.7 — APK release, fase 1: firma sin secretos (2026-11-29)
+
+## Aplicado — commit `10a13e1` `build(release): configura firma sin secretos` (sin push)
+
+- `app/build.gradle.kts`: lee `storeFile`, `storePassword`, `keyAlias`, `keyPassword` desde
+  `keystore.properties` en la raíz (ignorado) o variables `APPCIMUC_STORE_FILE`, `APPCIMUC_STORE_PASSWORD`,
+  `APPCIMUC_KEY_ALIAS`, `APPCIMUC_KEY_PASSWORD`. El `signingConfig` release solo se crea con datos completos.
+  Tarea `verificarFirmaRelease` (dependencia de `preReleaseBuild`) falla si faltan datos o el archivo no existe;
+  sus mensajes no muestran valores.
+- `keystore.properties.example`: plantilla sin valores reales (versionada).
+- `.gitignore`: `*.jks`, `*.keystore`, `keystore.properties`, con excepción `!keystore.properties.example`.
+- Sin dependencias nuevas; URL release, minify, red y permisos **sin cambios**.
+
+## Comprobado
+
+- `git check-ignore`: `keystore.properties`, `*.jks`, `*.keystore` ignorados; `.example` no.
+  Ningún keystore ni `keystore.properties` versionado ni presente; variables `APPCIMUC_*` no definidas.
+- `:app:assembleDebug` → éxito. `:app:testDebugUnitTest` → éxito.
+- `:app:assembleRelease` sin credenciales → BUILD FAILED en `:app:verificarFirmaRelease` con
+  «Firma release no configurada: faltan storeFile, storePassword, keyAlias, keyPassword…».
+- **No comprobado:** release firmado con keystore real (lo genera el usuario; no se creó ninguno).
+
+## Estado actual del release (sin modificar)
+
+- `PARTICIPACION_BASE_URL` release = `""`: los repositorios de solicitudes devuelven fallo controlado
+  sin llamar a red (`baseUrl.isBlank()`); Crossref usa su URL HTTPS fija.
+- `isMinifyEnabled` no se declara (falso por defecto); `proguard-rules.pro` existe sin uso; sin `shrinkResources`.
+- Cleartext: `main` no declara `networkSecurityConfig` ni `usesCleartextTraffic`; con targetSdk 35 el
+  HTTP en claro está bloqueado en release. Solo `src/debug` añade `red_local_debug.xml` (claro solo a `10.0.2.2`/`127.0.0.1`).
+- Permisos: solo `INTERNET`. `allowBackup="true"` en `main`.
+
+## Pendiente (fase 2, requiere decisión)
+
+- Usuario: generar keystore fuera del repo, crear `keystore.properties` y construir `assembleRelease`.
+- Definir URL HTTPS real del backend para release, minify/reglas R8 y revisar `allowBackup`.
