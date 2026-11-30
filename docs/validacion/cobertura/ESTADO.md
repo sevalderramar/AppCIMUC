@@ -447,3 +447,87 @@ de primer uso sin interacción. Volcados XML eliminados por poder no coincidir c
 
 - Usuario: generar keystore fuera del repo, crear `keystore.properties` y construir `assembleRelease`.
 - Definir URL HTTPS real del backend para release, minify/reglas R8 y revisar `allowBackup`.
+
+---
+
+# Etapa 4.7 — APK release, fase 2: evaluación en emulador (2026-11-29, completada)
+
+Entorno de evaluación: **emulador**, backends en la PC vistos como `10.0.2.2`.
+
+## Aplicado — commit `bf5a8a6` `build(release): URL y red local para evaluar en emulador` (sin push)
+
+- `app/build.gradle.kts`: propiedad `participacionReleaseUrl`, validada como `participacionBaseUrl` pero
+  **solo host `10.0.2.2`** (http/https, sin credenciales/query/fragmento, termina en `/`). Sin valor por defecto:
+  si falta queda `""` y las solicitudes fallan de forma controlada sin red.
+- `app/src/release/AndroidManifest.xml` + `res/xml/red_release_emulador.xml`: texto plano solo hacia `10.0.2.2`;
+  todo lo demás bloqueado. Debug sin cambios.
+
+## Comprobado
+
+- Validación rechaza `http://192.168.1.5:8082/`, `http://u:p@10.0.2.2:8082/` y `http://10.0.2.2:8082` (sin `/`).
+- `:app:assembleDebug` y `:app:testDebugUnitTest` → éxito; debug conserva `http://10.0.2.2:8082/` y su propio
+  `networkSecurityConfig`.
+
+## Bloqueos resueltos (historial)
+
+- `:app:assembleRelease -PparticipacionReleaseUrl=http://10.0.2.2:8082/` → falla en `verificarFirmaRelease`:
+  «faltan storePassword». `keystore.properties` existe pero esa clave falta o está vacía. No se leyó ni modificó
+  el archivo. Con PKCS12, `storePassword` y `keyPassword` son la misma contraseña.
+- Por lo anterior **no verificados**: APK release, firma (`apksigner`), SHA-256/huella, revisión de secretos en
+  APK/BuildConfig/logs, instalación y pruebas en emulador.
+- Plan de instalación: Pixel_8 (`emulator-5554`) tiene la app **debug** (otra firma); instalar release ahí exigiría
+  desinstalar y borrar sus datos. Se usará el AVD **Pixel_10a** con `-no-snapshot-save`, sin tocar Pixel_8.
+
+- Reintento tras completar `storePassword`: falla en `verificarFirmaRelease` con «no existe el archivo indicado
+  en storeFile». El keystore sí existe en `%USERPROFILE%\.android-keys\appcimuc-release.jks` (solo se comprobó su
+  existencia). Causa probable, no confirmada (no se leyó `keystore.properties`): rutas Windows con `\` en
+  `.properties` se interpretan como escapes; usar `/` (`C:/Users/.../appcimuc-release.jks`) o `\\`.
+- Resuelto por el usuario (ruta con `/`). `keystore.properties`, contraseñas y `.jks` no se leyeron ni imprimieron.
+
+## APK release generada y verificada
+
+```
+./gradlew :app:assembleRelease -PparticipacionReleaseUrl=http://10.0.2.2:8082/
+build-tools/36.0.0/apksigner verify --verbose --print-certs app/build/outputs/apk/release/app-release.apk
+```
+
+- Ruta: `app/build/outputs/apk/release/app-release.apk` (9 765 905 bytes; generada, no versionada).
+- APK SHA-256: `3446bbb77edcac5854a46b1c229510cf19cf7003726d54b7a2bdc5b23adfd9e0`.
+- `apksigner`: **Verifies**, 1 firmante, esquema v2 (v1 no necesario: minSdk 24).
+  Certificado SHA-256: `68d065303cab3bbfdba5771bed728f56d305ee632233d7811513c1eaf904ee5a`;
+  clave pública SHA-256: `e5d026cb436f9a255acf52881b9711c2d5bf03c894f7724d3b3a7ec2613970b8`.
+- Manifiesto: no `debuggable`, solo permiso `INTERNET` (+ permiso interno de AndroidX), `networkSecurityConfig` =
+  `red_release_emulador` (base sin texto plano; dominio `10.0.2.2` con texto plano, sin subdominios).
+
+## Revisión de secretos
+
+- `BuildConfig` release: `DEBUG=false`, `APPLICATION_ID`, `BUILD_TYPE`, `VERSION_*`, `PARTICIPACION_BASE_URL="http://10.0.2.2:8082/"`.
+- APK: sin `.jks`/`.keystore`/`keystore.properties`/`.env` (único `.properties`: metadatos AGP). 0 coincidencias de
+  `storePassword`, `keyPassword`, `APPCIMUC_`, `keystore.properties`, `android-keys`, `appcimuc-release.jks`.
+- Log de Gradle: 0 coincidencias de `password`, `android-keys`, `.jks`.
+- Logcat del emulador: 0 `FATAL EXCEPTION`; coincidencias de `password`/`APPCIMUC_`/correo sintético solo del teclado
+  del sistema y de `adbd` (comandos de prueba), **ninguna del proceso de la app**; la app no registra HTTP.
+- Límite: no se comparó contra los valores reales de las contraseñas (no se leyeron, por instrucción).
+
+## Pruebas en emulador (Pixel_10a, Android 17, `-no-snapshot-save`; Pixel_8 sin tocar)
+
+Pixel_10a tenía la app debug (29-oct). Con autorización del usuario: se desinstaló, se instaló la release y al final
+se reinstaló la **debug actual**. Evidencias: `docs/validacion/release-4.7-20261129/`.
+
+| Prueba | Resultado | Evidencia |
+|---|---|---|
+| Abrir app release | **Pasó** | `am start -W` Status ok, 622 ms (`01`) |
+| Listar proyectos | **Pasó** | Explorar: «3 resultados», los tres títulos (`02`) |
+| Enviar solicitud con backends activos y verificar registro | **Pasó** | «Solicitud registrada…», `Registro: e3e0f941-…`; `GET /api/v1/solicitudes/{id}` devuelve los datos sintéticos enviados, `PENDIENTE`, versión 0 (`03`, `registro-get.json`) |
+| Fallo controlado sin backend | **Pasó** | Red del emulador cortada (backends del usuario no se detuvieron): «Sin conexión o tiempo de espera agotado…», app viva (mismo PID), 0 registros (`04`) |
+
+**Limpieza:** la solicitud creada se canceló (`PATCH` 200) y eliminó (`DELETE` 204; el primer `DELETE` sobre
+`PENDIENTE` dio 409 por regla de negocio); `GET` posterior 404 y total de `proy-energia` = 0 (`limpieza.txt`).
+Red restaurada (airplane 0 / wifi 1 / datos 1), `/sdcard/ui.xml` eliminado, Pixel_10a cerrado sin guardar snapshot.
+
+## Límites
+
+- La APK release solo funciona con los backends activos en la PC y en emulador (`10.0.2.2`); no sirve en un
+  teléfono físico ni fuera de esa red.
+- No se probó el bloqueo de texto plano hacia otros hosts en tiempo de ejecución (solo se verificó la configuración compilada).
+- Sin minify/R8; `allowBackup="true"` sin cambios.

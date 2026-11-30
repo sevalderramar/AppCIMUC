@@ -1,0 +1,5 @@
+DELETE inicial (PENDIENTE, version 0): 409
+PATCH CANCELADA 200
+DELETE version 1 204
+GET tras borrar 404
+"totalElements":0
