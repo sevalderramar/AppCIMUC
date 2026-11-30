@@ -1,6 +1,7 @@
 package com.example.appcimuc.ui
 
 import android.content.ActivityNotFoundException
+import com.example.appcimuc.repository.intentarAbrirDoi
 import org.junit.Assert.*
 import org.junit.Test
 

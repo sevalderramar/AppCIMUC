@@ -1,8 +1,5 @@
 package com.example.appcimuc.ui
 
-import android.content.ContentResolver
-import android.net.Uri
-import android.provider.OpenableColumns
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -20,12 +17,12 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.unit.dp
 import com.example.appcimuc.model.RespaldoLocal
+import com.example.appcimuc.repository.leerRespaldoLocal
+import com.example.appcimuc.repository.leerRespaldoSeguro
 import com.example.appcimuc.viewmodel.FormularioParticipacion
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.IOException
 
 @Composable
 internal fun RespaldoAporteSelector(
@@ -49,12 +46,11 @@ internal fun RespaldoAporteSelector(
             leyendo = true
             scope.launch {
                 try {
-                    val respaldo = withContext(Dispatchers.IO) { leerRespaldoLocal(resolver, uri) }
-                    seleccionarActual(respaldo)
-                } catch (cancelacion: CancellationException) {
-                    throw cancelacion
-                } catch (_: Exception) {
-                    errorActual("No se pudo leer el respaldo. Elige un PDF o una imagen accesible. La selección anterior se conserva.")
+                    // La selección ocurre dentro del bloque protegido, igual que antes de la extracción.
+                    val respaldo = leerRespaldoSeguro {
+                        withContext(Dispatchers.IO) { leerRespaldoLocal(resolver, uri) }.also { seleccionarActual(it) }
+                    }
+                    if (respaldo == null) errorActual("No se pudo leer el respaldo. Elige un PDF o una imagen accesible. La selección anterior se conserva.")
                 } finally {
                     leyendo = false
                 }
@@ -90,18 +86,4 @@ internal fun RespaldoAporteSelector(
     }
 }
 
-// SAF: metadatos y un solo byte para comprobar acceso, nunca el archivo completo.
-private fun leerRespaldoLocal(resolver: ContentResolver, uri: Uri): RespaldoLocal {
-    if (uri.scheme != ContentResolver.SCHEME_CONTENT) throw IOException("URI no soportada")
-    val mime = resolver.getType(uri)
-    if (mime != "application/pdf" && mime?.startsWith("image/") != true) {
-        throw IOException("Tipo no soportado")
-    }
-    val nombre = resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
-        val columna = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-        if (columna >= 0 && cursor.moveToFirst()) cursor.getString(columna) else null
-    }?.takeIf { it.isNotBlank() } ?: "Archivo sin nombre"
-    val stream = resolver.openInputStream(uri) ?: throw IOException("URI inaccesible")
-    stream.use { it.read() }
-    return RespaldoLocal(uri.toString(), nombre)
-}
+// Lectura SAF y validación: repository/RespaldoLocalRepository.kt.

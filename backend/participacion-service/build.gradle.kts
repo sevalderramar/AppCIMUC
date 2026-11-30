@@ -6,6 +6,7 @@ plugins {
     kotlin("plugin.jpa") version "2.0.21"
     id("org.springframework.boot") version "3.5.16"
     id("io.spring.dependency-management") version "1.1.7"
+    jacoco
 }
 
 group = "com.example.appcimuc"
@@ -57,4 +58,31 @@ tasks.register<Exec>("localFlowTest") {
     dependsOn(tasks.bootJar)
     doFirst { check(System.getProperty("os.name").startsWith("Windows")) { "Usar el procedimiento manual del README en otro sistema." } }
     commandLine("powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", file("scripts/VerificarFlujoLocal.ps1").absolutePath)
+}
+
+// Etapa 4.5: cobertura solo de `test`; postgresTest queda fuera del informe.
+jacoco { toolVersion = "0.8.13" }
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
+    executionData.setFrom(layout.buildDirectory.file("jacoco/test.exec"))
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+    }
+    // Arranque Spring sin lógica propia (main/runApplication).
+    classDirectories.setFrom(sourceSets.main.get().output.classesDirs.asFileTree.matching { exclude("**/*Application*") })
+}
+// Umbral 80% de líneas sobre el mismo alcance del informe; -PcoberturaMinimaLineas solo para comprobar el fallo.
+tasks.jacocoTestCoverageVerification {
+    dependsOn(tasks.test)
+    executionData.setFrom(layout.buildDirectory.file("jacoco/test.exec"))
+    classDirectories.setFrom(sourceSets.main.get().output.classesDirs.asFileTree.matching { exclude("**/*Application*") })
+    violationRules {
+        rule {
+            limit {
+                counter = "LINE"
+                minimum = providers.gradleProperty("coberturaMinimaLineas").orElse("0.80").get().toBigDecimal()
+            }
+        }
+    }
 }

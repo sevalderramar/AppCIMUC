@@ -4,7 +4,10 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
+    jacoco
 }
+
+jacoco { toolVersion = "0.8.13" }
 
 android {
     namespace = "com.example.appcimuc"
@@ -65,4 +68,63 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3")
     testImplementation("com.squareup.okhttp3:mockwebserver:3.14.9")
+}
+
+// Etapa 4.5: cobertura JVM de pruebas unitarias debug (sin dispositivo ni androidTest).
+tasks.withType<Test>().configureEach {
+    extensions.configure<JacocoTaskExtension> {
+        isIncludeNoLocationClasses = true
+        excludes = listOf("jdk.internal.*")
+    }
+}
+
+// Exclusiones justificadas en docs/validacion/cobertura/ESTADO.md: generado, tema,
+// Activity y pantallas Compose puramente declarativas. Los archivos ui con lógica se miden.
+val exclusionesCobertura = listOf(
+    "**/R.class", "**/R$*.class", "**/BuildConfig.*", "**/Manifest*.*",
+    "**/ComposableSingletons*",
+    "**/MainActivity*",
+    "**/ui/theme/**",
+    "**/ui/navigation/AppNavHostKt*",
+    "**/ui/CatalogoLayoutKt*", "**/ui/CimComponentsKt*", "**/ui/ContactoScreenKt*",
+    "**/ui/DetalleCapacidadScreenKt*", "**/ui/DetalleIntegranteScreenKt*",
+    "**/ui/DetalleProyectoScreenKt*", "**/ui/ExplorarScreenKt*", "**/ui/HomeScreenKt*",
+    "**/ui/RecursoProyectoDialogKt*", "**/ui/SolicitudesScreenKt*",
+    // Opción C (etapa 4.5): su lógica se extrajo a viewmodel/repository; quedan solo Compose.
+    "**/ui/BibliografiaScreenKt*", "**/ui/ParticipacionModalesKt*", "**/ui/RespaldoAporteSelectorKt*"
+)
+val clasesCobertura = files(
+    fileTree(layout.buildDirectory.dir("tmp/kotlin-classes/debug")) { exclude(exclusionesCobertura) },
+    fileTree(layout.buildDirectory.dir("intermediates/javac/debug/compileDebugJavaWithJavac/classes")) { exclude(exclusionesCobertura) }
+)
+
+tasks.register<JacocoReport>("jacocoDebugUnitTestReport") {
+    group = "verification"
+    description = "Informe JaCoCo HTML/XML de testDebugUnitTest."
+    dependsOn("testDebugUnitTest")
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+    }
+    classDirectories.setFrom(clasesCobertura)
+    sourceDirectories.setFrom(files("src/main/java", "src/main/kotlin"))
+    executionData.setFrom(layout.buildDirectory.file("jacoco/testDebugUnitTest.exec"))
+}
+
+// Umbral 80% de líneas en el alcance documentado; -PcoberturaMinimaLineas solo para comprobar el fallo.
+tasks.register<JacocoCoverageVerification>("jacocoDebugUnitTestCoverageVerification") {
+    group = "verification"
+    description = "Falla si la cobertura de líneas de testDebugUnitTest baja del mínimo."
+    dependsOn("testDebugUnitTest")
+    classDirectories.setFrom(clasesCobertura)
+    sourceDirectories.setFrom(files("src/main/java", "src/main/kotlin"))
+    executionData.setFrom(layout.buildDirectory.file("jacoco/testDebugUnitTest.exec"))
+    violationRules {
+        rule {
+            limit {
+                counter = "LINE"
+                minimum = providers.gradleProperty("coberturaMinimaLineas").orElse("0.80").get().toBigDecimal()
+            }
+        }
+    }
 }

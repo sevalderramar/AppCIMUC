@@ -432,3 +432,35 @@ Sus licencias se encuentran en:
 - Flujo oral: acción en Explorar → ruta/VM → repositorio limita y consulta → Gson conserva tipos
   JSON → conversión de metadatos → UiState/StateFlow → Compose. El contador habilita el botón;
   solo la pulsación manual produce otro GET. Los DOI salen al navegador, no al backend local.
+
+## Etapa 4.5 — diagnóstico inicial de cobertura
+
+- Realizado: revisión acotada de configuración y pruebas de Android, Catálogo y Participación.
+- Comprobado: los tres listados de tareas Gradle offline terminaron correctamente; no hay
+  herramienta de cobertura configurada. No se ejecutaron tests, servicios ni emuladores.
+- Pendiente: autorizar JaCoCo y obtener una línea base por módulo; **80% no medido/no acreditado**.
+  [Estado, comandos y próximo paso](docs/validacion/cobertura/ESTADO.md).
+
+### Etapa 4.5 — Paso A: medición inicial JaCoCo
+
+- Realizado: JaCoCo 0.8.12 (plugin Gradle `jacoco`) en `app`, Catálogo y Participación; solo `build.gradle.kts`.
+- Comprobado: Android 51 pruebas, Catálogo 13, Participación 47, sin fallos. Líneas/ramas:
+  Android 47,85%/34,98%; Catálogo 87,10%/100%; Participación 89,63%/74,32%; total 52,67%/37,19%.
+- Pendiente: Paso B (pruebas para brechas medidas). **80% no alcanzado en Android ni en total.**
+  [Comandos, exclusiones y límites](docs/validacion/cobertura/ESTADO.md).
+
+### Etapa 4.5 — Paso B: JaCoCo 0.8.13 y pruebas de brechas
+
+- Realizado: JaCoCo 0.8.13; 30 pruebas Android (preferencias, restauración, contacto, explorar) y 9 en
+  Participación (404/405/409/415/500 y rutas del controlador). Sin cambios de producción.
+- Comprobado: Android 81, Catálogo 13, Participación 56 pruebas, 0 fallos. Líneas: Android 73,37%,
+  Catálogo 87,10%, Participación 98,52%, total 76,09%.
+- Pendiente: decidir opción para Android (ver ESTADO.md); umbral `jacocoTestCoverageVerification` no agregado.
+
+### Etapa 4.5 — Opción C: extracción, exclusiones y umbral
+
+- Realizado: lógica no visual de Bibliografía, hojas de participación y respaldo SAF movida a
+  `viewmodel`/`repository`; 13 pruebas nuevas; excluidas solo las 3 pantallas que quedaron Compose puro.
+- Comprobado: 94/13/56 pruebas sin fallos. Líneas: Android 93,65% (76,35% sin exclusiones nuevas),
+  Catálogo 87,10%, Participación 98,52%. Umbral 80% LINE pasa y falla con mínimo 0,99.
+- Pendiente: verificación visual en emulador de las pantallas modificadas.

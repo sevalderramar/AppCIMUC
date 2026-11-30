@@ -39,23 +39,7 @@ import com.example.appcimuc.model.RespaldoLocal
 import com.example.appcimuc.ui.theme.ParticipacionEstilo
 import com.example.appcimuc.viewmodel.*
 
-private data class CampoModal(val campo: CampoParticipacion, val etiqueta: String,
-    val placeholder: String, val multilinea: Boolean = false)
-
-private fun camposModal(tipo: TipoParticipacion): List<CampoModal> = if (tipo == TipoParticipacion.POSTULACION) listOf(
-    CampoModal(CampoParticipacion.NOMBRE, "Nombre completo", "Ej: Juan Pérez González"),
-    CampoModal(CampoParticipacion.CORREO, "Correo electrónico", "correo@uc.cl"),
-    CampoModal(CampoParticipacion.INSTITUCION, "Institución / Universidad", "Ej: Pontificia Universidad Católica"),
-    CampoModal(CampoParticipacion.MOTIVACION, "Motivación y competencias relevantes",
-        "Describe brevemente tu experiencia y por qué quieres unirte a este proyecto…", true)
-) else listOf(
-    CampoModal(CampoParticipacion.NOMBRE, "Tu nombre", "Nombre y apellido"),
-    CampoModal(CampoParticipacion.CORREO, "Correo de contacto", "correo@ejemplo.com"),
-    CampoModal(CampoParticipacion.ASUNTO, "Asunto / Tipo de información", "Ej: Datos de ensayo, Referencia bibliográfica…"),
-    CampoModal(CampoParticipacion.INFORMACION, "Información / Aporte",
-        "Describe la información que deseas entregar al equipo del proyecto…", true),
-    CampoModal(CampoParticipacion.FUENTE, "Fuente o respaldo (opcional)", "URL, referencia bibliográfica, institución…", true)
-)
+// CampoModal, camposModal, primerCampoConError y textoBotonParticipacion: viewmodel/CamposParticipacion.kt.
 
 @Composable
 fun ParticipacionModales(
@@ -120,7 +104,7 @@ private fun HojaParticipacion(
         }
         LaunchedEffect(tipo, formulario.intento) {
             if (formulario.intento > 0) {
-                val primero = campos.firstOrNull { it.campo in formulario.errores }?.campo
+                val primero = primerCampoConError(campos, formulario.errores)
                 if (primero != null) {
                     withFrameNanos { } // Espera de layout, no una simulación de red.
                     focos.getValue(primero).requestFocus()
@@ -225,12 +209,7 @@ private fun HojaParticipacion(
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                         shape = ParticipacionEstilo.formaBoton,
                         colors = ButtonDefaults.buttonColors(containerColor = colorAccion, contentColor = Color.White)) {
-                        Text(when {
-                            formulario.enviando -> "Enviando…"
-                            esPostulacion && formulario.errorEnvio != null -> "Reintentar solicitud"
-                            esPostulacion -> "Enviar solicitud"
-                            else -> "Enviar información"
-                        }, style = MaterialTheme.typography.labelLarge)
+                        Text(textoBotonParticipacion(tipo, formulario), style = MaterialTheme.typography.labelLarge)
                     }
                 }
             }
