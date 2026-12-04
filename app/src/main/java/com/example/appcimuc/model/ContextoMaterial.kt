@@ -2,8 +2,11 @@ package com.example.appcimuc.model
 
 object FuenteContextoMaterial {
     const val PROYECTO_ID = "proy-reciclaje"
-    const val BASE_URL = "https://en.wikipedia.org/"
-    const val ARTICULO_URL = "https://en.wikipedia.org/wiki/Particle_board"
+    const val HOST = "es.wikipedia.org"
+    const val IDIOMA = "es"
+    const val ARTICULO_TITULO = "Tablero_de_fibra_de_densidad_media"
+    const val BASE_URL = "https://$HOST/"
+    const val ARTICULO_URL = "https://$HOST/wiki/$ARTICULO_TITULO"
     const val LICENCIA_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 }
 

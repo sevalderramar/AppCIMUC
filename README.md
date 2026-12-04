@@ -211,8 +211,8 @@ validación. Maneja 400, 404, 405, 409, 415, 422, 500 y 503 (Catálogo no dispon
 
 ### Externo: contexto de material (2026-11-30)
 
-Solo el detalle de `proy-reciclaje` incorpora, debajo de Descripción, **Contexto externo: tablero
-aglomerado**. “Consultar” realiza `GET https://en.wikipedia.org/api/rest_v1/page/summary/Particle_board`
+Solo el detalle de `proy-reciclaje` incorpora, debajo de Descripción, **Contexto externo: tablero de
+fibra de densidad media (MDF)**. “Consultar” realiza `GET https://es.wikipedia.org/api/rest_v1/page/summary/Tablero_de_fibra_de_densidad_media`
 con User-Agent AppCIMUC identificable y sin datos personales. Reutiliza Retrofit/Gson existentes.
 No hay llamadas al entrar, recomponer, rotar o recuperar conectividad ni reintentos automáticos.
 
@@ -222,8 +222,8 @@ Respeta `Retry-After` en segundos o fecha HTTP; un 429 sin valor válido aplica 
 El bloqueo de consultas y la espera se comparten en memoria durante el proceso.
 El ViewModel conserva el resultado durante rotación, no después de morir el proceso.
 
-Presenta texto plano original **en inglés**, sin traducción, recortes ni imágenes externas.
-Atribución: [Wikipedia y sus colaboradores](https://en.wikipedia.org/wiki/Particle_board),
+Presenta texto plano original **en español**, sin traducción, recortes ni imágenes externas.
+Atribución: [Wikipedia y sus colaboradores](https://es.wikipedia.org/wiki/Tablero_de_fibra_de_densidad_media),
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), extracto sin modificaciones.
 Es información externa general: **no confirma los materiales utilizados en este proyecto**
 ni constituye información institucional de CIM UC. No se restaura Crossref ni bibliografía.

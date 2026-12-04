@@ -23,7 +23,7 @@ import java.util.TimeZone
 import java.util.concurrent.TimeUnit
 
 interface ContextoMaterialApi {
-    @GET("api/rest_v1/page/summary/Particle_board")
+    @GET("api/rest_v1/page/summary/${FuenteContextoMaterial.ARTICULO_TITULO}")
     suspend fun consultar(): Response<ResponseBody>
 }
 
@@ -92,7 +92,7 @@ internal fun convertirContextoMaterial(raiz: JsonObject?): ResultadoContextoMate
         require(valor != null && valor.isJsonPrimitive && valor.asJsonPrimitive.isString)
         return valor.asString.also { require(it.isNotBlank()) }
     }
-    require(raiz != null && texto(raiz, "type") == "standard" && texto(raiz, "lang") == "en")
+    require(raiz != null && texto(raiz, "type") == "standard" && texto(raiz, "lang") == FuenteContextoMaterial.IDIOMA)
     val titulo = texto(raiz, "title")
     val extracto = texto(raiz, "extract")
     val enlace = texto(raiz.getAsJsonObject("content_urls").getAsJsonObject("desktop"), "page")
@@ -106,8 +106,8 @@ internal fun convertirContextoMaterial(raiz: JsonObject?): ResultadoContextoMate
 
 internal fun enlaceArticuloContextoValido(enlace: String): Boolean = try {
     val uri = URI(enlace)
-    uri.scheme == "https" && uri.host == "en.wikipedia.org" && uri.port == -1 &&
-        uri.userInfo == null && uri.rawPath == "/wiki/Particle_board" &&
+    uri.scheme == "https" && uri.host == FuenteContextoMaterial.HOST && uri.port == -1 &&
+        uri.userInfo == null && uri.rawPath == "/wiki/${FuenteContextoMaterial.ARTICULO_TITULO}" &&
         uri.rawQuery == null && uri.rawFragment == null
 } catch (_: java.net.URISyntaxException) { false }
 

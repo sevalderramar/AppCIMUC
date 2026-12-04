@@ -27,9 +27,9 @@ internal fun ContextoMaterialCard(estado: ContextoMaterialUiState, onConsultar: 
     }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("Contexto externo: tablero aglomerado", style = MaterialTheme.typography.titleLarge)
+            Text("Contexto externo: tablero de fibra de densidad media (MDF)", style = MaterialTheme.typography.titleLarge)
             Text("Wikipedia: información externa general. No confirma los materiales utilizados en este proyecto")
-            Text("Contenido en inglés (en). No se traduce automáticamente.")
+            Text("Contenido en español (es), tal como lo publica Wikipedia.")
             if (estado.cargando) Text("Consultando Wikipedia…")
             mensajeContextoMaterial(estado)?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             if (estado.esperaSegundos > 0) Text("Espera ${estado.esperaSegundos} s antes de reintentar. No hay reintentos automáticos.")

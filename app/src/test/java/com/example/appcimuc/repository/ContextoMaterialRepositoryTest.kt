@@ -19,7 +19,7 @@ class ContextoMaterialRepositoryTest {
     private lateinit var server: MockWebServer
     private lateinit var repo: ContextoMaterialRemotoRepository
     private var ahora = 0L
-    private val valido = """{"type":"standard","lang":"en","title":"Particle board","extract":"  Wood chips.\nNo translation.  ","content_urls":{"desktop":{"page":"https://en.wikipedia.org/wiki/Particle_board"}}}"""
+    private val valido = """{"type":"standard","lang":"es","title":"Tablero de fibra de densidad media","extract":"  Tablero de madera.\nSin traducción.  ","content_urls":{"desktop":{"page":"https://es.wikipedia.org/wiki/Tablero_de_fibra_de_densidad_media"}}}"""
 
     @Before fun preparar() {
         server = MockWebServer(); server.start()
@@ -39,12 +39,12 @@ class ContextoMaterialRepositoryTest {
     @Test fun getFijoSinDatosPersonalesNiAutenticacionYExtractoIntacto() = runBlocking {
         responder()
         val r = repo.consultar() as ResultadoContextoMaterial.Exito
-        assertEquals("Particle board", r.contexto.titulo)
-        assertEquals("  Wood chips.\nNo translation.  ", r.contexto.extracto)
+        assertEquals("Tablero de fibra de densidad media", r.contexto.titulo)
+        assertEquals("  Tablero de madera.\nSin traducción.  ", r.contexto.extracto)
         assertEquals(FuenteContextoMaterial.ARTICULO_URL, r.contexto.articuloUrl)
         val request = server.takeRequest()
         assertEquals("GET", request.method)
-        assertEquals("/api/rest_v1/page/summary/Particle_board", request.path)
+        assertEquals("/api/rest_v1/page/summary/Tablero_de_fibra_de_densidad_media", request.path)
         assertEquals(0, request.bodySize)
         assertNull(request.getHeader("Authorization"))
         assertEquals("AppCIMUC/1.0 (material-context; https://github.com/sevalderramar/AppCIMUC)", request.getHeader("User-Agent"))
@@ -53,10 +53,10 @@ class ContextoMaterialRepositoryTest {
     }
 
     @Test fun rechazaCamposAusentesNulosVaciosYTiposIncorrectos() {
-        val casos = listOf("{}", valido.replace("standard", "disambiguation"), valido.replace("\"en\"", "\"es\""),
-            valido.replace("\"Particle board\"", "12"), valido.replace("\"extract\":", "\"otro\":"),
-            valido.replace("\"title\":\"Particle board\"", "\"title\":null"),
-            valido.replace("\"title\":\"Particle board\"", "\"title\":\" \""),
+        val casos = listOf("{}", valido.replace("standard", "disambiguation"), valido.replace("\"es\"", "\"en\""),
+            valido.replace("\"Tablero de fibra de densidad media\"", "12"), valido.replace("\"extract\":", "\"otro\":"),
+            valido.replace("\"title\":\"Tablero de fibra de densidad media\"", "\"title\":null"),
+            valido.replace("\"title\":\"Tablero de fibra de densidad media\"", "\"title\":\" \""),
             valido.replace("\"desktop\":{", "\"desktop\":null,\"otro\":{"),
             valido.replace("\"content_urls\":{", "\"content_urls\":null,\"otro\":{"),
             valido.replace("\"desktop\":{", "\"desktop\":[],\"otro\":{"),
@@ -69,11 +69,11 @@ class ContextoMaterialRepositoryTest {
     }
 
     @Test fun enlacesSoloHttpsProveedorYArticuloEsperados() {
-        for (enlace in listOf("http://en.wikipedia.org/wiki/Particle_board",
-            "https://en.wikipedia.org.evil.test/wiki/Particle_board", "https://u:p@en.wikipedia.org/wiki/Particle_board",
-            "https://en.wikipedia.org:444/wiki/Particle_board", "https://en.wikipedia.org/wiki/Other",
-            "https://en.wikipedia.org/wiki/Particle_board?q=x", "https://en.wikipedia.org/wiki/Particle_board#x",
-            "javascript:alert(1)", "https://en.wikipedia.org/wiki/%50article_board", "no es URI")) {
+        for (enlace in listOf("http://es.wikipedia.org/wiki/Tablero_de_fibra_de_densidad_media",
+            "https://es.wikipedia.org.evil.test/wiki/Tablero_de_fibra_de_densidad_media", "https://u:p@es.wikipedia.org/wiki/Tablero_de_fibra_de_densidad_media",
+            "https://es.wikipedia.org:444/wiki/Tablero_de_fibra_de_densidad_media", "https://es.wikipedia.org/wiki/Other",
+            "https://es.wikipedia.org/wiki/Tablero_de_fibra_de_densidad_media?q=x", "https://es.wikipedia.org/wiki/Tablero_de_fibra_de_densidad_media#x",
+            "javascript:alert(1)", "https://es.wikipedia.org/wiki/%54ablero_de_fibra_de_densidad_media", "no es URI")) {
             assertFalse(enlace, enlaceArticuloContextoValido(enlace))
             assertTrue(convertirContextoMaterial(JsonParser.parseString(
                 valido.replace(FuenteContextoMaterial.ARTICULO_URL, enlace)).asJsonObject) is ResultadoContextoMaterial.Fallo)
