@@ -579,3 +579,8 @@ Reportes originales en las rutas anteriores; copias XML, resumen JSON, logs y JU
 `f0f0c1d…` en [Postretiro-verificacion.md](../cierre-release/Postretiro-verificacion.md).
 **API externa mediante Retrofit: pendiente tras retirar Crossref. El backend propio NO es
 sustituto.** Sin nuevas APIs, funciones, cambios de versiones, commits ni push.
+
+
+## Actualización 2026-12-03 — Wikipedia en español (commit 09a45ba)
+
+Medido: 86 tests sin fallos; cobertura de líneas de `:app` 93,93 % (929/989), umbral 80 % verificado. APK release final (`-PparticipacionReleaseUrl=http://10.0.2.2:8082/`) desde 09a45ba, SHA-256 `073C7E364226F12311BBAC2A93DFAB762E4A50F7F1D253BC1A2329935B2EBE8C`, firma v2 verificada. Probado en emulador con backends: Wikipedia en español y CRUD completo. Ver [informe](../apk-final-20261203/Informe.md).
